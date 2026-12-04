@@ -300,6 +300,7 @@ td.sum .pv{font-size:16px}
 .lkcode{display:grid;gap:12px;text-align:left;width:100%}.lkcode .code{font:700 20px ui-monospace,Menlo,monospace;letter-spacing:1px;text-align:center;padding:14px;border:2px dashed var(--tox);border-radius:10px;word-break:break-all}
 .lkcode input[type=text]{font:600 17px ui-monospace,Menlo,monospace;text-transform:uppercase}.lkrow{display:flex;gap:10px;justify-content:flex-end}
 .prhead{display:none}
+#printmaps,#printprods{display:none}
 .lkpad[hidden],.lkcode[hidden],.lkdots[hidden],.lklink[hidden]{display:none}
 @media print{
  @page{size:A4;margin:12mm}
@@ -315,6 +316,8 @@ td.sum .pv{font-size:16px}
  ::placeholder{color:transparent!important;-webkit-text-fill-color:transparent!important}
  #c_roksel,.legend,.lockinfo{display:none!important}
  .pf img{max-height:60mm}
+ #printmaps{display:block!important}.pm2 #printprods{display:block!important;margin-top:10px}#printprods h3{font-size:15px;margin:6px 0}.pm2 .fig:has(> #map){display:none!important}
+ .pmap{break-inside:avoid;margin-bottom:10px}.pmap h3{font-size:15px;margin:6px 0}.pmap .fig{max-width:150mm;margin:0 auto}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
@@ -417,12 +420,12 @@ td.sum .pv{font-size:16px}
       <button type="button" id="m_fil" class="fb" aria-pressed="false">Výplne</button>
     </div>
   </div>
-  <div id="prods" class="prods"></div>
+  <div id="prods" class="prods"></div><div id="printprods"></div>
 
   <div class="sec ab">
     <div>
       <div class="sh maph"><h3>Mapa tváre</h3><div id="pal" class="pal" role="group" aria-label="Aktívny prípravok"></div></div>
-      <div class="fig"><svg id="map" viewBox="0 0 600 510" role="img" aria-label="Mapa tváre s miestami vpichu"></svg></div>
+      <div class="fig"><svg id="map" viewBox="0 0 600 510" role="img" aria-label="Mapa tváre s miestami vpichu"></svg></div><div id="printmaps"></div>
       <div class="legend"><span id="leg"></span><button type="button" class="addpt" id="addpt">+ Doplniť bod</button></div>
       <p class="note" id="mapnote"></p>
     </div>
@@ -875,7 +878,10 @@ $('home').onclick=()=>{
  persist();showView('home');
 };
 $('newcl').onclick=newClient;
-$('printrec').onclick=()=>{const c=C();$('prhead').innerHTML=`<img src="icons/logo.svg" alt="" width="34" height="34"><b>FaceChart</b><span>${esc(c.priez||'bez priezviska')}${c.rok?', nar. '+esc(c.rok):''} · ID ${esc(String(c.id).padStart(4,'0'))} · záznam č. ${c.cur} · ${esc(skd(st.f.p_datum))}${st.f.p_prac?' · '+esc(st.f.p_prac):''}${recOf(c.cur)?'':' · NEULOŽENÝ'}</span>`;const t=document.title;document.title=`FaceChart ${c.priez||c.id} zaznam ${c.cur}`;if(window.self!==window.top){toast('V náhľade v Claude je tlač zablokovaná. Tlač do PDF bude fungovať v nainštalovanej aplikácii.');}else window.print();setTimeout(()=>document.title=t,1000)};
+$('printrec').onclick=()=>{const c=C();
+ {const pm=$('printmaps');pm.innerHTML='';$('printprods').innerHTML='';const two=Object.keys(st.pt||{}).length&&Object.keys(st.rg||{}).length;document.body.classList.toggle('pm2',!!two);
+  if(two){const m0=mode,a0=addMode;addMode=false;for(const [k,l] of [['tox','Botulotoxín'],['fil','Výplne']]){mode=k;draw();pm.insertAdjacentHTML('beforeend',`<div class="pmap"><h3>Mapa tváre: ${l}</h3><div class="fig">${$('map').outerHTML.replace('id="map"','')}</div></div>`);if(k==='fil')$('printprods').innerHTML=`<h3>Výplne</h3><div class="prods">${$('prods').innerHTML}</div>`}mode=m0;addMode=a0;draw()}}
+$('prhead').innerHTML=`<img src="icons/logo.svg" alt="" width="34" height="34"><b>FaceChart</b><span>${esc(c.priez||'bez priezviska')}${c.rok?', nar. '+esc(c.rok):''} · ID ${esc(String(c.id).padStart(4,'0'))} · záznam č. ${c.cur} · ${esc(skd(st.f.p_datum))}${st.f.p_prac?' · '+esc(st.f.p_prac):''}${recOf(c.cur)?'':' · NEULOŽENÝ'}</span>`;const t=document.title;document.title=`FaceChart ${c.priez||c.id} zaznam ${c.cur}`;if(window.self!==window.top){toast('V náhľade v Claude je tlač zablokovaná. Tlač do PDF bude fungovať v nainštalovanej aplikácii.');}else window.print();setTimeout(()=>document.title=t,1000)};
 $('m_pin').onclick=()=>{menu.hidden=true;FCV.changePin()};
 $('m_lock').onclick=()=>{menu.hidden=true;FCV.lock()};
 window.FCtoast=toast;
