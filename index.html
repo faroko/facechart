@@ -168,6 +168,12 @@ select.recsel{font-variant-numeric:tabular-nums}
 .addpt{margin-left:auto;font:600 14px Inter,sans-serif;border:1.5px dashed var(--ink);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
 .addpt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-style:solid}
 .addpt[hidden]{display:none}
+.mapfig{max-width:640px;margin:0 auto}
+#map{max-height:84vh}
+.mapfig .addpt{position:absolute;top:8px;right:8px;margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:var(--ink);padding:4px;min-height:0;border-radius:14px;font:600 13px Inter,system-ui,sans-serif}
+.mapfig .addpt[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fig text.vl{font:800 13px Inter,system-ui,sans-serif;paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+
 .tb td.v,table.fil td.v{white-space:nowrap}
 .pv{display:block;font-weight:700;font-variant-numeric:tabular-nums}
 td.sum .pv{font-size:16px}
@@ -318,7 +324,7 @@ td.sum .pv{font-size:16px}
  ::placeholder{color:transparent!important;-webkit-text-fill-color:transparent!important}
  #c_roksel,.legend,.lockinfo{display:none!important}
  .pf img{max-height:60mm}
- #printmaps{display:block!important}.pm2 #printprods{display:block!important;margin-top:10px}#printprods h3{font-size:15px;margin:6px 0}.pm2 .fig:has(> #map){display:none!important}
+ #printmaps{display:grid!important;grid-template-columns:1fr 1fr;gap:6mm}#map{max-height:125mm}.pmap .fig svg{max-height:125mm}.mapfig .addpt{display:none!important}.pm2 #printprods{display:block!important;margin-top:10px}#printprods h3{font-size:15px;margin:6px 0}.pm2 .fig:has(> #map){display:none!important}
  .pmap{break-inside:avoid;margin-bottom:10px}.pmap h3{font-size:15px;margin:6px 0}.pmap .fig{max-width:150mm;margin:0 auto}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -427,8 +433,8 @@ td.sum .pv{font-size:16px}
   <div class="sec ab">
     <div>
       <div class="sh maph"><h3>Mapa tváre</h3><div id="pal" class="pal" role="group" aria-label="Aktívny prípravok"></div></div>
-      <div class="fig"><svg id="map" viewBox="0 0 600 510" role="img" aria-label="Mapa tváre s miestami vpichu"></svg></div><div id="printmaps"></div>
-      <div class="legend"><span id="leg"></span><button type="button" class="addpt" id="addpt">+ Doplniť bod</button></div>
+      <div class="fig mapfig"><svg id="map" viewBox="150 28 300 482" role="img" aria-label="Mapa tváre s miestami vpichu"></svg><button type="button" class="addpt" id="addpt" aria-pressed="false"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 14v20M14 24h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg><span>Nový vpich</span></button></div>
+      <span id="leg" style="display:none"></span><div id="printmaps"></div>
       <p class="note" id="mapnote"></p>
     </div>
     <div>
@@ -665,22 +671,28 @@ function applyLock(){
 function draw(){
  const tb=document.getElementById('m_tox'),fb=document.getElementById('m_fil');
  tb.setAttribute('aria-pressed',mode==='tox');fb.setAttribute('aria-pressed',mode==='fil');renderProds();renderPal();
- document.getElementById('addpt').textContent=mode==='tox'?'+ Doplniť bod':'+ Doplniť oblasť';
+ document.querySelector('#addpt span').textContent=mode==='tox'?'Nový vpich':'Nová oblasť';
  document.getElementById('addpt').setAttribute('aria-pressed',addMode);
  svg.classList.toggle('adding',addMode);
  if(mode==='tox'){
   ov.innerHTML=allPts().map(q=>{const v=st.pt[q.id];const z=zoneOf(q.z);const c=v?colOf('tox',v.p):'';return `<g class="pt${v?' inj':''}${q.id[0]==='x'?' xp':''}${q.s?' sp':''}" data-id="${q.id}" tabindex="0" role="button" aria-label="${esc(z.m)} ${SIDE[sideOf(q.x)]}${v?', aplikované':''}" style="${v?'--pc:'+c:''}"><circle class="h" cx="${q.x}" cy="${q.y}" r="13"/><circle class="d" cx="${q.x}" cy="${q.y}" r="6.5"/></g>`}).join('');
-  labels(TLAB,'var(--ink)');
+  lb.innerHTML='';
   document.getElementById('leg').innerHTML='<span><i></i>Plánovaný vpich</span><span><i class="f"></i>Aplikované, farba podľa prípravku</span>';
   document.getElementById('mapnote').textContent=addMode?'Ťuknite na miesto na tvári, kam chcete pridať bod.':'';
  }else{
   const xr=(st.xr||[]).map(q=>{const v=st.rg[q.id];return `<ellipse class="rg xr${v?' on':''}" data-r="${q.id}" tabindex="0" role="button" aria-label="Iná oblasť ${SIDE[sideOf(q.x)]}" style="${v?'--pc:'+colOf('fil',v.p):''}" cx="${q.x}" cy="${q.y}" rx="14" ry="10"/>`}).join('');
   ov.innerHTML=FIL.flatMap(z=>z.g.map((g,i)=>{const id=z.id+'_'+i,v=st.rg[id];const c=v?colOf('fil',v.p):'';const a=`data-r="${id}" tabindex="0" role="button" aria-label="${esc(z.l)} ${SIDE[sideOf(shapeX(g))]}" style="${v?'--pc:'+c:''}"`;return z.s==='e'?`<ellipse class="rg${v?' on':''}" ${a} cx="${g[0]}" cy="${g[1]}" rx="${g[2]}" ry="${g[3]}"/>`:`<path class="rl${v?' on':''}" ${a} d="${g}"/>`})).join('')+xr;
-  labels(FLAB,'var(--ink)');
+  lb.innerHTML='';
   document.getElementById('leg').innerHTML='<span><i class="r"></i>Ošetrená zóna, farba podľa výplne</span>';
   document.getElementById('mapnote').textContent=addMode?'Ťuknite na miesto na tvári, kam chcete pridať oblasť. Zaradí sa do riadku Iné.':'';
  }
- tables();applyLock();
+ valLabels();tables();applyLock();
+}
+function valLabels(){
+ const out=[];
+ ov.querySelectorAll('.pt.inj').forEach(g=>{const v=st.pt[g.dataset.id];if(!v||v.ml==null)return;const u=upm('tox',v.p,v.bid),d=g.querySelector('.d'),cx=+d.getAttribute('cx'),cy=+d.getAttribute('cy');const sd=sideOf(cx),tx=sd==='C'?cx:sd==='P'?cx-10:cx+10,ty=sd==='C'?cy-10:cy+4;out.push(`<text class="vl" x="${tx}" y="${ty}" text-anchor="${sd==='C'?'middle':sd==='P'?'end':'start'}" style="fill:${colOf('tox',v.p)}">${u!=null?fmt(v.ml*u):fmt(v.ml)+' ml'}</text>`)});
+ ov.querySelectorAll('[data-r].on').forEach(el=>{const v=st.rg[el.dataset.r];if(!v||v.ml==null)return;let cx,cy;if(el.tagName==='ellipse'){cx=+el.getAttribute('cx');cy=+el.getAttribute('cy')}else{const n=(el.getAttribute('d').match(/-?\d+(\.\d+)?/g)||[]).map(Number);const xs=n.filter((_,i)=>i%2===0),ys=n.filter((_,i)=>i%2===1);cx=(Math.min(...xs)+Math.max(...xs))/2;cy=(Math.min(...ys)+Math.max(...ys))/2}out.push(`<text class="vl" x="${cx}" y="${cy+4}" text-anchor="middle" style="fill:${colOf('fil',v.p)}">${fmt(v.ml)} ml</text>`)});
+ ov.insertAdjacentHTML('beforeend',out.join(''));
 }
 // dose dialog
 const dose=document.getElementById('dose');let dc=null;
