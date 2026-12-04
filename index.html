@@ -951,7 +951,7 @@ function ocrParse(txt){const L=String(txt||'').split('\n').map(l=>l.trim()).filt
  if(ds.length){const d=ds.filter(x=>x.exp).sort((a,b)=>b.v-a.v)[0]||ds.sort((a,b)=>b.v-a.v)[0];out.exp=String(d.mo).padStart(2,'0')+'/'+d.y}
  const dl=/20\d{2}\s*[\/.\-–—−]{1,3}\s*\d|\d\s*[\/.\-–—−]{1,3}\s*20\d{2}/;
  for(const l of L){const m=l.match(/\b(?:LOT|L0T|Batch|Ch\.?-?B\.?)\b[\s:.#|\]\[]*([A-Z0-9][A-Z0-9\-\/]{3,19}(?:\s*\/\s*[A-Z0-9]{1,3}\b)?)/i);if(m&&/\d/.test(m[1])&&!dl.test(m[1])){out.lot=m[1].replace(/\s+/g,'').toUpperCase();break}}
- if(!out.lot){const cand=[];for(const l of L){if(dl.test(l)||/REF|SN\b|GTIN|\(01\)|\d\s*x\s*\d/i.test(l))continue;const l2=l.replace(/\b([A-Z]{1,3}) ([A-Z]?\d)/g,'$1$2');for(let t of (l2.match(/\b[A-Z0-9]{5,14}(?:\s*\/\s*[A-Z0-9]{1,3}\b)?/g)||[])){t=t.replace(/\s+/g,'');const nd=(t.match(/\d/g)||[]).length;if(nd>=3&&!/^\d{13,14}$/.test(t)&&!/^\d{2}G\d*$/.test(t))cand.push({t,sc:t.length+nd})}}
+ if(!out.lot){const cand=[];for(const l of L){if(dl.test(l)||/REF|SN\b|GTIN|\(01\)|\d\s*x\s*\d/i.test(l))continue;const l2=l.replace(/\b([A-Z]{1,3}) ([A-Z]?\d)/g,'$1$2');for(let t of (l2.match(/\b[A-Z0-9]{4,14}(?:\s*\/\s*[A-Z0-9]{1,3}\b)?/g)||[])){t=t.replace(/\s+/g,'');const nd=(t.match(/\d/g)||[]).length;if(nd>=2&&(t.length>=5?nd>=3:/[A-Z]/.test(t))&&!/^\d{1,5}$/.test(t)&&!/^\d{13,14}$/.test(t)&&!/^\d{2}G\d*$/.test(t))cand.push({t,sc:t.length+nd})}}
   cand.sort((x,y)=>y.sc-x.sc);if(cand[0])out.lot=cand[0].t}
  return out}
 async function ocrRead(file){try{const bmp=await createImageBitmap(file);const k=Math.min(1,1400/bmp.width),cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);
