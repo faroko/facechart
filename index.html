@@ -210,6 +210,7 @@ td.sum .pv{font-size:16px}
 .homebar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:6px 0 14px;border-bottom:3px solid var(--ink)}
 .homebar h1{font-size:clamp(30px,4vw,40px)}
 .menuw{position:relative}
+@media(max-width:700px){.menu{left:0;right:auto;max-width:calc(100vw - 32px)}}
 .menu{position:absolute;right:0;top:calc(100% + 6px);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.14);padding:6px;min-width:230px;z-index:8;display:grid}
 .menu[hidden]{display:none}
 .menu button{font:500 15px Inter,sans-serif;text-align:left;border:0;background:none;color:var(--ink);padding:12px 14px;border-radius:8px;min-height:44px;cursor:pointer}
