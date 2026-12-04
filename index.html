@@ -941,15 +941,35 @@ async function scanCode(file){let bmp;try{bmp=await createImageBitmap(file)}catc
  for(const [fr,mx] of [[1,2000],[.6,1400],[.35,1000],[1,3200]]){const r=await decodeCanvas(cropTo(bmp,bmp.width,bmp.height,fr,mx));if(r&&r.o)return r;if(r&&!any)any=r}
  try{const zx=await zxLoad();const t=(await zx.readBarcodes(file,ZXO)).filter(x=>x.isValid).map(x=>x.text);const r=pick(t);if(r&&r.o)return r;if(r&&!any)any=r}catch(e){}
  return any}
+/* OCR fallback for labels without a code: bundled Tesseract, offline after first use */
+let ocrP=null;function ocrLoad(){if(ocrP)return ocrP;ocrP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='ocr/tesseract.min.js';
+ sc.onload=async()=>{try{const base=new URL('ocr/',location.href).href;const w=await Tesseract.createWorker('eng',1,{workerPath:base+'worker.min.js',corePath:base,langPath:base.replace(/\/$/,''),workerBlobURL:false});await w.setParameters({tessedit_pageseg_mode:'11'});ok(w)}catch(e){ocrP=null;no(e)}};
+ sc.onerror=()=>{ocrP=null;no(new Error('ocr'))};document.head.appendChild(sc)});return ocrP}
+function ocrParse(txt){const L=String(txt||'').split('\n').map(l=>l.trim()).filter(Boolean),out={};
+ const re=/(?:^|[^\d])(20\d{2})\s*[\/\-.]\s*(0?[1-9]|1[0-2])(?!\d)|(?:^|[^\d])(0?[1-9]|1[0-2])\s*[\/\-.]\s*(20\d{2})(?!\d)/g,ds=[];
+ L.forEach(l=>{let m;re.lastIndex=0;while((m=re.exec(l))){const y=+(m[1]||m[4]),mo=+(m[2]||m[3]);ds.push({v:y*12+mo,y,mo,exp:/EXP|USE BY|VERW|POU[ŽZ]/i.test(l)})}});
+ if(ds.length){const d=ds.filter(x=>x.exp).sort((a,b)=>b.v-a.v)[0]||ds.sort((a,b)=>b.v-a.v)[0];out.exp=String(d.mo).padStart(2,'0')+'/'+d.y}
+ const dl=/20\d{2}\s*[\/\-.]\s*\d|\d\s*[\/\-.]\s*20\d{2}/;
+ for(const l of L){const m=l.match(/\b(?:LOT|L0T|Batch|Ch\.?-?B\.?)\b[\s:.#|\]\[]*([A-Z0-9][A-Z0-9\-\/]{3,19})/i);if(m&&/\d/.test(m[1])&&!dl.test(m[1])){out.lot=m[1].toUpperCase();break}}
+ if(!out.lot)for(const l of L){if(dl.test(l)||/REF|SN\b|GTIN|\(01\)/i.test(l))continue;for(const t of (l.match(/\b[A-Z0-9]{5,14}\b/g)||[])){if((t.match(/\d/g)||[]).length>=3&&!/^\d{13,14}$/.test(t)){out.lot=t;break}}if(out.lot)break}
+ return out}
+async function ocrRead(file){try{const bmp=await createImageBitmap(file);const k=Math.min(1,1400/bmp.width),cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);
+ const g=cv.getContext('2d');g.filter='grayscale(1) contrast(1.4)';g.drawImage(bmp,0,0,cv.width,cv.height);
+ const w=await ocrLoad();const r=await w.recognize(cv);const o=ocrParse(r.data.text);return(o.lot||o.exp)?o:null}catch(e){return null}}
+async function scanFile(f){let r=await scanCode(f);if(r&&r.o)return r;
+ toast(ocrP?'Kód som nenašiel, čítam text etikety…':'Kód som nenašiel, čítam text etikety… (prvýkrát sa sťahuje asi 7 MB)');
+ const t=await ocrRead(f);return t?{o:null,ocr:t,raw:r&&r.raw}:r}
 function camBatch(){if(!camT)return null;const P=PB()[camT.k];return P&&P[camT.n]&&P[camT.n][camT.i]||null}
 async function applyScan(r,file){const b=camBatch();if(!b)return;
  if(r&&r.o){if(r.o['10'])b.lot=r.o['10'];if(r.o['17']){const y=r.o['17'].slice(0,2),m=r.o['17'].slice(2,4);b.exp=`${m}/20${y}`}
   save();renderProds();toast(`Načítané z 2D kódu: šarža ${b.lot||'?'}, expirácia ${b.exp||'?'}. Skontrolujte údaje.`);return}
+ if(r&&r.ocr){if(r.ocr.lot)b.lot=r.ocr.lot;if(r.ocr.exp)b.exp=r.ocr.exp;try{if(file)b.img=await FCV.putPhoto(await shrink(file))}catch(e){}
+  save();renderProds();toast(`Prečítané z textu etikety: šarža ${b.lot||'?'}, expirácia ${b.exp||'?'}. Skontrolujte, čítanie textu sa môže pomýliť. Fotka je uložená.`);return}
  if(!file)return;
  try{b.img=await FCV.putPhoto(await shrink(file));save();renderProds();
   toast(r?'Kód sa prečítal, ale neobsahuje šaržu ani expiráciu. Fotka etikety je uložená, údaje doplňte ručne.':'Kód sa nepodarilo prečítať. Fotka etikety je uložená pri šarži, údaje doplňte ručne.')}catch(err){toast('Fotku sa nepodarilo uložiť.')}}
 $('camin').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!camT)return;
- toast('Hľadám 2D kód na fotke…');applyScan(await scanCode(f),f)});
+ toast('Hľadám 2D kód na fotke…');applyScan(await scanFile(f),f)});
 /* live scanner */
 let scS=null,scOn=false,scN=0;
 function scClose(){scOn=false;if(scS){scS.getTracks().forEach(t=>t.stop());scS=null}$('scv').srcObject=null;$('scan').hidden=true;document.body.classList.remove('scanning')}
@@ -965,7 +985,7 @@ async function scanOpen(){if(!navigator.mediaDevices||!navigator.mediaDevices.ge
   if(cap.zoom&&cap.zoom.max>=1.5)adv.zoom=Math.min(2,cap.zoom.max);
   if(Object.keys(adv).length)await tr.applyConstraints({advanced:[adv]});
   if(cap.torch)$('sctorch').hidden=false}catch(e){}
- $('scmsg').textContent='Namierte na 2D kód (štvorček z bodiek) tak, aby bol v rámčeku a ostrý.';
+ $('scmsg').textContent='Namierte na 2D kód (štvorček z bodiek) tak, aby bol v rámčeku a ostrý. Etiketa bez kódu? Držte ju vodorovne a ťuknite Odfotiť etiketu, prečítam text.';
  scOn=true;scN=0;scLoop()}
 async function scLoop(){if(!scOn)return;const v=$('scv');
  if(v.readyState>=2&&v.videoWidth){scN++;const fr=scN%3===2?.3:.6;
@@ -979,7 +999,7 @@ $('scfile').onclick=()=>{scClose();$('camin').click()};
 $('sctorch').onclick=async()=>{try{const tr=scS.getVideoTracks()[0];const on=!$('sctorch').classList.contains('on');await tr.applyConstraints({advanced:[{torch:on}]});$('sctorch').classList.toggle('on',on)}catch(e){}};
 $('scshot').onclick=async()=>{const v=$('scv');if(!v.videoWidth)return;scOn=false;$('scmsg').textContent='Spracúvam fotku…';
  const cv=cropTo(v,v.videoWidth,v.videoHeight,1,4000);const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
- const r=await scanCode(blob);scClose();applyScan(r,blob)};
+ scClose();toast('Hľadám 2D kód na fotke…');applyScan(await scanFile(blob),blob)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!$('scan').hidden)scClose()});
 document.addEventListener('click',e=>{const im=e.target.closest('.limgw img');if(im)im.closest('.limgw').classList.toggle('big')});
 
