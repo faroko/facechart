@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="FaceChart">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
+<script>try{var t=localStorage.getItem("fc-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="icons/fav-64.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -361,7 +362,7 @@ td.sum .pv{font-size:16px}
   <h1 class="brand"><img src="icons/logo.svg" alt="" width="40" height="40">FaceChart</h1>
   <div class="acts">
     <div class="menuw"><button type="button" class="btn" id="menubtn" aria-haspopup="true" aria-expanded="false">☰ Menu</button>
-      <div class="menu" id="menu" hidden><button type="button" id="m_cl">Klienti</button><button type="button" id="m_set">Nastavenie formulára</button><button type="button" id="m_del">Vymazať klienta</button><button type="button" id="m_reset">Načítať vzorových klientov</button><button type="button" id="m_pin">Zmeniť PIN</button><button type="button" id="m_lock">Zamknúť</button></div></div>
+      <div class="menu" id="menu" hidden><button type="button" id="m_cl">Klienti</button><button type="button" id="m_set">Nastavenie formulára</button><button type="button" id="m_del">Vymazať klienta</button><button type="button" id="m_reset">Načítať vzorových klientov</button><button type="button" id="m_theme">Motív</button><button type="button" id="m_pin">Zmeniť PIN</button><button type="button" id="m_lock">Zamknúť</button></div></div>
     <button type="button" class="btn pri" id="newcl">+ Nový klient</button>
   </div>
 </header>
@@ -919,6 +920,11 @@ $('printrec').onclick=()=>{const c=C();
  {const pm=$('printmaps');pm.innerHTML='';$('printprods').innerHTML='';const two=Object.keys(st.pt||{}).length&&Object.keys(st.rg||{}).length;document.body.classList.toggle('pm2',!!two);
   if(two){const m0=mode,a0=addMode;addMode=false;for(const [k,l] of [['tox','Botulotoxín'],['fil','Výplne']]){mode=k;draw();pm.insertAdjacentHTML('beforeend',`<div class="pmap"><h3>Mapa tváre: ${l}</h3><div class="fig">${$('map').outerHTML.replace('id="map"','')}</div></div>`);if(k==='fil')$('printprods').innerHTML=`<h3>Výplne</h3><div class="prods">${$('prods').innerHTML}</div>`}mode=m0;addMode=a0;draw()}}
 $('prhead').innerHTML=`<img src="icons/logo.svg" alt="" width="34" height="34"><b>FaceChart</b><span>${esc(c.priez||'bez priezviska')}${c.rok?', nar. '+esc(c.rok):''} · ID ${esc(String(c.id).padStart(4,'0'))} · záznam č. ${c.cur} · ${esc(skd(st.f.p_datum))}${st.f.p_prac?' · '+esc(st.f.p_prac):''}${recOf(c.cur)?'':' · NEULOŽENÝ'}</span>`;const t=document.title;document.title=`FaceChart ${c.priez||c.id} zaznam ${c.cur}`;if(window.self!==window.top){toast('V náhľade v Claude je tlač zablokovaná. Tlač do PDF bude fungovať v nainštalovanej aplikácii.');}else window.print();setTimeout(()=>document.title=t,1000)};
+const TH={auto:'automatický (podľa telefónu)',light:'svetlý',dark:'tmavý'};
+const thNow=()=>{try{return localStorage.getItem('fc-theme')||'auto'}catch(e){return 'auto'}};
+const thLabel=()=>{$('m_theme').textContent='Motív: '+TH[thNow()].replace(' (podľa telefónu)','')};thLabel();
+$('m_theme').onclick=()=>{const order=['auto','light','dark'],n=order[(order.indexOf(thNow())+1)%3];try{localStorage.setItem('fc-theme',n)}catch(e){}
+ if(n==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=n;thLabel();toast('Motív: '+TH[n]+'. Ďalším ťuknutím ho zmeníte.')};
 $('m_pin').onclick=()=>{menu.hidden=true;FCV.changePin()};
 $('m_lock').onclick=()=>{menu.hidden=true;FCV.lock()};
 window.FCtoast=toast;
