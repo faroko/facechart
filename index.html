@@ -301,6 +301,7 @@ td.sum .pv{font-size:16px}
 .lkcode{display:grid;gap:12px;text-align:left;width:100%}.lkcode .code{font:700 20px ui-monospace,Menlo,monospace;letter-spacing:1px;text-align:center;padding:14px;border:2px dashed var(--tox);border-radius:10px;word-break:break-all}
 .lkcode input[type=text]{font:600 17px ui-monospace,Menlo,monospace;text-transform:uppercase}.lkrow{display:flex;gap:10px;justify-content:flex-end}
 .prhead{display:none}
+.limgw{display:flex;align-items:center;gap:12px;margin-top:10px}.limgw img{width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}.limgw span{font-size:14px;display:grid}.limgw small{color:var(--mut);font-size:12px}.limgw.big{display:block}.limgw.big img{width:100%;height:auto;max-height:70vh;object-fit:contain;cursor:zoom-out}.limgw.big span{display:none}
 #printmaps,#printprods{display:none}
 .lkpad[hidden],.lkcode[hidden],.lkdots[hidden],.lklink[hidden]{display:none}
 @media print{
@@ -421,7 +422,7 @@ td.sum .pv{font-size:16px}
       <button type="button" id="m_fil" class="fb" aria-pressed="false">Výplne</button>
     </div>
   </div>
-  <div id="prods" class="prods"></div><div id="printprods"></div>
+  <div id="prods" class="prods"></div><div id="printprods"></div><input type="file" id="camin" accept="image/*" capture="environment" hidden>
 
   <div class="sec ab">
     <div>
@@ -585,14 +586,14 @@ function renderProds(){
   const rows=P[n].map((b,i)=>{
    const o=['',...opts];if(b.ried&&!o.includes(b.ried))o.push(b.ried);
    return `<div class="batch"><div class="bl1"><span class="bname">${i===0?nm:'<span class="cont">ďalšia šarža</span>'}</span>
-<button type="button" class="cam" data-cam="1" aria-label="Načítať šaržu a expiráciu kamerou" title="Načítať kamerou"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+<button type="button" class="cam" data-cam="1" data-cp="${esc(n)}" data-ci="${i}" aria-label="Načítať šaržu a expiráciu kamerou" title="Načítať kamerou"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
 <label class="f">Šarža / LOT<input type="text" data-p="${esc(n)}" data-i="${i}" data-fld="lot" value="${esc(b.lot||'')}"></label>
 <label class="f">Expirácia<input type="text" data-p="${esc(n)}" data-i="${i}" data-fld="exp" placeholder="mm/rrrr" inputmode="numeric" value="${esc(b.exp||'')}"></label>
 ${i>0?`<button type="button" class="xb" data-del="${esc(n)}" data-i="${i}" aria-label="Odstrániť šaržu">×</button>`:'<span class="xb ph"></span>'}</div>
-<label class="f rd">Riedenie<select data-p="${esc(n)}" data-i="${i}" data-fld="ried">${o.map(v=>`<option${v===b.ried?' selected':''} value="${esc(v)}">${v?esc(v):'vyberte riedenie'}</option>`).join('')}</select></label></div>`}).join('');
+<label class="f rd">Riedenie<select data-p="${esc(n)}" data-i="${i}" data-fld="ried">${o.map(v=>`<option${v===b.ried?' selected':''} value="${esc(v)}">${v?esc(v):'vyberte riedenie'}</option>`).join('')}</select></label>${b.img?`<div class="limgw"><img data-pid="${esc(b.img)}" alt="Fotka etikety ${esc(n)}"><span>Fotka etikety<small>ťuknutím zväčšíte</small></span><button type="button" class="xb" data-limgdel="${esc(n)}" data-i="${i}" aria-label="Odstrániť fotku etikety">×</button></div>`:''}</div>`}).join('');
   return `<div class="pblock">${rows}<button type="button" class="addb" data-add="${esc(n)}">+ ďalšia šarža${n===INE?'':' '+esc(n)}</button></div>`}).join('');
  box.className='prods '+k;
- box.innerHTML=`<div class="pchips">${chips}</div>${blocks||`<p class="note">Ťuknutím vyberte ${k==='tox'?'toxín':'výplň'}. Zoznam sa bude dať rozšíriť v Nastavení formulára.</p>`}`;
+ box.innerHTML=`<div class="pchips">${chips}</div>${blocks||`<p class="note">Ťuknutím vyberte ${k==='tox'?'toxín':'výplň'}. Zoznam sa bude dať rozšíriť v Nastavení formulára.</p>`}`;FCV.hydrate(box);
 }
 const pbox=document.getElementById('prods');
 const dlg=document.getElementById('dlg');let dres=null;
@@ -617,7 +618,8 @@ pbox.addEventListener('click',async e=>{
    delete P[n];if(n===INE)delete st.f[mode+'_inename'];
    if(used.length){save();draw();return}
   }else P[n]=[{lot:'',exp:'',ried:(db.set[mode].find(x=>x.n===n)||{r:[]}).r[0]||''}]}
- else if(t.dataset.cam){toast('Načítanie šarže a expirácie kamerou (2D kód) pribudne v aplikácii.');return}
+ else if(t.dataset.cam){camT={k:mode,n:t.dataset.cp,i:+t.dataset.ci};$('camin').click();return}
+ else if(t.dataset.limgdel){const b=P[t.dataset.limgdel][+t.dataset.i];if(!await ask('Prajete si vymazať fotku etikety?','Vymazať fotku'))return;delete b.img}
  else if(t.dataset.add){const n=t.dataset.add;const last=P[n][P[n].length-1];P[n].push({lot:'',exp:'',ried:last?last.ried:''})}
  else if(t.dataset.del){const n=t.dataset.del,i=+t.dataset.i,b=P[n][i],store=mode==='tox'?st.pt:st.rg;
   const used=Object.keys(store).filter(id=>store[id].p===n&&store[id].bid===b.id);
@@ -776,7 +778,7 @@ function tables(){
 const sums=()=>tables();
 document.getElementById('zaznam').addEventListener('click',e=>{
  if(!document.getElementById('zaznam').classList.contains('locked'))return;
- if(e.target.closest('#recsel,#m_tox,#m_fil,.pp'))return;
+ if(e.target.closest('#recsel,#m_tox,#m_fil,.pp,.limgw img'))return;
  if(e.target.closest('button,label.addph,.pt,.rg,.rl,[data-r],[data-id]')||(e.target.closest('#map')&&addMode)){e.stopPropagation();e.preventDefault();toast('Záznam je uložený. Na úpravu ťuknite hore na Zmeniť záznam.')}
 },true);
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -791,7 +793,7 @@ document.querySelectorAll('[data-ph]').forEach(inp=>inp.addEventListener('change
 document.querySelector('.photos').addEventListener('change',e=>{const t=e.target;if(t.dataset.pk){PH()[t.dataset.pk][+t.dataset.pi].d=t.value;save()}});
 document.querySelector('.photos').addEventListener('click',async e=>{const t=e.target.closest('[data-pdel]');if(!t)return;
  if(!await ask('Prajete si vymazať túto fotku?','Vymazať fotku'))return;PH()[t.dataset.pdel].splice(+t.dataset.pi,1);save();renderPhotos()});
-const CLIENT=['c_mob','c_mail','c_priez','c_rok','c_roksel','c_id','recsel','q','qprac','qsort','zsel'];
+const CLIENT=['camin','c_mob','c_mail','c_priez','c_rok','c_roksel','c_id','recsel','q','qprac','qsort','zsel'];
 const fields=[...document.querySelectorAll('input[id],textarea[id],select[id]')].filter(el=>!CLIENT.includes(el.id));
 const $=id=>document.getElementById(id);
 const toastEl=$('toast');let tt;
@@ -879,6 +881,28 @@ $('home').onclick=()=>{
  persist();showView('home');
 };
 $('newcl').onclick=newClient;
+let camT=null;
+const gs1=raw=>{let s=String(raw||'').replace(/^\]d2|^\]Q3|^\]C1/,'');const GS=String.fromCharCode(29);const out={};const fix={'00':18,'01':14,'02':14,'11':6,'12':6,'13':6,'15':6,'16':6,'17':6};
+ if(!/^\d{2}/.test(s))return out;let g=0;
+ while(s.length&&g++<20){if(s[0]===GS){s=s.slice(1);continue}const ai2=s.slice(0,2);
+  if(fix[ai2]){out[ai2]=s.slice(2,2+fix[ai2]);s=s.slice(2+fix[ai2]);continue}
+  if(ai2==='10'||ai2==='21'||ai2==='22'||ai2==='30'||ai2==='37'||ai2==='90'||ai2==='91'||ai2==='92'||ai2==='93'||ai2==='94'||ai2==='95'||ai2==='96'||ai2==='97'||ai2==='98'||ai2==='99'){let j=s.indexOf(GS,2);if(j<0)j=s.length;out[ai2]=s.slice(2,j);s=s.slice(j);continue}
+  const ai4=s.slice(0,4);if(/^(240|241|710|711|712|713|714|715)/.test(s.slice(0,3))){let j=s.indexOf(GS,3);if(j<0)j=s.length;s=s.slice(j);continue}
+  if(/^\d{4}/.test(ai4)&&/^(31|32|33|34|35|36)/.test(ai2)){s=s.slice(10);continue}
+  break}
+ return out};
+async function scanCode(file){if(!('BarcodeDetector' in window))return null;
+ try{const fm=await BarcodeDetector.getSupportedFormats();const want=['data_matrix','qr_code','code_128','ean_13'].filter(f=>fm.includes(f));if(!want.length)return null;
+  const bmp=await createImageBitmap(file);const r=await new BarcodeDetector({formats:want}).detect(bmp);
+  for(const c of r){const o=gs1(c.rawValue);if(o['10']||o['17'])return o}return null}catch(e){return null}}
+$('camin').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!camT)return;
+ const P=PB()[camT.k],b=P&&P[camT.n]&&P[camT.n][camT.i];if(!b)return;
+ const o=await scanCode(f);
+ if(o){if(o['10'])b.lot=o['10'];if(o['17']){const y=o['17'].slice(0,2),m=o['17'].slice(2,4);b.exp=`${m}/20${y}`}
+  save();renderProds();toast(`Načítané z 2D kódu: šarža ${b.lot||'?'}, expirácia ${b.exp||'?'}. Skontrolujte údaje.`);return}
+ try{b.img=await FCV.putPhoto(await shrink(f));save();renderProds();toast('Kód sa nepodarilo prečítať. Fotka etikety je uložená pri šarži, údaje doplňte ručne.')}catch(err){toast('Fotku sa nepodarilo uložiť.')}
+});
+document.addEventListener('click',e=>{const im=e.target.closest('.limgw img');if(im)im.closest('.limgw').classList.toggle('big')});
 $('printrec').onclick=()=>{const c=C();
  {const pm=$('printmaps');pm.innerHTML='';$('printprods').innerHTML='';const two=Object.keys(st.pt||{}).length&&Object.keys(st.rg||{}).length;document.body.classList.toggle('pm2',!!two);
   if(two){const m0=mode,a0=addMode;addMode=false;for(const [k,l] of [['tox','Botulotoxín'],['fil','Výplne']]){mode=k;draw();pm.insertAdjacentHTML('beforeend',`<div class="pmap"><h3>Mapa tváre: ${l}</h3><div class="fig">${$('map').outerHTML.replace('id="map"','')}</div></div>`);if(k==='fil')$('printprods').innerHTML=`<h3>Výplne</h3><div class="prods">${$('prods').innerHTML}</div>`}mode=m0;addMode=a0;draw()}}
