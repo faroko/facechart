@@ -310,6 +310,7 @@ td.sum .pv{font-size:16px}
 .prhead{display:none}
 .bkban{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;border:1.5px solid var(--tox);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:15px}.bkban[hidden]{display:none}
 .lkcode input[type=file],.lkcode input[type=password]{font:16px Inter,system-ui,sans-serif;width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#scan{position:fixed;inset:0;z-index:400;background:#000;color:#fff}#scan[hidden]{display:none}#scv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scbox{position:absolute;left:50%;top:50%;width:min(60vw,60vh);height:min(60vw,60vh);transform:translate(-50%,-50%);border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}.scmsg{position:absolute;left:16px;right:16px;top:calc(50% + min(30vw,30vh) + 14px);margin:0;text-align:center;font-size:15px;line-height:1.35;text-shadow:0 1px 3px #000}.scbar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 12px calc(14px + env(safe-area-inset-bottom))}.scbar .btn{min-height:46px}#scan .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6);background:rgba(0,0,0,.35)}#sctorch.on{background:#fff;color:#000}body.scanning{overflow:hidden}
 .limgw{display:flex;align-items:center;gap:12px;margin-top:10px}.limgw img{width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}.limgw span{font-size:14px;display:grid}.limgw small{color:var(--mut);font-size:12px}.limgw.big{display:block}.limgw.big img{width:100%;height:auto;max-height:70vh;object-fit:contain;cursor:zoom-out}.limgw.big span{display:none}
 #printmaps,#printprods{display:none}
 .lkpad[hidden],.lkcode[hidden],.lkdots[hidden],.lklink[hidden]{display:none}
@@ -441,7 +442,7 @@ td.sum .pv{font-size:16px}
       <button type="button" id="m_fil" class="fb" aria-pressed="false">Výplne</button>
     </div>
   </div>
-  <div id="prods" class="prods"></div><div id="printprods"></div><input type="file" id="camin" accept="image/*" capture="environment" hidden>
+  <div id="prods" class="prods"></div><div id="printprods"></div><input type="file" id="camin" accept="image/*" capture="environment" hidden><div id="scan" hidden role="dialog" aria-label="Skener 2D kódu"><video id="scv" playsinline muted autoplay></video><div class="scbox" aria-hidden="true"></div><p id="scmsg" class="scmsg"></p><div class="scbar"><button type="button" id="scshot" class="btn pri">Odfotiť etiketu</button><button type="button" id="scfile" class="btn ghost">Fotoaparát</button><button type="button" id="sctorch" class="btn ghost" hidden>Svetlo</button><button type="button" id="scx" class="btn ghost">Zrušiť</button></div></div>
 
   <div class="sec ab">
     <div>
@@ -637,7 +638,7 @@ pbox.addEventListener('click',async e=>{
    delete P[n];if(n===INE)delete st.f[mode+'_inename'];
    if(used.length){save();draw();return}
   }else P[n]=[{lot:'',exp:'',ried:(db.set[mode].find(x=>x.n===n)||{r:[]}).r[0]||''}]}
- else if(t.dataset.cam){camT={k:mode,n:t.dataset.cp,i:+t.dataset.ci};$('camin').click();return}
+ else if(t.dataset.cam){camT={k:mode,n:t.dataset.cp,i:+t.dataset.ci};scanOpen();return}
  else if(t.dataset.limgdel){const b=P[t.dataset.limgdel][+t.dataset.i];if(!await ask('Prajete si vymazať fotku etikety?','Vymazať fotku'))return;delete b.img}
  else if(t.dataset.add){const n=t.dataset.add;const last=P[n][P[n].length-1];P[n].push({lot:'',exp:'',ried:last?last.ried:''})}
  else if(t.dataset.del){const n=t.dataset.del,i=+t.dataset.i,b=P[n][i],store=mode==='tox'?st.pt:st.rg;
@@ -911,27 +912,77 @@ $('home').onclick=()=>{
 };
 $('newcl').onclick=newClient;
 let camT=null;
-const gs1=raw=>{let s=String(raw||'').replace(/^\]d2|^\]Q3|^\]C1/,'');const GS=String.fromCharCode(29);const out={};const fix={'00':18,'01':14,'02':14,'11':6,'12':6,'13':6,'15':6,'16':6,'17':6};
+const gs1=raw=>{let s=String(raw||'').trim().replace(/^\]d2|^\]Q3|^\]C1|^\]e0/,'');const out={};
+ if(/^\(\d{2,4}\)/.test(s)){s.replace(/\((\d{2,4})\)([^(]*)/g,(m,a,v)=>{out[a]=v.trim();return ''});return out}
+ const GS=String.fromCharCode(29);s=s.replace(/^\x1d+/,'');const fix={'00':18,'01':14,'02':14,'11':6,'12':6,'13':6,'15':6,'16':6,'17':6};
  if(!/^\d{2}/.test(s))return out;let g=0;
  while(s.length&&g++<20){if(s[0]===GS){s=s.slice(1);continue}const ai2=s.slice(0,2);
   if(fix[ai2]){out[ai2]=s.slice(2,2+fix[ai2]);s=s.slice(2+fix[ai2]);continue}
-  if(ai2==='10'||ai2==='21'||ai2==='22'||ai2==='30'||ai2==='37'||ai2==='90'||ai2==='91'||ai2==='92'||ai2==='93'||ai2==='94'||ai2==='95'||ai2==='96'||ai2==='97'||ai2==='98'||ai2==='99'){let j=s.indexOf(GS,2);if(j<0)j=s.length;out[ai2]=s.slice(2,j);s=s.slice(j);continue}
-  const ai4=s.slice(0,4);if(/^(240|241|710|711|712|713|714|715)/.test(s.slice(0,3))){let j=s.indexOf(GS,3);if(j<0)j=s.length;s=s.slice(j);continue}
-  if(/^\d{4}/.test(ai4)&&/^(31|32|33|34|35|36)/.test(ai2)){s=s.slice(10);continue}
+  if(/^(10|21|22|30|37|9\d)$/.test(ai2)){let j=s.indexOf(GS,2);if(j<0)j=s.length;out[ai2]=s.slice(2,j);s=s.slice(j);continue}
+  if(/^(240|241|710|711|712|713|714|715)/.test(s.slice(0,3))){let j=s.indexOf(GS,3);if(j<0)j=s.length;s=s.slice(j);continue}
+  if(/^\d{4}/.test(s.slice(0,4))&&/^(31|32|33|34|35|36)/.test(ai2)){s=s.slice(10);continue}
   break}
  return out};
-async function scanCode(file){if(!('BarcodeDetector' in window))return null;
- try{const fm=await BarcodeDetector.getSupportedFormats();const want=['data_matrix','qr_code','code_128','ean_13'].filter(f=>fm.includes(f));if(!want.length)return null;
-  const bmp=await createImageBitmap(file);const r=await new BarcodeDetector({formats:want}).detect(bmp);
-  for(const c of r){const o=gs1(c.rawValue);if(o['10']||o['17'])return o}return null}catch(e){return null}}
-$('camin').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!camT)return;
- const P=PB()[camT.k],b=P&&P[camT.n]&&P[camT.n][camT.i];if(!b)return;
- const o=await scanCode(f);
- if(o){if(o['10'])b.lot=o['10'];if(o['17']){const y=o['17'].slice(0,2),m=o['17'].slice(2,4);b.exp=`${m}/20${y}`}
+/* decoders: the phone's own BarcodeDetector when it reads DataMatrix, plus a bundled offline ZXing (WebAssembly) */
+let bd;async function bdGet(){if(bd!==undefined)return bd;bd=null;try{if('BarcodeDetector' in window){const fm=await BarcodeDetector.getSupportedFormats();const w=['data_matrix','qr_code','code_128','ean_13'].filter(f=>fm.includes(f));if(w.includes('data_matrix'))bd=new BarcodeDetector({formats:w})}}catch(e){}return bd}
+let zxP=null;function zxLoad(){if(zxP)return zxP;zxP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='zx/zxing-reader.js';
+ sc.onload=async()=>{try{await ZXingWASM.prepareZXingModule({overrides:{locateFile:(p,pre)=>p.endsWith('.wasm')?new URL('zx/'+p,location.href).href:pre+p},fireImmediately:true});ok(ZXingWASM)}catch(e){zxP=null;no(e)}};
+ sc.onerror=()=>{zxP=null;no(new Error('zx'))};document.head.appendChild(sc)});return zxP}
+const ZXO={formats:['DataMatrix','QRCode','Code128','EAN13'],tryHarder:true,tryRotate:true,tryInvert:true,tryDownscale:true,textMode:'Plain',maxNumberOfSymbols:4};
+const pick=list=>{let any=null;for(const t of list){const o=gs1(t);if(o['10']||o['17'])return{o,raw:t};if(t&&!any)any=t}return any?{o:null,raw:any}:null};
+async function decodeCanvas(cv,useZx=true){const texts=[];const d=await bdGet();
+ if(d){try{for(const c of await d.detect(cv))texts.push(c.rawValue)}catch(e){}}
+ let r=pick(texts);if(r&&r.o)return r;
+ if(useZx){try{const zx=await zxLoad();const id=cv.getContext('2d').getImageData(0,0,cv.width,cv.height);for(const x of await zx.readBarcodes(id,ZXO))if(x.isValid)texts.push(x.text)}catch(e){}}
+ return pick(texts)}
+function cropTo(src,sw,sh,frac,maxOut){const m=Math.min(sw,sh)*frac,w=frac>=1?sw:m,h=frac>=1?sh:m,x=(sw-w)/2,y=(sh-h)/2,k=Math.min(maxOut/Math.max(w,h),frac>=1?1:2.5);
+ const cv=document.createElement('canvas');cv.width=Math.round(w*k);cv.height=Math.round(h*k);const g=cv.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(src,x,y,w,h,0,0,cv.width,cv.height);return cv}
+async function scanCode(file){let bmp;try{bmp=await createImageBitmap(file)}catch(e){return null}let any=null;
+ for(const [fr,mx] of [[1,2000],[.6,1400],[.35,1000],[1,3200]]){const r=await decodeCanvas(cropTo(bmp,bmp.width,bmp.height,fr,mx));if(r&&r.o)return r;if(r&&!any)any=r}
+ try{const zx=await zxLoad();const t=(await zx.readBarcodes(file,ZXO)).filter(x=>x.isValid).map(x=>x.text);const r=pick(t);if(r&&r.o)return r;if(r&&!any)any=r}catch(e){}
+ return any}
+function camBatch(){if(!camT)return null;const P=PB()[camT.k];return P&&P[camT.n]&&P[camT.n][camT.i]||null}
+async function applyScan(r,file){const b=camBatch();if(!b)return;
+ if(r&&r.o){if(r.o['10'])b.lot=r.o['10'];if(r.o['17']){const y=r.o['17'].slice(0,2),m=r.o['17'].slice(2,4);b.exp=`${m}/20${y}`}
   save();renderProds();toast(`Načítané z 2D kódu: šarža ${b.lot||'?'}, expirácia ${b.exp||'?'}. Skontrolujte údaje.`);return}
- try{b.img=await FCV.putPhoto(await shrink(f));save();renderProds();toast('Kód sa nepodarilo prečítať. Fotka etikety je uložená pri šarži, údaje doplňte ručne.')}catch(err){toast('Fotku sa nepodarilo uložiť.')}
-});
+ if(!file)return;
+ try{b.img=await FCV.putPhoto(await shrink(file));save();renderProds();
+  toast(r?'Kód sa prečítal, ale neobsahuje šaržu ani expiráciu. Fotka etikety je uložená, údaje doplňte ručne.':'Kód sa nepodarilo prečítať. Fotka etikety je uložená pri šarži, údaje doplňte ručne.')}catch(err){toast('Fotku sa nepodarilo uložiť.')}}
+$('camin').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!camT)return;
+ toast('Hľadám 2D kód na fotke…');applyScan(await scanCode(f),f)});
+/* live scanner */
+let scS=null,scOn=false,scN=0;
+function scClose(){scOn=false;if(scS){scS.getTracks().forEach(t=>t.stop());scS=null}$('scv').srcObject=null;$('scan').hidden=true;document.body.classList.remove('scanning')}
+async function scanOpen(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('camin').click();return}
+ $('scan').hidden=false;document.body.classList.add('scanning');$('scmsg').textContent='Spúšťam kameru…';$('sctorch').hidden=true;
+ zxLoad().catch(()=>{});
+ try{scS=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}})}
+ catch(e){scClose();toast('Kamera nie je dostupná, otváram fotoaparát.');$('camin').click();return}
+ if($('scan').hidden){scS.getTracks().forEach(t=>t.stop());scS=null;return}
+ const v=$('scv');v.srcObject=scS;try{await v.play()}catch(e){}
+ const tr=scS.getVideoTracks()[0];try{const cap=tr.getCapabilities?tr.getCapabilities():{};const adv={};
+  if(cap.focusMode&&cap.focusMode.includes('continuous'))adv.focusMode='continuous';
+  if(cap.zoom&&cap.zoom.max>=1.5)adv.zoom=Math.min(2,cap.zoom.max);
+  if(Object.keys(adv).length)await tr.applyConstraints({advanced:[adv]});
+  if(cap.torch)$('sctorch').hidden=false}catch(e){}
+ $('scmsg').textContent='Namierte na 2D kód (štvorček z bodiek) tak, aby bol v rámčeku a ostrý.';
+ scOn=true;scN=0;scLoop()}
+async function scLoop(){if(!scOn)return;const v=$('scv');
+ if(v.readyState>=2&&v.videoWidth){scN++;const fr=scN%3===2?.3:.6;
+  const r=await decodeCanvas(cropTo(v,v.videoWidth,v.videoHeight,fr,fr<.5?900:1100),true);
+  if(!scOn)return;
+  if(r&&r.o){if(navigator.vibrate)navigator.vibrate(80);scClose();applyScan(r,null);return}
+  if(r&&scN%5===0)$('scmsg').textContent='Vidím kód, ale bez šarže. Skúste 2D kód (štvorček) na etikete.'}
+ setTimeout(scLoop,120)}
+$('scx').onclick=scClose;
+$('scfile').onclick=()=>{scClose();$('camin').click()};
+$('sctorch').onclick=async()=>{try{const tr=scS.getVideoTracks()[0];const on=!$('sctorch').classList.contains('on');await tr.applyConstraints({advanced:[{torch:on}]});$('sctorch').classList.toggle('on',on)}catch(e){}};
+$('scshot').onclick=async()=>{const v=$('scv');if(!v.videoWidth)return;scOn=false;$('scmsg').textContent='Spracúvam fotku…';
+ const cv=cropTo(v,v.videoWidth,v.videoHeight,1,4000);const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+ const r=await scanCode(blob);scClose();applyScan(r,blob)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!$('scan').hidden)scClose()});
 document.addEventListener('click',e=>{const im=e.target.closest('.limgw img');if(im)im.closest('.limgw').classList.toggle('big')});
+
 $('printrec').onclick=async()=>{const c=C();
  {const pm=$('printmaps');pm.innerHTML='';$('printprods').innerHTML='';const two=Object.keys(st.pt||{}).length&&Object.keys(st.rg||{}).length;document.body.classList.toggle('pm2',!!two);
   if(two){const m0=mode,a0=addMode;addMode=false;for(const [k,l] of [['tox','Botulotoxín'],['fil','Výplne']]){mode=k;draw();pm.insertAdjacentHTML('beforeend',`<div class="pmap"><h3>Mapa tváre: ${l}</h3><div class="fig">${$('map').outerHTML.replace('id="map"','')}</div></div>`);if(k==='fil')$('printprods').innerHTML=`<h3>Výplne</h3><div class="prods">${$('prods').innerHTML}</div>`}mode=m0;addMode=a0;draw()}}
