@@ -39,7 +39,7 @@ async function loadDb(){const o=await get('kv','db');if(!o)return null;return JS
 async function putPhoto(blob){const id='p'+Date.now().toString(36)+b64(rnd(6)).replace(/[^a-z0-9]/gi,'');const o=await enc(await blob.arrayBuffer());o.type=blob.type;await put('photos',id,o);return id}
 const urls={};
 async function photoUrl(id){if(urls[id])return urls[id];const o=await get('photos',id);if(!o)return '';urls[id]=URL.createObjectURL(new Blob([await dec(o)],{type:o.type||'image/jpeg'}));return urls[id]}
-function hydrate(root){root.querySelectorAll('img[data-pid]').forEach(async im=>{if(im.dataset.ok)return;const u=await photoUrl(im.dataset.pid);if(u){im.src=u;im.dataset.ok=1}})}
+function hydrate(root){return Promise.all([...root.querySelectorAll('img[data-pid]')].map(async im=>{if(!im.dataset.pid)return;if(urls[im.dataset.pid]){if(im.src!==urls[im.dataset.pid])im.src=urls[im.dataset.pid];im.dataset.ok=1}else{const u=await photoUrl(im.dataset.pid);if(u){im.src=u;im.dataset.ok=1}}if(im.src&&im.decode)try{await im.decode()}catch(e){}}))}
 async function gcPhotos(db){const used=new Set();const walk=f=>{if(!f)return;const p=f.photos;if(p)for(const k of ['pred','po'])(p[k]||[]).forEach(x=>x.pid&&used.add(x.pid));const pr=f.prods||{};for(const k in pr)for(const n in pr[k])(pr[k][n]||[]).forEach(b=>b&&b.img&&used.add(b.img))};
  (db.clients||[]).forEach(c=>{(c.recs||[]).forEach(r=>walk(r.f));if(c.draft)walk(c.draft.f)});
  for(const k of await keys('photos'))if(!used.has(k))await del('photos',k)}

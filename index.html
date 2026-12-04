@@ -327,6 +327,7 @@ td.sum .pv{font-size:16px}
  ::placeholder{color:transparent!important;-webkit-text-fill-color:transparent!important}
  #c_roksel,.legend,.lockinfo{display:none!important}
  .pf img{max-height:60mm}
+ .limgw{display:flex!important}.limgw img{width:70mm!important;height:auto!important;max-height:55mm;object-fit:contain!important}.limgw small{display:none}
  #printmaps{display:grid!important;grid-template-columns:1fr 1fr;gap:6mm}#map{max-height:125mm}.pmap .fig svg{max-height:125mm}.mapfig .addpt{display:none!important}.pm2 #printprods{display:block!important;margin-top:10px}#printprods h3{font-size:15px;margin:6px 0}.pm2 .fig:has(> #map){display:none!important}
  .pmap{break-inside:avoid;margin-bottom:10px}.pmap h3{font-size:15px;margin:6px 0}.pmap .fig{max-width:150mm;margin:0 auto}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -931,10 +932,10 @@ $('camin').addEventListener('change',async e=>{const f=e.target.files[0];e.targe
  try{b.img=await FCV.putPhoto(await shrink(f));save();renderProds();toast('Kód sa nepodarilo prečítať. Fotka etikety je uložená pri šarži, údaje doplňte ručne.')}catch(err){toast('Fotku sa nepodarilo uložiť.')}
 });
 document.addEventListener('click',e=>{const im=e.target.closest('.limgw img');if(im)im.closest('.limgw').classList.toggle('big')});
-$('printrec').onclick=()=>{const c=C();
+$('printrec').onclick=async()=>{const c=C();
  {const pm=$('printmaps');pm.innerHTML='';$('printprods').innerHTML='';const two=Object.keys(st.pt||{}).length&&Object.keys(st.rg||{}).length;document.body.classList.toggle('pm2',!!two);
   if(two){const m0=mode,a0=addMode;addMode=false;for(const [k,l] of [['tox','Botulotoxín'],['fil','Výplne']]){mode=k;draw();pm.insertAdjacentHTML('beforeend',`<div class="pmap"><h3>Mapa tváre: ${l}</h3><div class="fig">${$('map').outerHTML.replace('id="map"','')}</div></div>`);if(k==='fil')$('printprods').innerHTML=`<h3>Výplne</h3><div class="prods">${$('prods').innerHTML}</div>`}mode=m0;addMode=a0;draw()}}
-$('prhead').innerHTML=`<img src="icons/logo.svg" alt="" width="34" height="34"><b>FaceChart</b><span>${esc(c.priez||'bez priezviska')}${c.rok?', nar. '+esc(c.rok):''} · ID ${esc(String(c.id).padStart(4,'0'))} · záznam č. ${c.cur} · ${esc(skd(st.f.p_datum))}${st.f.p_prac?' · '+esc(st.f.p_prac):''}${recOf(c.cur)?'':' · NEULOŽENÝ'}</span>`;const t=document.title;document.title=`FaceChart ${c.priez||c.id} zaznam ${c.cur}`;if(window.self!==window.top){toast('V náhľade v Claude je tlač zablokovaná. Tlač do PDF bude fungovať v nainštalovanej aplikácii.');}else window.print();setTimeout(()=>document.title=t,1000)};
+$('prhead').innerHTML=`<img src="icons/logo.svg" alt="" width="34" height="34"><b>FaceChart</b><span>${esc(c.priez||'bez priezviska')}${c.rok?', nar. '+esc(c.rok):''} · ID ${esc(String(c.id).padStart(4,'0'))} · záznam č. ${c.cur} · ${esc(skd(st.f.p_datum))}${st.f.p_prac?' · '+esc(st.f.p_prac):''}${recOf(c.cur)?'':' · NEULOŽENÝ'}</span>`;const t=document.title;document.title=`FaceChart ${c.priez||c.id} zaznam ${c.cur}`;await FCV.hydrate($('workv'));if(window.self!==window.top){toast('V náhľade v Claude je tlač zablokovaná. Tlač do PDF bude fungovať v nainštalovanej aplikácii.');}else window.print();setTimeout(()=>document.title=t,1000)};
 const TH={auto:'automatický (podľa telefónu)',light:'svetlý',dark:'tmavý'};
 const thNow=()=>{try{return localStorage.getItem('fc-theme')||'auto'}catch(e){return 'auto'}};
 const thLabel=()=>{$('m_theme').textContent='Motív: '+TH[thNow()].replace(' (podľa telefónu)','')};thLabel();
