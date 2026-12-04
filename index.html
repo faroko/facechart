@@ -312,6 +312,7 @@ td.sum .pv{font-size:16px}
 .lkcode input[type=file],.lkcode input[type=password]{font:16px Inter,system-ui,sans-serif;width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 #scan{position:fixed;inset:0;z-index:400;background:#000;color:#fff}#scan[hidden]{display:none}#scv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scbox{position:absolute;left:50%;top:50%;width:min(60vw,60vh);height:min(60vw,60vh);transform:translate(-50%,-50%);border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}.scmsg{position:absolute;left:16px;right:16px;top:calc(50% + min(30vw,30vh) + 14px);margin:0;text-align:center;font-size:15px;line-height:1.35;text-shadow:0 1px 3px #000}.scbar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 12px calc(14px + env(safe-area-inset-bottom))}.scbar .btn{min-height:46px}#scan .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6);background:rgba(0,0,0,.35)}#sctorch.on{background:#fff;color:#000}body.scanning{overflow:hidden}
 .menu button[hidden]{display:none!important}
+#bkm input{display:block;width:100%;margin:8px 0;font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}#bkm[hidden],#bklinks[hidden],#bkdlg [hidden]{display:none!important}
 .priezw{position:relative}.dupl{position:absolute;left:0;right:0;top:100%;z-index:60;margin-top:4px;background:var(--bg);border:1.5px solid var(--tox);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:50vh;overflow:auto;color:var(--ink)}.dupl[hidden]{display:none}.duph{margin:0;padding:10px 14px 6px;font-size:12.5px;color:var(--mut)}.dupl button{display:grid;width:100%;text-align:left;font:inherit;font-size:15px;background:none;border:0;border-top:1px solid var(--line);padding:10px 14px;color:var(--ink);cursor:pointer}.dupl button small{font-size:12.5px;color:var(--mut)}.dupl button:hover,.dupl button:focus{background:var(--line)}
 .limgw{display:flex;align-items:center;gap:12px;margin-top:10px}.limgw img{width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}.limgw span{font-size:14px;display:grid}.limgw small{color:var(--mut);font-size:12px}.limgw.big{display:block}.limgw.big img{width:100%;height:auto;max-height:70vh;object-fit:contain;cursor:zoom-out}.limgw.big span{display:none}
 #printmaps,#printprods{display:none}
@@ -351,7 +352,8 @@ td.sum .pv{font-size:16px}
 <label class="f">E-mail, kam posielať zálohy<input type="email" id="bkmail" inputmode="email" autocomplete="email" placeholder="vas@email.sk"></label>
 <p class="note">Záloha je šifrovaný súbor. Otvoriť sa dá len v aplikácii FaceChart s PIN alebo záchranným kódom, ktorý platil v čase zálohy. Aplikácia pripomenie zálohu raz za mesiac.</p>
 <div class="dbtn"><button type="button" class="btn" id="bkclose">Zavrieť</button><button type="button" class="btn pri" id="bkgo">Zálohovať a poslať</button></div>
-<p style="margin:14px 0 0;text-align:center"><button type="button" class="lklink" id="bkrestore">Obnoviť zo zálohy…</button></p></div></div>
+<div id="bkm" hidden><p class="note">Vyberte zálohu (.fcbak) z iného zariadenia a zadajte PIN alebo záchranný kód, ktorý platil v čase tej zálohy. Klienti zo zálohy sa pridajú k tunajším a dostanú nové ID. Tunajší klienti zostanú bez zmeny.</p><input type="file" id="bkmfile" accept=".fcbak,application/octet-stream,application/json"><input type="password" id="bkmsec" autocomplete="off" placeholder="PIN alebo záchranný kód zálohy"><p class="note" id="bkmmsg" aria-live="polite"></p><div class="dbtn"><button type="button" class="btn" id="bkmback">Späť</button><button type="button" class="btn pri" id="bkmgo">Pridať klientov</button></div></div>
+<p style="margin:14px 0 0;text-align:center;display:grid;gap:10px" id="bklinks"><button type="button" class="lklink" id="bkmerge">Pridať klientov zo zálohy iného zariadenia…</button><button type="button" class="lklink" id="bkrestore">Nahradiť všetko zálohou…</button></p></div></div>
 <div class="dlg" id="dlg" hidden><div class="dbox" role="alertdialog" aria-modal="true" aria-labelledby="dlgt"><p id="dlgt"></p><div class="dbtn"><button type="button" class="btn" id="dlgno">Ponechať</button><button type="button" class="btn danger" id="dlgok">Vymazať</button></div></div></div>
 
 <div class="lock" id="lock">
@@ -913,6 +915,26 @@ $('home').onclick=()=>{
  persist();showView('home');
 };
 $('newcl').onclick=newClient;
+function bkMode(m){$('bkm').hidden=!m;$('bklinks').hidden=!!m;$('bkdlg').querySelectorAll('.dbtn:not(#bkm .dbtn),#bkmail,label.f,#bkinfo,#bkdlg .dbox>p.note').forEach(el=>{if(!el.closest('#bkm'))el.hidden=!!m});$('bkmmsg').textContent='';if(!m){$('bkmfile').value='';$('bkmsec').value=''}}
+$('bkmerge').onclick=()=>bkMode(true);$('bkmback').onclick=()=>bkMode(false);
+const recSig=c=>norm(c.priez)+'|'+(c.rok||'')+'|'+JSON.stringify(c.recs||[],(k,v)=>k==='pid'||k==='img'?0:v);
+$('bkmgo').onclick=async()=>{const f=$('bkmfile').files[0],sec=$('bkmsec').value.trim(),msg=$('bkmmsg');
+ if(!f){msg.textContent='Vyberte súbor so zálohou.';return}if(!sec){msg.textContent='Zadajte PIN alebo záchranný kód zálohy.';return}
+ if(!guard())return;
+ $('bkmgo').disabled=true;msg.textContent='Otváram zálohu…';
+ try{const o=await FCV.readBackup(f);const B=await FCV.openBackup(o,sec);const bc=(B.db&&B.db.clients)||[];if(!bc.length)throw new Error('V zálohe nie sú žiadni klienti.');
+  const have=new Set(db.clients.map(recSig));let next=Math.max(db.maxId||0,...db.clients.map(c=>+c.id||0)),add=0,skip=0,first=0;const map={};
+  const np=async id=>{if(!id)return id;if(map[id]!==undefined)return map[id];const bl=await B.photo(id);map[id]=bl?await FCV.putPhoto(bl):'';return map[id]};
+  const fix=async F=>{if(!F)return;const p=F.photos;if(p)for(const k of ['pred','po'])for(const x of (p[k]||[]))if(x&&x.pid)x.pid=await np(x.pid);const pr=F.prods||{};for(const k in pr)for(const n in pr[k])for(const b of (pr[k][n]||[]))if(b&&b.img){const v=await np(b.img);if(v)b.img=v;else delete b.img}};
+  for(const c of bc){if(have.has(recSig(c))){skip++;continue}
+   msg.textContent=`Pridávam klientov… ${add+1} z ${bc.length}`;
+   const nc=JSON.parse(JSON.stringify(c));nc.id=String(++next);if(!first)first=next;
+   for(const r of nc.recs||[])await fix(r.f);if(nc.draft)await fix(nc.draft.f);
+   db.clients.push(nc);add++}
+  db.maxId=next;for(const p of (B.db.prac||[]))if(p&&!db.prac.includes(p))db.prac.push(p);
+  persist();await FCV.flush();fillPrac();bkMode(false);$('bkdlg').hidden=true;showView('home');
+  toast(add?`Pridaných ${add} klientov zo zálohy${add?`, nové ID ${first}${add>1?'–'+next:''}`:''}.${skip?` ${skip} už v zariadení boli, preskočené.`:''}`:'Všetci klienti zo zálohy už v zariadení sú, nič sa nepridalo.')}
+ catch(e){msg.textContent=e.message||'Pridanie zlyhalo.'}finally{$('bkmgo').disabled=false}};
 function dupList(){const box=$('dupl'),c=C();if(!c||c.recs.length||document.activeElement!==$('c_priez')){box.hidden=true;return}
  const toks=norm($('c_priez').value).split(/[^a-z0-9]+/).filter(Boolean);if(!toks.length||toks.join('').length<2){box.hidden=true;return}
  const L=db.clients.filter(x=>x!==c&&(x.priez||'').trim()&&toks.some(t=>t.length>=2&&norm(x.priez).split(/[^a-z0-9]+/).some(w=>w.startsWith(t)))).sort((a,b)=>norm(a.priez).localeCompare(norm(b.priez),'sk')).slice(0,8);
@@ -1045,7 +1067,7 @@ $('bkgo').onclick=async()=>{const b=BK();b.email=$('bkmail').value.trim();const 
  if(!how){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();how='file'}
  bkBanner();$('bkdlg').hidden=true;
  toast(how==='share'?(b.email?`Záloha je odoslaná do vybranej aplikácie. Adresa ${b.email} je skopírovaná, v e-maile ju len vložte.`:'Záloha je odoslaná do vybranej aplikácie.'):'Záloha je uložená do Stiahnutých súborov.')};
-$('bkrestore').onclick=async()=>{if(!await ask('Obnovenie nahradí všetky údaje v tomto zariadení údajmi zo zálohy. Pokračovať?','Pokračovať'))return;$('bkdlg').hidden=true;FCV.restoreUI()};
+$('bkrestore').onclick=async()=>{if(!await ask('Nahradenie vymaže všetkých klientov v tomto zariadení a nahradí ich údajmi zo zálohy. Ak chcete klientov zo zálohy len pridať, zvoľte Pridať klientov zo zálohy. Pokračovať v nahradení?','Nahradiť všetko'))return;$('bkdlg').hidden=true;FCV.restoreUI()};
 $('m_pin').onclick=()=>{menu.hidden=true;FCV.changePin()};
 $('m_lock').onclick=()=>{menu.hidden=true;FCV.lock()};
 window.FCtoast=toast;

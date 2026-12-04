@@ -58,7 +58,15 @@ async function importBackup(o,secret){await flush();let key=null;
  for(const k in o.photos){const p=o.photos[k];await put('photos',k,{iv:p.iv,ct:ub64(p.ct).buffer,type:p.type})}
  if(o.db)await put('kv','db',{iv:o.db.iv,ct:ub64(o.db.ct).buffer});
  meta={v:1,pin:o.meta.pin,rec:o.meta.rec,fails:0};await put('kv','meta',meta);return true}
-window.FCV={saveDb,putPhoto,hydrate,photoUrl,flush,lock,changePin,exportBackup,readBackup,importBackup,restoreUI};
+/* open a backup with its own PIN/recovery code and return plain data, for merging into this device (re-encrypted here with this device's key) */
+async function openBackup(o,secret){let key=null;
+ try{key=await unwrap(secret,o.meta.pin)}catch(e){try{key=await unwrap(normCode(secret),o.meta.rec)}catch(e2){}}
+ if(!key)throw new Error('PIN ani záchranný kód k tejto zálohe nesedí.');
+ const d=o.db?await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(o.db.iv)},key,ub64(o.db.ct)).catch(()=>null):null;if(o.db&&!d)throw new Error('Záloha je poškodená.');
+ const db=d?JSON.parse(td.decode(d)):null;
+ const photo=async id=>{const p=o.photos&&o.photos[id];if(!p)return null;try{return new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(p.iv)},key,ub64(p.ct))],{type:p.type||'image/jpeg'})}catch(e){return null}};
+ return {db,photo}}
+window.FCV={saveDb,putPhoto,hydrate,photoUrl,flush,lock,changePin,exportBackup,readBackup,importBackup,openBackup,restoreUI};
 
 /* ---- lock screen ---- */
 const L=document.getElementById('lock'),A=document.getElementById('app');
