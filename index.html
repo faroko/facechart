@@ -312,6 +312,7 @@ td.sum .pv{font-size:16px}
 .lkcode input[type=file],.lkcode input[type=password]{font:16px Inter,system-ui,sans-serif;width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 #scan{position:fixed;inset:0;z-index:400;background:#000;color:#fff}#scan[hidden]{display:none}#scv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scbox{position:absolute;left:50%;top:50%;width:min(60vw,60vh);height:min(60vw,60vh);transform:translate(-50%,-50%);border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}.scmsg{position:absolute;left:16px;right:16px;top:calc(50% + min(30vw,30vh) + 14px);margin:0;text-align:center;font-size:15px;line-height:1.35;text-shadow:0 1px 3px #000}.scbar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 12px calc(14px + env(safe-area-inset-bottom))}.scbar .btn{min-height:46px}#scan .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6);background:rgba(0,0,0,.35)}#sctorch.on{background:#fff;color:#000}body.scanning{overflow:hidden}
 .menu button[hidden]{display:none!important}
+.xsec{margin-top:26px}.xsec .sh{justify-content:space-between;flex-wrap:wrap}.xall{font-size:14px;color:var(--mut)}.xgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.pair2{display:flex;align-items:center;gap:8px;margin-top:6px}.pair2 input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.pair2 span{color:var(--mut);font-size:14px}.chk.xr input{border-radius:50%}.chk.xr span{display:grid}.chk.xr small{color:var(--mut);font-size:13px}.xfoot{position:sticky;bottom:0;background:var(--bg);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;margin-top:20px;border-top:1.5px solid var(--line)}.xfoot .count{margin:0}#expv .chips{display:flex;flex-wrap:wrap;gap:8px}
 #bkm input{display:block;width:100%;margin:8px 0;font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}#bkm[hidden],#bklinks[hidden],#bkdlg [hidden]{display:none!important}
 .priezw{position:relative}.dupl{position:absolute;left:0;right:0;top:100%;z-index:60;margin-top:4px;background:var(--bg);border:1.5px solid var(--tox);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:50vh;overflow:auto;color:var(--ink)}.dupl[hidden]{display:none}.duph{margin:0;padding:10px 14px 6px;font-size:12.5px;color:var(--mut)}.dupl button{display:grid;width:100%;text-align:left;font:inherit;font-size:15px;background:none;border:0;border-top:1px solid var(--line);padding:10px 14px;color:var(--ink);cursor:pointer}.dupl button small{font-size:12.5px;color:var(--mut)}.dupl button:hover,.dupl button:focus{background:var(--line)}
 .limgw{display:flex;align-items:center;gap:12px;margin-top:10px}.limgw img{width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}.limgw span{font-size:14px;display:grid}.limgw small{color:var(--mut);font-size:12px}.limgw.big{display:block}.limgw.big img{width:100%;height:auto;max-height:70vh;object-fit:contain;cursor:zoom-out}.limgw.big span{display:none}
@@ -378,7 +379,7 @@ td.sum .pv{font-size:16px}
   <h1 class="brand"><img src="icons/logo.svg" alt="" width="40" height="40">FaceChart</h1>
   <div class="acts">
     <div class="menuw"><button type="button" class="btn" id="menubtn" aria-haspopup="true" aria-expanded="false">☰ Menu</button>
-      <div class="menu" id="menu" hidden><button type="button" id="m_cl">Klienti</button><button type="button" id="m_set">Nastavenie formulára</button><button type="button" id="m_del">Vymazať klienta</button><button type="button" id="m_reset" hidden>Načítať vzorových klientov</button><button type="button" id="m_bk">Záloha a obnovenie</button><button type="button" id="m_theme">Motív</button><button type="button" id="m_pin">Zmeniť PIN</button><button type="button" id="m_lock">Zamknúť</button></div></div>
+      <div class="menu" id="menu" hidden><button type="button" id="m_cl">Klienti</button><button type="button" id="m_set">Nastavenie formulára</button><button type="button" id="m_del">Vymazať klienta</button><button type="button" id="m_reset" hidden>Načítať vzorových klientov</button><button type="button" id="m_exp">Export dát (štatistika)</button><button type="button" id="m_bk">Záloha a obnovenie</button><button type="button" id="m_theme">Motív</button><button type="button" id="m_pin">Zmeniť PIN</button><button type="button" id="m_lock">Zamknúť</button></div></div>
     <button type="button" class="btn pri" id="newcl">+ Nový klient</button>
   </div>
 </header>
@@ -392,6 +393,10 @@ td.sum .pv{font-size:16px}
 <p class="count" id="qcount"></p>
 <div class="clist" id="clist" role="list"></div>
 <p class="note samp">Údaje sú šifrované a uložené len v tomto zariadení. Aplikácia sa po 5 minútach nečinnosti zamkne.</p>
+</div>
+<div id="expv" hidden>
+<header class="homebar"><button type="button" class="btn ghost" id="exphome">← Hlavná stránka</button><h1>Export dát</h1></header>
+<div id="expbody"></div>
 </div>
 <div id="setv" hidden>
 <header class="homebar"><button type="button" class="btn ghost" id="sethome">← Hlavná stránka</button><h1>Nastavenie formulára</h1></header>
@@ -881,7 +886,7 @@ $('recsel').addEventListener('change',e=>{
 });
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const lastRec=c=>{const L=[...c.recs];if(c.draft&&!L.some(r=>r.n===c.cur))L.push({n:c.cur,f:c.draft.f});return L.sort((a,b)=>b.n-a.n)[0]||null};
-function showView(v){$('homev').hidden=v!=='home';$('workv').hidden=v!=='work';$('setv').hidden=v!=='set';window.scrollTo(0,0);if(v==='home')renderHome();if(v==='set')renderSet()}
+function showView(v){$('homev').hidden=v!=='home';$('workv').hidden=v!=='work';$('setv').hidden=v!=='set';$('expv').hidden=v!=='exp';if(v==='exp')renderExp();window.scrollTo(0,0);if(v==='home')renderHome();if(v==='set')renderSet()}
 let delMode=false;
 function renderHome(){bkBanner();
  $('delbar').hidden=!delMode;$('clist').classList.toggle('delm',delMode);
@@ -915,6 +920,85 @@ $('home').onclick=()=>{
  persist();showView('home');
 };
 $('newcl').onclick=newClient;
+/* ---- Export dát (CSV) for statistics: filter records, three levels of detail ---- */
+const XS={lvl:'rec',name:false};
+const exDn=(f,k,n)=>n===INE?((f[k+'_inename']||'').trim()||'Iný'):n;
+const exUpm=r=>{const m=/\(([\d.,]+)\s*j\.\s*\/\s*([\d.,]+)\s*ml\)/.exec(r||'');return m?num(m[1])/num(m[2]):null};
+function exRec(c,r){const f=r.f||{},P=f.prods||{},out={c,r,f,bat:[],pts:[],used:{tox:new Set(),fil:new Set()}};
+ const bOf=(k,n,bid)=>{const a=(P[k]&&P[k][n])||[];return a.find(x=>x.id===bid)||a[0]||null};
+ for(const k of ['tox','fil'])for(const n in (P[k]||{})){const nm=exDn(f,k,n);out.used[k].add(nm);(P[k][n]||[]).forEach((b,i)=>out.bat.push({k,n,nm,b,i}))}
+ const pmap={};TOX.forEach(z=>z.p.forEach((q,i)=>{pmap[q[2]||z.n+'_'+i]={zn:z.z,zl:z.m||'',x:q[0]}}));(r.xp||[]).forEach(q=>{const z=TOX.find(t=>t.n===q.z)||{};pmap[q.id]={zn:(z.z||'Iné')+' (doplnený bod)',zl:z.m||'',x:q.x}});
+ for(const id in (r.pt||{})){const v=r.pt[id];if(!v||!v.p)continue;const q=pmap[id]||{zn:'?',zl:'',x:CX};const B=bOf('tox',v.p,v.bid),u=exUpm(B&&B.ried);const nm=exDn(f,'tox',v.p);out.used.tox.add(nm);
+  out.pts.push({k:'tox',n:v.p,nm,lot:B&&B.lot||'',bi:((P.tox&&P.tox[v.p])||[]).indexOf(B),zone:q.zn,lat:q.zl,side:SIDE[sideOf(q.x)],ml:v.ml==null?null:+v.ml,u:v.ml!=null&&u!=null?v.ml*u:null,id})}
+ const rmap={};FIL.forEach(z=>{if(z.id==='ine')return;z.g.forEach((g,i)=>{rmap[z.id+'_'+i]={zn:z.z,zl:z.l||'',x:shapeX(g)}})});(r.xr||[]).forEach(q=>{rmap[q.id]={zn:'Iné',zl:'',x:q.x}});
+ for(const id in (r.rg||{})){const v=r.rg[id];if(!v||!v.p)continue;const q=rmap[id]||{zn:'?',zl:'',x:CX};const B=bOf('fil',v.p,v.bid);const nm=exDn(f,'fil',v.p);out.used.fil.add(nm);
+  out.pts.push({k:'fil',n:v.p,nm,lot:B&&B.lot||'',bi:((P.fil&&P.fil[v.p])||[]).indexOf(B),zone:q.zn,lat:q.zl,side:SIDE[sideOf(q.x)],ml:v.ml==null?null:+v.ml,u:null,id})}
+ out.type=out.used.tox.size&&out.used.fil.size?'komb':out.used.tox.size?'tox':out.used.fil.size?'fil':'none';
+ return out}
+const exAll=()=>{const L=[];for(const c of db.clients)for(const r of (c.recs||[]))L.push(exRec(c,r));return L};
+function exOpts(L){const pr=new Set(db.prac),t=db.set.tox.map(x=>x.n),fl=db.set.fil.map(x=>x.n);let noPr=false;
+ for(const d of L){if(d.f.p_prac)pr.add(d.f.p_prac);else noPr=true;d.used.tox.forEach(n=>{if(!t.includes(n))t.push(n)});d.used.fil.forEach(n=>{if(!fl.includes(n))fl.push(n)})}
+ return {prac:[...pr],noPr,tox:t,fil:fl}}
+function renderExp(){const L=exAll(),O=exOpts(L);const ch=(g,v,l,on=true)=>`<label class="chk"><input type="checkbox" data-g="${g}" value="${esc(v)}"${on?' checked':''}> ${esc(l)}</label>`;
+ const grp=(g,h,items,note)=>`<div class="sec xsec"><div class="sh"><h3>${h}</h3><span class="xall"><button type="button" class="lklink" data-all="${g}">Všetky</button> · <button type="button" class="lklink" data-none="${g}">Žiadne</button></span></div>${note?`<p class="note">${note}</p>`:''}<div class="chips">${items}</div></div>`;
+ const rng=(k,l,type,ph)=>`<div class="f">${l}<div class="pair2"><input type="${type}" data-r="${k}_od" placeholder="${ph?ph[0]:'od'}" aria-label="${l} od"${type==='text'?' inputmode="numeric"':''}><span>až</span><input type="${type}" data-r="${k}_do" placeholder="${ph?ph[1]:'do'}" aria-label="${l} do"${type==='text'?' inputmode="numeric"':''}></div></div>`;
+ $('expbody').innerHTML=`<p class="note">Export obsahuje len uložené záznamy. Zaškrtnite, čo sa má zahrnúť, prázdne pole „od – do“ znamená bez obmedzenia. Súbor CSV sa otvorí v Exceli, Google Tabuľkách aj v štatistických programoch.</p>
+ <div class="sec xsec"><div class="sh"><h3>Rozsah</h3></div><div class="xgrid">${rng('id','ID klienta','text',['od','do'])}${rng('dat','Dátum ošetrenia','date')}${rng('rok','Rok narodenia','text',['rrrr','rrrr'])}</div></div>
+ ${grp('prac','Pracoviská',O.prac.map(p=>ch('prac',p,p)).join('')+(O.noPr?ch('prac','','bez pracoviska'):''))}
+ ${grp('typ','Typ ošetrenia',ch('typ','tox','Len toxín')+ch('typ','fil','Len výplň')+ch('typ','komb','Kombinované (toxín aj výplň)')+ch('typ','none','Bez prípravku',false))}
+ ${grp('tox','Toxíny',O.tox.map(n=>ch('tox',n,n)).join('')||'<p class="note">Zatiaľ žiadne.</p>','Záznam sa zahrnie, ak obsahuje aspoň jeden zaškrtnutý prípravok. Do súčtov a riadkov idú len zaškrtnuté prípravky.')}
+ ${grp('fil','Výplne',O.fil.map(n=>ch('fil',n,n)).join('')||'<p class="note">Zatiaľ žiadne.</p>')}
+ <div class="sec xsec"><div class="sh"><h3>Podoba súboru</h3></div>
+  <label class="chk xr"><input type="radio" name="xlvl" value="rec"${XS.lvl==='rec'?' checked':''}> <span><b>Jeden riadok = jedno ošetrenie</b><small>dátum, pracovisko, typ, súčty jednotiek a ml, stĺpec pre každý prípravok</small></span></label>
+  <label class="chk xr"><input type="radio" name="xlvl" value="prod"${XS.lvl==='prod'?' checked':''}> <span><b>Jeden riadok = prípravok a šarža v ošetrení</b><small>šarža, expirácia, riedenie, počet vpichov, ml a jednotky</small></span></label>
+  <label class="chk xr"><input type="radio" name="xlvl" value="pt"${XS.lvl==='pt'?' checked':''}> <span><b>Jeden riadok = jeden vpich alebo oblasť</b><small>zóna, strana, prípravok, šarža, ml a jednotky (najpodrobnejšie)</small></span></label>
+  <label class="chk"><input type="checkbox" data-x="name"${XS.name?' checked':''}> Pridať priezvisko klienta (inak len ID, vhodnejšie pre štatistiku a GDPR)</label></div>
+ <div class="xfoot"><p id="excount" class="count" aria-live="polite"></p><button type="button" class="btn pri" id="exgo">Stiahnuť CSV</button></div>`;
+ exCount()}
+function exFilter(){const B=$('expbody'),gv=g=>[...B.querySelectorAll(`input[data-g="${g}"]`)].filter(i=>i.checked).map(i=>i.value),rv=k=>(B.querySelector(`[data-r="${k}"]`)||{}).value||'';
+ const F={prac:new Set(gv('prac')),typ:new Set(gv('typ')),tox:new Set(gv('tox')),fil:new Set(gv('fil'))};
+ const n=(v)=>v.trim()===''?null:+v.replace(/^0+(?=\d)/,'');const idA=n(rv('id_od')),idB=n(rv('id_do')),rA=n(rv('rok_od')),rB=n(rv('rok_do')),dA=rv('dat_od'),dB=rv('dat_do');
+ const L=exAll().filter(d=>{const id=+d.c.id,rok=+d.c.rok||null,dt=d.f.p_datum||'';
+  if(idA!=null&&id<idA||idB!=null&&id>idB)return false;
+  if((rA!=null||rB!=null)&&(!rok||rA!=null&&rok<rA||rB!=null&&rok>rB))return false;
+  if((dA||dB)&&(!dt||dA&&dt<dA||dB&&dt>dB))return false;
+  if(!F.prac.has(d.f.p_prac||''))return false;
+  if(!F.typ.has(d.type))return false;
+  if(d.type==='none')return true;
+  return [...d.used.tox].some(x=>F.tox.has(x))||[...d.used.fil].some(x=>F.fil.has(x))});
+ return {L,F}}
+function exCount(){const {L}=exFilter();const k=new Set(L.map(d=>d.c.id)).size;const w=(n,a,b,c)=>n===1?a:n>=2&&n<=4?b:c;
+ $('excount').textContent=`Vybrané: ${L.length} ${w(L.length,'ošetrenie','ošetrenia','ošetrení')} u ${k} ${w(k,'klienta','klientov','klientov')}`;$('exgo').disabled=!L.length}
+const csvN=v=>v==null||v===''||isNaN(v)?'':String(Math.round(v*10000)/10000).replace('.',',');
+const csvQ=v=>{const s=String(v==null?'':v);return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+function exBuild(){const {L,F}=exFilter(),lvl=XS.lvl,nm=XS.name;const ok=(k,n)=>F[k].has(n);
+ const age=d=>{const y=+(d.f.p_datum||'').slice(0,4),r=+d.c.rok;return y&&r?y-r:''};
+ const typL={tox:'toxín',fil:'výplň',komb:'kombinované',none:'bez prípravku'};
+ const base=d=>[d.c.id,...(nm?[d.c.priez||'']:[]),d.c.rok||'',age(d),d.r.n,d.f.p_datum||'',d.f.p_prac||'',typL[d.type]];
+ const bh=['id_klienta',...(nm?['priezvisko']:[]),'rok_narodenia','vek_pri_osetreni','cislo_zaznamu','datum_osetrenia','pracovisko','typ_osetrenia'];
+ const rows=[];let head;
+ if(lvl==='rec'){const tN=[],fN=[];for(const d of L){d.used.tox.forEach(n=>{if(ok('tox',n)&&!tN.includes(n))tN.push(n)});d.used.fil.forEach(n=>{if(ok('fil',n)&&!fN.includes(n))fN.push(n)})}
+  head=[...bh,'toxiny','vyplne','toxin_jednotky_spolu','toxin_ml_spolu','toxin_pocet_vpichov','vypln_ml_spolu','vypln_pocet_oblasti','toxin_ine_rucne_jednotky',...tN.map(n=>'j_'+n),...fN.map(n=>'ml_'+n)];
+  for(const d of L){const P=d.pts.filter(p=>ok(p.k,p.nm)),T=P.filter(p=>p.k==='tox'),Fi=P.filter(p=>p.k==='fil');const s=(a,f)=>a.reduce((x,p)=>x+(p[f]||0),0);
+   rows.push([...base(d),[...d.used.tox].filter(n=>ok('tox',n)).join(', '),[...d.used.fil].filter(n=>ok('fil',n)).join(', '),csvN(s(T,'u')),csvN(s(T,'ml')),T.length,csvN(s(Fi,'ml')),Fi.length,csvN(num(d.f.tu8)||null),
+    ...tN.map(n=>csvN(s(T.filter(p=>p.nm===n),'u')||(d.used.tox.has(n)?0:null))),...fN.map(n=>csvN(s(Fi.filter(p=>p.nm===n),'ml')||(d.used.fil.has(n)?0:null)))])}}
+ else if(lvl==='prod'){head=[...bh,'kategoria','pripravok','sarza','expiracia','riedenie','jednotky_na_ml','pocet_vpichov_alebo_oblasti','ml_spolu','jednotky_spolu'];
+  for(const d of L)for(const x of d.bat){if(!ok(x.k,x.nm))continue;const P=d.pts.filter(p=>p.k===x.k&&p.n===x.n&&p.bi===x.i);const upm=x.k==='tox'?exUpm(x.b.ried):null;
+   rows.push([...base(d),x.k==='tox'?'toxín':'výplň',x.nm,x.b.lot||'',x.b.exp||'',x.b.ried||'',csvN(upm),P.length,csvN(P.reduce((a,p)=>a+(p.ml||0),0)),x.k==='tox'?csvN(P.reduce((a,p)=>a+(p.u||0),0)):''])}}
+ else{head=[...bh,'kategoria','pripravok','sarza','zona','zona_latinsky','strana_klienta','ml','jednotky','bod'];
+  for(const d of L)for(const p of d.pts){if(!ok(p.k,p.nm))continue;rows.push([...base(d),p.k==='tox'?'toxín':'výplň',p.nm,p.lot,p.zone,p.lat,p.side,csvN(p.ml),csvN(p.u),p.id])}}
+ return {csv:'﻿'+[head,...rows].map(r=>r.map(csvQ).join(';')).join('\r\n')+'\r\n',n:rows.length}}
+$('m_exp').onclick=()=>{menu.hidden=true;delMode=false;showView('exp')};
+$('exphome').onclick=()=>showView('home');
+$('expv').addEventListener('click',e=>{const a=e.target.closest('[data-all],[data-none]');if(!a)return;const g=a.dataset.all||a.dataset.none;$('expbody').querySelectorAll(`input[data-g="${g}"]`).forEach(i=>i.checked=!!a.dataset.all);exCount()});
+$('expv').addEventListener('change',e=>{const t=e.target;if(t.name==='xlvl')XS.lvl=t.value;if(t.dataset.x==='name')XS.name=t.checked;exCount()});
+$('expv').addEventListener('input',e=>{if(e.target.dataset.r)exCount()});
+$('expv').addEventListener('click',async e=>{if(e.target.id!=='exgo')return;const {csv,n}=exBuild();if(!n){toast('Pre zvolený filter nie sú žiadne riadky.');return}
+ const lv={rec:'osetrenia',prod:'pripravky',pt:'vpichy'}[XS.lvl],name=`FaceChart-export-${lv}-${today()}.csv`,blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),file=new File([blob],name,{type:'text/csv'});
+ let how='';if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'FaceChart export'});how='share'}catch(err){if(err.name==='AbortError')return}}
+ if(!how){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();how='file'}
+ toast(`${how==='share'?'Export je odoslaný do vybranej aplikácie':'Export je uložený do Stiahnutých súborov'} (${n} riadkov). Súbor nie je šifrovaný, narábajte s ním opatrne.`)});
+
 function bkMode(m){$('bkm').hidden=!m;$('bklinks').hidden=!!m;$('bkdlg').querySelectorAll('.dbtn:not(#bkm .dbtn),#bkmail,label.f,#bkinfo,#bkdlg .dbox>p.note').forEach(el=>{if(!el.closest('#bkm'))el.hidden=!!m});$('bkmmsg').textContent='';if(!m){$('bkmfile').value='';$('bkmsec').value=''}}
 $('bkmerge').onclick=()=>bkMode(true);$('bkmback').onclick=()=>bkMode(false);
 const recSig=c=>norm(c.priez)+'|'+(c.rok||'')+'|'+JSON.stringify(c.recs||[],(k,v)=>k==='pid'||k==='img'?0:v);
