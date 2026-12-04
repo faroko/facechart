@@ -311,6 +311,7 @@ td.sum .pv{font-size:16px}
 .bkban{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;border:1.5px solid var(--tox);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:15px}.bkban[hidden]{display:none}
 .lkcode input[type=file],.lkcode input[type=password]{font:16px Inter,system-ui,sans-serif;width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 #scan{position:fixed;inset:0;z-index:400;background:#000;color:#fff}#scan[hidden]{display:none}#scv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scbox{position:absolute;left:50%;top:50%;width:min(60vw,60vh);height:min(60vw,60vh);transform:translate(-50%,-50%);border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}.scmsg{position:absolute;left:16px;right:16px;top:calc(50% + min(30vw,30vh) + 14px);margin:0;text-align:center;font-size:15px;line-height:1.35;text-shadow:0 1px 3px #000}.scbar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 12px calc(14px + env(safe-area-inset-bottom))}.scbar .btn{min-height:46px}#scan .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6);background:rgba(0,0,0,.35)}#sctorch.on{background:#fff;color:#000}body.scanning{overflow:hidden}
+.menu button[hidden]{display:none!important}
 .limgw{display:flex;align-items:center;gap:12px;margin-top:10px}.limgw img{width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}.limgw span{font-size:14px;display:grid}.limgw small{color:var(--mut);font-size:12px}.limgw.big{display:block}.limgw.big img{width:100%;height:auto;max-height:70vh;object-fit:contain;cursor:zoom-out}.limgw.big span{display:none}
 #printmaps,#printprods{display:none}
 .lkpad[hidden],.lkcode[hidden],.lkdots[hidden],.lklink[hidden]{display:none}
@@ -374,7 +375,7 @@ td.sum .pv{font-size:16px}
   <h1 class="brand"><img src="icons/logo.svg" alt="" width="40" height="40">FaceChart</h1>
   <div class="acts">
     <div class="menuw"><button type="button" class="btn" id="menubtn" aria-haspopup="true" aria-expanded="false">☰ Menu</button>
-      <div class="menu" id="menu" hidden><button type="button" id="m_cl">Klienti</button><button type="button" id="m_set">Nastavenie formulára</button><button type="button" id="m_del">Vymazať klienta</button><button type="button" id="m_reset">Načítať vzorových klientov</button><button type="button" id="m_bk">Záloha a obnovenie</button><button type="button" id="m_theme">Motív</button><button type="button" id="m_pin">Zmeniť PIN</button><button type="button" id="m_lock">Zamknúť</button></div></div>
+      <div class="menu" id="menu" hidden><button type="button" id="m_cl">Klienti</button><button type="button" id="m_set">Nastavenie formulára</button><button type="button" id="m_del">Vymazať klienta</button><button type="button" id="m_reset" hidden>Načítať vzorových klientov</button><button type="button" id="m_bk">Záloha a obnovenie</button><button type="button" id="m_theme">Motív</button><button type="button" id="m_pin">Zmeniť PIN</button><button type="button" id="m_lock">Zamknúť</button></div></div>
     <button type="button" class="btn pri" id="newcl">+ Nový klient</button>
   </div>
 </header>
