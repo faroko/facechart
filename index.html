@@ -308,6 +308,8 @@ td.sum .pv{font-size:16px}
 .lkcode{display:grid;gap:12px;text-align:left;width:100%}.lkcode .code{font:700 20px ui-monospace,Menlo,monospace;letter-spacing:1px;text-align:center;padding:14px;border:2px dashed var(--tox);border-radius:10px;word-break:break-all}
 .lkcode input[type=text]{font:600 17px ui-monospace,Menlo,monospace;text-transform:uppercase}.lkrow{display:flex;gap:10px;justify-content:flex-end}
 .prhead{display:none}
+.bkban{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;border:1.5px solid var(--tox);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:15px}.bkban[hidden]{display:none}
+.lkcode input[type=file],.lkcode input[type=password]{font:16px Inter,system-ui,sans-serif;width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .limgw{display:flex;align-items:center;gap:12px;margin-top:10px}.limgw img{width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}.limgw span{font-size:14px;display:grid}.limgw small{color:var(--mut);font-size:12px}.limgw.big{display:block}.limgw.big img{width:100%;height:auto;max-height:70vh;object-fit:contain;cursor:zoom-out}.limgw.big span{display:none}
 #printmaps,#printprods{display:none}
 .lkpad[hidden],.lkcode[hidden],.lkdots[hidden],.lklink[hidden]{display:none}
@@ -340,6 +342,12 @@ td.sum .pv{font-size:16px}
 <div class="dcust"><label class="f">Iný objem (ml)<input type="text" class="dml" inputmode="decimal" placeholder="napr. 0,06"></label><p class="dcalc" id="dcalc"></p></div>
 <div class="dbtn"><button type="button" class="btn danger" id="drem">Zrušiť vpich</button><span class="sp"></span><button type="button" class="btn" id="dback">Späť</button><button type="button" class="btn pri" id="dsave">Uložiť</button></div>
 </div></div>
+<div class="dlg" id="bkdlg" hidden><div class="dbox" role="dialog" aria-modal="true" aria-labelledby="bkt"><p class="dt" id="bkt">Záloha a obnovenie</p>
+<p class="note" id="bkinfo"></p>
+<label class="f">E-mail, kam posielať zálohy<input type="email" id="bkmail" inputmode="email" autocomplete="email" placeholder="vas@email.sk"></label>
+<p class="note">Záloha je šifrovaný súbor. Otvoriť sa dá len v aplikácii FaceChart s PIN alebo záchranným kódom, ktorý platil v čase zálohy. Aplikácia pripomenie zálohu raz za mesiac.</p>
+<div class="dbtn"><button type="button" class="btn" id="bkclose">Zavrieť</button><button type="button" class="btn pri" id="bkgo">Zálohovať a poslať</button></div>
+<p style="margin:14px 0 0;text-align:center"><button type="button" class="lklink" id="bkrestore">Obnoviť zo zálohy…</button></p></div></div>
 <div class="dlg" id="dlg" hidden><div class="dbox" role="alertdialog" aria-modal="true" aria-labelledby="dlgt"><p id="dlgt"></p><div class="dbtn"><button type="button" class="btn" id="dlgno">Ponechať</button><button type="button" class="btn danger" id="dlgok">Vymazať</button></div></div></div>
 
 <div class="lock" id="lock">
@@ -351,6 +359,8 @@ td.sum .pv{font-size:16px}
   <div class="lkpad" id="lk_pad" hidden><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><span></span><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Zmazať">⌫</button></div>
   <div id="lk_code" hidden class="lkcode"><p>Toto je váš <b>záchranný kód</b>. Použijete ho, ak zabudnete PIN. Zapíšte si ho a odložte mimo zariadenia. Bez PIN aj bez kódu sa údaje obnoviť nedajú.</p><p class="code" id="lk_codev"></p><label class="chk"><input type="checkbox" id="lk_codechk"> Kód mám zapísaný</label><button type="button" class="btn pri" id="lk_codeok">Pokračovať</button></div>
   <div id="lk_rec" hidden class="lkcode"><p>Zadajte záchranný kód (20 znakov).</p><input type="text" id="lk_recin" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX"><div class="lkrow"><button type="button" class="btn" id="lk_recback">Späť</button><button type="button" class="btn pri" id="lk_recok">Overiť kód</button></div></div>
+  <div id="lk_rs" hidden class="lkcode"><p>Vyberte súbor so zálohou (.fcbak) a zadajte PIN alebo záchranný kód, ktorý platil v čase zálohy. Údaje v tomto zariadení sa nahradia zálohou.</p><input type="file" id="lk_rsfile"><input type="password" id="lk_rssec" autocomplete="off" placeholder="PIN alebo záchranný kód"><div class="lkrow"><button type="button" class="btn" id="lk_rsback">Späť</button><button type="button" class="btn pri" id="lk_rsok">Obnoviť</button></div></div>
+  <button type="button" class="lklink" id="lk_restore" hidden>Mám zálohu, obnoviť údaje</button>
   <button type="button" class="lklink" id="lk_forgot" hidden>Zabudli ste PIN?</button>
   <button type="button" class="lklink" id="lk_cancel" hidden>Zrušiť</button>
  </div>
@@ -362,7 +372,7 @@ td.sum .pv{font-size:16px}
   <h1 class="brand"><img src="icons/logo.svg" alt="" width="40" height="40">FaceChart</h1>
   <div class="acts">
     <div class="menuw"><button type="button" class="btn" id="menubtn" aria-haspopup="true" aria-expanded="false">☰ Menu</button>
-      <div class="menu" id="menu" hidden><button type="button" id="m_cl">Klienti</button><button type="button" id="m_set">Nastavenie formulára</button><button type="button" id="m_del">Vymazať klienta</button><button type="button" id="m_reset">Načítať vzorových klientov</button><button type="button" id="m_theme">Motív</button><button type="button" id="m_pin">Zmeniť PIN</button><button type="button" id="m_lock">Zamknúť</button></div></div>
+      <div class="menu" id="menu" hidden><button type="button" id="m_cl">Klienti</button><button type="button" id="m_set">Nastavenie formulára</button><button type="button" id="m_del">Vymazať klienta</button><button type="button" id="m_reset">Načítať vzorových klientov</button><button type="button" id="m_bk">Záloha a obnovenie</button><button type="button" id="m_theme">Motív</button><button type="button" id="m_pin">Zmeniť PIN</button><button type="button" id="m_lock">Zamknúť</button></div></div>
     <button type="button" class="btn pri" id="newcl">+ Nový klient</button>
   </div>
 </header>
@@ -372,6 +382,7 @@ td.sum .pv{font-size:16px}
   <label class="f">Zoradiť<select id="qsort"><option value="d">Posledná návšteva</option><option value="n">Priezvisko</option><option value="i">ID klienta</option></select></label>
 </div>
 <div class="delbar" id="delbar" hidden><span>Ťuknite na klienta, ktorého chcete vymazať.</span><button type="button" class="btn" id="deldone">Hotovo</button></div>
+<div class="bkban" id="bkban" hidden><span></span><button type="button" class="btn pri" id="bkbtn">Zálohovať teraz</button></div>
 <p class="count" id="qcount"></p>
 <div class="clist" id="clist" role="list"></div>
 <p class="note samp">Údaje sú šifrované a uložené len v tomto zariadení. Aplikácia sa po 5 minútach nečinnosti zamkne.</p>
@@ -807,7 +818,7 @@ document.querySelector('.photos').addEventListener('change',e=>{const t=e.target
 document.querySelector('.photos').addEventListener('click',async e=>{const t=e.target.closest('[data-pdel]');if(!t)return;
  if(!await ask('Prajete si vymazať túto fotku?','Vymazať fotku'))return;PH()[t.dataset.pdel].splice(+t.dataset.pi,1);save();renderPhotos()});
 const CLIENT=['camin','c_mob','c_mail','c_priez','c_rok','c_roksel','c_id','recsel','q','qprac','qsort','zsel'];
-const fields=[...document.querySelectorAll('input[id],textarea[id],select[id]')].filter(el=>!CLIENT.includes(el.id));
+const fields=[...document.querySelectorAll('input[id],textarea[id],select[id]')].filter(el=>!CLIENT.includes(el.id)&&!el.closest('#lock,#bkdlg'));
 const $=id=>document.getElementById(id);
 const toastEl=$('toast');let tt;
 const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),3500)};
@@ -849,8 +860,12 @@ $('newrec').onclick=()=>{
  if(!guard())return;
  const n=Math.max(0,...C().recs.map(r=>r.n))+1;
  const last=st.f.p_prac||'';
- C().cur=n;st={f:{p_datum:today(),p_prac:last},pt:{},rg:{},xp:[],xr:[]};dirty=false;editing=true;delete C().draft;persist();fill();
- window.scrollTo({top:0,behavior:'smooth'});toast(`Nový záznam č. ${n}. Po vyplnení ho uložte.`);
+ const prev=[...C().recs].sort((a,b)=>b.n-a.n)[0],pp=prev&&prev.f.prods||{},prods={tox:{},fil:{}};let cnt=0;
+ for(const k of ['tox','fil'])for(const nm in (pp[k]||{})){const B=pp[k][nm]||[];prods[k][nm]=[{lot:'',exp:'',ried:(B[0]||{}).ried||''}];cnt++}
+ C().cur=n;st={f:{p_datum:today(),p_prac:last,prods},pt:{},rg:{},xp:[],xr:[]};if(prev)for(const k of ['tox','fil'])if(prev.f[k+'_inename'])st.f[k+'_inename']=prev.f[k+'_inename'];
+ if(cnt&&!Object.keys(prods.tox).length&&Object.keys(prods.fil).length)mode='fil';else mode='tox';
+ dirty=false;editing=true;delete C().draft;persist();fill();
+ window.scrollTo({top:0,behavior:'smooth'});toast(`Nový záznam č. ${n}.`+(cnt?' Prípravky a riedenia sú prevzaté z minulého záznamu, doplňte šarže.':' Po vyplnení ho uložte.'));
 };
 $('recsel').addEventListener('change',e=>{
  const n=+e.target.value;
@@ -862,7 +877,7 @@ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const lastRec=c=>{const L=[...c.recs];if(c.draft&&!L.some(r=>r.n===c.cur))L.push({n:c.cur,f:c.draft.f});return L.sort((a,b)=>b.n-a.n)[0]||null};
 function showView(v){$('homev').hidden=v!=='home';$('workv').hidden=v!=='work';$('setv').hidden=v!=='set';window.scrollTo(0,0);if(v==='home')renderHome();if(v==='set')renderSet()}
 let delMode=false;
-function renderHome(){
+function renderHome(){bkBanner();
  $('delbar').hidden=!delMode;$('clist').classList.toggle('delm',delMode);
  const qp=$('qprac'),pv=qp.value;qp.innerHTML='<option value="">Všetky pracoviská</option>'+db.prac.map(p=>`<option${p===pv?' selected':''}>${esc(p)}</option>`).join('');
  const toks=norm($('q').value).split(/\s+/).filter(Boolean),pr=qp.value,srt=$('qsort').value;
@@ -925,6 +940,25 @@ const thNow=()=>{try{return localStorage.getItem('fc-theme')||'auto'}catch(e){re
 const thLabel=()=>{$('m_theme').textContent='Motív: '+TH[thNow()].replace(' (podľa telefónu)','')};thLabel();
 $('m_theme').onclick=()=>{const order=['auto','light','dark'],n=order[(order.indexOf(thNow())+1)%3];try{localStorage.setItem('fc-theme',n)}catch(e){}
  if(n==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=n;thLabel();toast('Motív: '+TH[n]+'. Ďalším ťuknutím ho zmeníte.')};
+const BK=()=>{db.set.backup=db.set.backup||{};return db.set.backup};
+const dsince=d=>d?Math.floor((Date.now()-new Date(d).getTime())/864e5):null;
+function bkBanner(){const b=BK(),d=dsince(b.last),el=$('bkban');const need=db.clients.length>0&&(d==null||d>=30);el.hidden=!need;if(need)el.querySelector('span').textContent=d==null?'Údaje ešte neboli zálohované.':`Posledná záloha pred ${d} dňami. Je čas na mesačnú zálohu.`}
+function openBk(){const b=BK();$('bkmail').value=b.email||'';$('bkinfo').textContent=b.last?`Posledná záloha: ${skd(b.last.slice(0,10))}.`:'Zatiaľ žiadna záloha.';$('bkdlg').hidden=false}
+$('m_bk').onclick=()=>{menu.hidden=true;openBk()};$('bkbtn').onclick=openBk;
+$('bkclose').onclick=()=>{$('bkdlg').hidden=true};
+$('bkmail').addEventListener('change',e=>{BK().email=e.target.value.trim();persist()});
+$('bkgo').onclick=async()=>{const b=BK();b.email=$('bkmail').value.trim();const prevLast=b.last;b.last=new Date().toISOString();persist();
+ let blob;try{blob=await FCV.exportBackup()}catch(e){b.last=prevLast;persist();toast('Zálohu sa nepodarilo vytvoriť.');return}
+ const name=`FaceChart-zaloha-${today()}.fcbak`,file=new File([blob],name,{type:'application/octet-stream'});
+ const text=`Šifrovaná záloha FaceChart z ${skd(today())}. Otvoriť sa dá len v aplikácii FaceChart (Menu → Záloha a obnovenie → Obnoviť zo zálohy).`;
+ let how='';
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+  if(b.email&&navigator.clipboard)try{await navigator.clipboard.writeText(b.email)}catch(e){}
+  try{await navigator.share({files:[file],title:'FaceChart záloha',text});how='share'}catch(e){if(e.name==='AbortError'){b.last=prevLast;persist();toast('Záloha nebola odoslaná.');return}}}
+ if(!how){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();how='file'}
+ bkBanner();$('bkdlg').hidden=true;
+ toast(how==='share'?(b.email?`Záloha je odoslaná do vybranej aplikácie. Adresa ${b.email} je skopírovaná, v e-maile ju len vložte.`:'Záloha je odoslaná do vybranej aplikácie.'):'Záloha je uložená do Stiahnutých súborov.')};
+$('bkrestore').onclick=async()=>{if(!await ask('Obnovenie nahradí všetky údaje v tomto zariadení údajmi zo zálohy. Pokračovať?','Pokračovať'))return;$('bkdlg').hidden=true;FCV.restoreUI()};
 $('m_pin').onclick=()=>{menu.hidden=true;FCV.changePin()};
 $('m_lock').onclick=()=>{menu.hidden=true;FCV.lock()};
 window.FCtoast=toast;

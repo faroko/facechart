@@ -44,7 +44,21 @@ async function gcPhotos(db){const used=new Set();const walk=f=>{if(!f)return;con
  (db.clients||[]).forEach(c=>{(c.recs||[]).forEach(r=>walk(r.f));if(c.draft)walk(c.draft.f)});
  for(const k of await keys('photos'))if(!used.has(k))await del('photos',k)}
 function flush(){return chain}
-window.FCV={saveDb,putPhoto,hydrate,photoUrl,flush,lock,changePin};
+/* ---- backup: a copy of the already-encrypted data plus the wrapped keys; opens only with the PIN or recovery code valid when it was made ---- */
+const bufB64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+async function exportBackup(){await flush();const m=await get('kv','meta'),d=await get('kv','db');const ph={};
+ for(const k of await keys('photos')){const o=await get('photos',k);ph[k]={iv:o.iv,ct:bufB64(o.ct),type:o.type}}
+ return new Blob([JSON.stringify({facechart:1,created:new Date().toISOString(),meta:{v:m.v,pin:m.pin,rec:m.rec},db:d?{iv:d.iv,ct:bufB64(d.ct)}:null,photos:ph})],{type:'application/octet-stream'})}
+async function readBackup(file){let o;try{o=JSON.parse(await file.text())}catch(e){throw new Error('Súbor nie je záloha FaceChart.')}if(!o||o.facechart!==1||!o.meta)throw new Error('Súbor nie je záloha FaceChart.');return o}
+async function importBackup(o,secret){await flush();let key=null;
+ try{key=await unwrap(secret,o.meta.pin)}catch(e){try{key=await unwrap(normCode(secret),o.meta.rec)}catch(e2){}}
+ if(!key)throw new Error('PIN ani záchranný kód k tejto zálohe nesedí.');
+ const test=o.db?await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(o.db.iv)},key,ub64(o.db.ct)).catch(()=>null):true;if(!test)throw new Error('Záloha je poškodená.');
+ await tx('photos','readwrite',s=>s.clear());await del('kv','db');
+ for(const k in o.photos){const p=o.photos[k];await put('photos',k,{iv:p.iv,ct:ub64(p.ct).buffer,type:p.type})}
+ if(o.db)await put('kv','db',{iv:o.db.iv,ct:ub64(o.db.ct).buffer});
+ meta={v:1,pin:o.meta.pin,rec:o.meta.rec,fails:0};await put('kv','meta',meta);return true}
+window.FCV={saveDb,putPhoto,hydrate,photoUrl,flush,lock,changePin,exportBackup,readBackup,importBackup,restoreUI};
 
 /* ---- lock screen ---- */
 const L=document.getElementById('lock'),A=document.getElementById('app');
@@ -52,8 +66,8 @@ const $=id=>document.getElementById(id);
 let mode,first='',buf='',busy=false;
 function show(m,msg){mode=m;buf='';$('lk_msg').textContent=msg||'';
  const t={unlock:'Zadajte PIN',set1:'Zvoľte si PIN (6 číslic)',set2:'Zopakujte PIN',old:'Zadajte súčasný PIN',new1:'Zadajte nový PIN',new2:'Zopakujte nový PIN'}[m];
- $('lk_title').textContent=t||'';$('lk_pad').hidden=!t;$('lk_dots').hidden=!t;$('lk_code').hidden=m!=='code';$('lk_rec').hidden=m!=='rec';
- $('lk_forgot').hidden=m!=='unlock';$('lk_cancel').hidden=!(m==='old'||m==='new1'||m==='new2');dots()}
+ $('lk_title').textContent=m==='restore'?'Obnovenie zo zálohy':(t||'');$('lk_pad').hidden=!t;$('lk_dots').hidden=!t;$('lk_code').hidden=m!=='code';$('lk_rec').hidden=m!=='rec';
+ $('lk_forgot').hidden=m!=='unlock';$('lk_rs').hidden=m!=='restore';$('lk_restore').hidden=m!=='set1';$('lk_cancel').hidden=!(m==='old'||m==='new1'||m==='new2');dots()}
 function dots(){$('lk_dots').innerHTML=Array.from({length:PINLEN},(_,i)=>`<i class="${i<buf.length?'on':''}"></i>`).join('')}
 function key(d){if(busy||$('lk_pad').hidden)return;if(d==='del'){buf=buf.slice(0,-1);dots();return}if(buf.length>=PINLEN)return;buf+=d;dots();if(buf.length===PINLEN)setTimeout(done,120)}
 async function wait(){const f=meta.fails||0;if(f<5)return 0;const sec=Math.min(30*2**(f-5),3600);const left=Math.ceil(((meta.failAt||0)+sec*1000-Date.now())/1000);return left>0?left:0}
@@ -86,6 +100,14 @@ $('lk_codeok').onclick=()=>{if(!$('lk_codechk').checked){$('lk_msg').textContent
 $('lk_forgot').onclick=()=>show('rec');
 $('lk_recback').onclick=()=>show('unlock');
 $('lk_cancel').onclick=()=>{L.hidden=true;A.hidden=false};
+let bkObj=null;
+function restoreUI(){A.hidden=true;L.hidden=false;show('restore')}
+$('lk_restore').onclick=()=>show('restore');
+$('lk_rsback').onclick=()=>{if(started){L.hidden=true;A.hidden=false}else show(meta?'unlock':'set1')};
+$('lk_rsok').onclick=async()=>{const f=$('lk_rsfile').files[0],sec=$('lk_rssec').value.trim();
+ if(!f){$('lk_msg').textContent='Vyberte súbor so zálohou.';return}if(!sec){$('lk_msg').textContent='Zadajte PIN alebo záchranný kód platný v čase zálohy.';return}
+ $('lk_msg').textContent='Obnovujem…';
+ try{const o=await readBackup(f);await importBackup(o,sec);$('lk_msg').textContent='Záloha je obnovená. Odomknite PIN-om, ktorý platil v čase zálohy.';setTimeout(()=>location.reload(),1800)}catch(e){$('lk_msg').textContent=e.message||'Obnovenie zlyhalo.'}};
 $('lk_recok').onclick=async()=>{const c=normCode($('lk_recin').value);if(c.length!==20){$('lk_msg').textContent='Kód má 20 znakov.';return}
  $('lk_msg').textContent='Overujem…';try{DEK=await unwrap(c,meta.rec)}catch(e){$('lk_msg').textContent='Kód nesedí.';return}
  afterPin=start;$('lk_recin').value='';show('new1','Kód je správny. Nastavte nový PIN.')};
