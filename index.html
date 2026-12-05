@@ -154,6 +154,8 @@ select.recsel{font-variant-numeric:tabular-nums}
 @media(max-width:600px){.bl1{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px}.bname{grid-column:1/-1;padding-bottom:0}.rd{max-width:none}}
 .dlg{position:fixed;inset:0;background:rgba(10,15,22,.45);display:grid;place-items:center;padding:16px;z-index:20}
 .dlg[hidden]{display:none}
+#lbl .dbox{max-height:calc(100dvh - 32px);overflow:auto}.lblimg img{display:block;width:100%;max-height:34vh;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#000;cursor:zoom-in}.lblimg.big img{max-height:75vh;cursor:zoom-out}.lblimg[hidden]{display:none}.lblf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}.lblf input{width:100%}#lblsub{font-size:14px;color:var(--mut);margin:0 0 10px}#lblmsg{font-size:14px;color:#c62828;margin:4px 0 8px}#lblmsg:empty{display:none}.lchk input{font-size:16px}
+.lwarn{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:8px;padding:8px 12px;border-radius:8px;background:light-dark(#fff4e5,#3a2412);border-left:4px solid #e8590c;color:light-dark(#7a3300,#ffc999);font-size:14px}.lwarn button{font:600 14px Inter,sans-serif;border:1.5px solid #e8590c;color:light-dark(#b34100,#ffb070);background:transparent;border-radius:99px;padding:6px 14px;min-height:40px;cursor:pointer}
 #bkdlg .dbox{max-height:calc(100dvh - 32px);overflow:auto}#bksc .chk.xr{padding:6px 0}#bkpr{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}#bkpr[hidden]{display:none}.bkh{font-weight:600;margin:14px 0 2px}
 .dbox{background:var(--bg);color:var(--ink);border-radius:16px;padding:22px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.25)}
 .dbox p{margin:0 0 18px;font-size:16px}
@@ -239,7 +241,7 @@ td.sum .pv{font-size:16px}
 @media(max-width:700px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.qf{grid-column:1/-1}.crow{grid-template-columns:52px minmax(0,1fr) 16px;gap:4px 12px}.crow .cl{grid-column:2;grid-row:2}.crow .cc{display:none}.go{grid-row:1/3;grid-column:3}.cid{grid-row:1/3;font-size:19px}}
 .lockinfo{font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
 #zaznam.locked input:disabled,#zaznam.locked select:disabled,#zaznam.locked textarea:disabled{color:var(--ink);opacity:1;-webkit-text-fill-color:var(--ink);background:transparent}
-#zaznam.locked .addb,#zaznam.locked .xb,#zaznam.locked .cam,#zaznam.locked .addpt,#zaznam.locked .addph{opacity:.35}
+#zaznam.locked .addb,#zaznam.locked .xb,#zaznam.locked .cam,#zaznam.locked .lwarn button,#zaznam.locked .addpt,#zaznam.locked .addph{opacity:.35}
 #zaznam.locked .pt,#zaznam.locked .rg,#zaznam.locked .rl{cursor:default}
 .btn[hidden]{display:none}
 .delbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;background:#fdecec;color:#8a1c1c;border-radius:12px;padding:10px 14px;margin-top:16px;font-weight:600}
@@ -314,7 +316,7 @@ td.sum .pv{font-size:16px}
 #scan{position:fixed;inset:0;z-index:400;background:#000;color:#fff}#scan[hidden]{display:none}#scv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scbox{position:absolute;left:50%;top:50%;width:min(60vw,60vh);height:min(60vw,60vh);transform:translate(-50%,-50%);border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}.scmsg{position:absolute;left:16px;right:16px;top:calc(50% + min(30vw,30vh) + 14px);margin:0;text-align:center;font-size:15px;line-height:1.35;text-shadow:0 1px 3px #000}.scbar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 12px calc(14px + env(safe-area-inset-bottom))}.scbar .btn{min-height:46px}#scan .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6);background:rgba(0,0,0,.35)}#sctorch.on{background:#fff;color:#000}body.scanning{overflow:hidden}
 .menu button[hidden]{display:none!important}
 .xsec{margin-top:26px}.xsec .sh{justify-content:space-between;flex-wrap:wrap}.xall{font-size:14px;color:var(--mut)}.xgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.pair2{display:flex;align-items:center;gap:8px;margin-top:6px}.pair2 input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.pair2 span{color:var(--mut);font-size:14px}.chk.xr input{border-radius:50%}.chk.xr span{display:grid}.chk.xr small{color:var(--mut);font-size:13px}.xfoot{position:sticky;bottom:0;background:var(--bg);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;margin-top:20px;border-top:1.5px solid var(--line)}.xfoot .count{margin:0}#expv .chips{display:flex;flex-wrap:wrap;gap:8px}
-#bkm input{display:block;width:100%;margin:8px 0;font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}#bkm[hidden],#bklinks[hidden],#bkdlg [hidden]{display:none!important}
+#bkm input:not([type=checkbox]){display:block;width:100%;margin:8px 0;font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}#bkm[hidden],#bklinks[hidden],#bkdlg [hidden]{display:none!important}
 .priezw{position:relative}.dupl{position:absolute;left:0;right:0;top:100%;z-index:60;margin-top:4px;background:var(--bg);border:1.5px solid var(--tox);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:50vh;overflow:auto;color:var(--ink)}.dupl[hidden]{display:none}.duph{margin:0;padding:10px 14px 6px;font-size:12.5px;color:var(--mut)}.dupl button{display:grid;width:100%;text-align:left;font:inherit;font-size:15px;background:none;border:0;border-top:1px solid var(--line);padding:10px 14px;color:var(--ink);cursor:pointer}.dupl button small{font-size:12.5px;color:var(--mut)}.dupl button:hover,.dupl button:focus{background:var(--line)}
 .limgw{display:flex;align-items:center;gap:12px;margin-top:10px}.limgw img{width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}.limgw span{font-size:14px;display:grid}.limgw small{color:var(--mut);font-size:12px}.limgw.big{display:block}.limgw.big img{width:100%;height:auto;max-height:70vh;object-fit:contain;cursor:zoom-out}.limgw.big span{display:none}
 #printsheet{display:none}
@@ -364,8 +366,14 @@ td.sum .pv{font-size:16px}
 <div id="bkpr" class="chips" hidden></div><p class="note" id="bkcnt" aria-live="polite"></p></div>
 <p class="note">Záloha je šifrovaný súbor. Otvoriť sa dá len v aplikácii FaceChart s PIN alebo záchranným kódom, ktorý platil v čase zálohy. Aplikácia pripomenie zálohu raz za mesiac.</p>
 <div class="dbtn"><button type="button" class="btn" id="bkclose">Zavrieť</button><button type="button" class="btn pri" id="bkgo">Zálohovať a poslať</button></div>
-<div id="bkm" hidden><p class="note">Vyberte zálohu (.fcbak) z iného zariadenia a zadajte PIN alebo záchranný kód, ktorý platil v čase tej zálohy. Noví klienti sa pridajú s novým ID. Klientom, ktorí tu už sú z predošlej zálohy, sa doplnia len nové záznamy. Totožné záznamy sa preskočia a v tomto zariadení sa nič nevymaže.</p><input type="file" id="bkmfile" accept=".fcbak,application/octet-stream,application/json"><input type="password" id="bkmsec" autocomplete="off" placeholder="PIN alebo záchranný kód zálohy"><p class="note" id="bkmmsg" aria-live="polite"></p><div class="dbtn"><button type="button" class="btn" id="bkmback">Späť</button><button type="button" class="btn pri" id="bkmgo">Pridať zo zálohy</button></div></div>
+<div id="bkm" hidden><p class="note">Vyberte zálohu (.fcbak) z iného zariadenia a zadajte PIN alebo záchranný kód, ktorý platil v čase tej zálohy. Noví klienti sa pridajú s novým ID. Klientom, ktorí tu už sú z predošlej zálohy, sa doplnia len nové záznamy. Totožné záznamy sa preskočia a v tomto zariadení sa nič nevymaže.</p><input type="file" id="bkmfile" accept=".fcbak,application/octet-stream,application/json"><input type="password" id="bkmsec" autocomplete="off" placeholder="PIN alebo záchranný kód zálohy"><label class="chk"><input type="checkbox" id="bkmset"> <span><b>Prevziať vzhľad a nastavenie formulára</b><small style="display:block;color:var(--mut);font-size:13px">len z úplnej zálohy: prípravky, riedenia, objemy, zóny a zoznam pracovísk. Čiastočná záloha nastavenie neobsahuje.</small></span></label><p class="note" id="bkmmsg" aria-live="polite"></p><div class="dbtn"><button type="button" class="btn" id="bkmback">Späť</button><button type="button" class="btn pri" id="bkmgo">Pridať zo zálohy</button></div></div>
 <p style="margin:14px 0 0;text-align:center;display:grid;gap:10px" id="bklinks"><button type="button" class="lklink" id="bkmerge">Pridať zo zálohy iného zariadenia (zlúčiť)…</button><button type="button" class="lklink" id="bkrestore">Nahradiť všetko zálohou…</button></p></div></div>
+<div class="dlg" id="lbl" hidden><div class="dbox" role="dialog" aria-modal="true" aria-labelledby="lblt"><p class="dt" id="lblt">Kontrola etikety</p><p id="lblsub"></p>
+<div class="lblimg" id="lblimg" hidden><img alt="Fotka etikety, ťuknutím zväčšíte"></div>
+<div class="lblf"><label class="f">Šarža / LOT<input type="text" id="lbllot" autocomplete="off" autocapitalize="characters"></label><label class="f">Expirácia<input type="text" id="lblexp" placeholder="mm/rrrr" inputmode="numeric" autocomplete="off"></label></div>
+<p id="lblmsg" aria-live="polite"></p>
+<label class="chk" id="lbldropw"><input type="checkbox" id="lbldrop"> <span>Po potvrdení fotku etikety zahodiť<small style="display:block;color:var(--mut);font-size:13px">inak sa ponechá výrazne zmenšená, ako doklad k šarži</small></span></label>
+<div class="dbtn"><button type="button" class="btn" id="lblno">Neskôr</button><button type="button" class="btn pri" id="lblok">Potvrdiť</button></div></div></div>
 <div class="dlg" id="dlg" hidden><div class="dbox" role="alertdialog" aria-modal="true" aria-labelledby="dlgt"><p id="dlgt"></p><div class="dbtn"><button type="button" class="btn" id="dlgno">Ponechať</button><button type="button" class="btn danger" id="dlgok">Vymazať</button></div></div></div>
 
 <div class="lock" id="lock">
@@ -377,7 +385,7 @@ td.sum .pv{font-size:16px}
   <div class="lkpad" id="lk_pad" hidden><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><span></span><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Zmazať">⌫</button></div>
   <div id="lk_code" hidden class="lkcode"><p>Toto je váš <b>záchranný kód</b>. Použijete ho, ak zabudnete PIN. Zapíšte si ho a odložte mimo zariadenia. Bez PIN aj bez kódu sa údaje obnoviť nedajú.</p><p class="code" id="lk_codev"></p><label class="chk"><input type="checkbox" id="lk_codechk"> Kód mám zapísaný</label><button type="button" class="btn pri" id="lk_codeok">Pokračovať</button></div>
   <div id="lk_rec" hidden class="lkcode"><p>Zadajte záchranný kód (20 znakov).</p><input type="text" id="lk_recin" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX"><div class="lkrow"><button type="button" class="btn" id="lk_recback">Späť</button><button type="button" class="btn pri" id="lk_recok">Overiť kód</button></div></div>
-  <div id="lk_rs" hidden class="lkcode"><p>Vyberte súbor so zálohou (.fcbak) a zadajte PIN alebo záchranný kód, ktorý platil v čase zálohy. Údaje v tomto zariadení sa nahradia zálohou.</p><input type="file" id="lk_rsfile"><input type="password" id="lk_rssec" autocomplete="off" placeholder="PIN alebo záchranný kód"><div class="lkrow"><button type="button" class="btn" id="lk_rsback">Späť</button><button type="button" class="btn pri" id="lk_rsok">Obnoviť</button></div></div>
+  <div id="lk_rs" hidden class="lkcode"><p>Vyberte súbor so zálohou (.fcbak) a zadajte PIN alebo záchranný kód, ktorý platil v čase zálohy. Údaje v tomto zariadení sa nahradia zálohou.</p><input type="file" id="lk_rsfile"><input type="password" id="lk_rssec" autocomplete="off" placeholder="PIN alebo záchranný kód"><label class="chk" id="lk_rssetw" hidden style="text-align:left"><input type="checkbox" id="lk_rsset" checked> <span><b>Prevziať vzhľad a nastavenie formulára</b><small style="display:block;opacity:.75;font-size:13px">prípravky, riedenia, objemy, zóny a zoznam pracovísk z úplnej zálohy. Ak nezaškrtnete, ostane nastavenie z tohto zariadenia.</small></span></label><div class="lkrow"><button type="button" class="btn" id="lk_rsback">Späť</button><button type="button" class="btn pri" id="lk_rsok">Obnoviť</button></div></div>
   <button type="button" class="lklink" id="lk_restore" hidden>Mám zálohu, obnoviť údaje</button>
   <button type="button" class="lklink" id="lk_forgot" hidden>Zabudli ste PIN?</button>
   <button type="button" class="lklink" id="lk_cancel" hidden>Zrušiť</button>
@@ -634,7 +642,7 @@ function renderProds(){
 <label class="f">Šarža / LOT<input type="text" data-p="${esc(n)}" data-i="${i}" data-fld="lot" value="${esc(b.lot||'')}"></label>
 <label class="f">Expirácia<input type="text" data-p="${esc(n)}" data-i="${i}" data-fld="exp" placeholder="mm/rrrr" inputmode="numeric" value="${esc(b.exp||'')}"></label>
 ${i>0?`<button type="button" class="xb" data-del="${esc(n)}" data-i="${i}" aria-label="Odstrániť šaržu">×</button>`:'<span class="xb ph"></span>'}</div>
-<label class="f rd">Riedenie<select data-p="${esc(n)}" data-i="${i}" data-fld="ried">${o.map(v=>`<option${v===b.ried?' selected':''} value="${esc(v)}">${v?esc(v):'vyberte riedenie'}</option>`).join('')}</select></label>${b.img?`<div class="limgw"><img data-pid="${esc(b.img)}" alt="Fotka etikety ${esc(n)}"><span>Fotka etikety<small>ťuknutím zväčšíte</small></span><button type="button" class="xb" data-limgdel="${esc(n)}" data-i="${i}" aria-label="Odstrániť fotku etikety">×</button></div>`:''}</div>`}).join('');
+<label class="f rd">Riedenie<select data-p="${esc(n)}" data-i="${i}" data-fld="ried">${o.map(v=>`<option${v===b.ried?' selected':''} value="${esc(v)}">${v?esc(v):'vyberte riedenie'}</option>`).join('')}</select></label>${b.img?`<div class="limgw"><img data-pid="${esc(b.img)}" alt="Fotka etikety ${esc(n)}"><span>Fotka etikety<small>ťuknutím zväčšíte</small></span><button type="button" class="xb" data-limgdel="${esc(n)}" data-i="${i}" aria-label="Odstrániť fotku etikety">×</button></div>`:''}${b.pend?`<div class="lwarn"><span>⚠ <b>Neúplné:</b> šarža a expirácia nie sú overené${b.img?', porovnajte s fotkou etikety':''}.</span><button type="button" data-lchk="${esc(n)}" data-i="${i}">Skontrolovať</button></div>`:''}</div>`}).join('');
   return `<div class="pblock">${rows}<button type="button" class="addb" data-add="${esc(n)}">+ ďalšia šarža${n===INE?'':' '+esc(n)}</button></div>`}).join('');
  box.className='prods '+k;
  box.innerHTML=`<div class="pchips">${chips}</div>${blocks||`<p class="note">Ťuknutím vyberte ${k==='tox'?'toxín':'výplň'}. Zoznam sa bude dať rozšíriť v Nastavení formulára.</p>`}`;FCV.hydrate(box);
@@ -663,6 +671,7 @@ pbox.addEventListener('click',async e=>{
    if(used.length){save();draw();return}
   }else P[n]=[{lot:'',exp:'',ried:(db.set[mode].find(x=>x.n===n)||{r:[]}).r[0]||''}]}
  else if(t.dataset.cam){camT={k:mode,n:t.dataset.cp,i:+t.dataset.ci};scanOpen();return}
+ else if(t.dataset.lchk){camT={k:mode,n:t.dataset.lchk,i:+t.dataset.i};lblOpen('check');return}
  else if(t.dataset.limgdel){const b=P[t.dataset.limgdel][+t.dataset.i];if(!await ask('Prajete si vymazať fotku etikety?','Vymazať fotku'))return;delete b.img}
  else if(t.dataset.add){const n=t.dataset.add;const last=P[n][P[n].length-1];P[n].push({lot:'',exp:'',ried:last?last.ried:''})}
  else if(t.dataset.del){const n=t.dataset.del,i=+t.dataset.i,b=P[n][i],store=mode==='tox'?st.pt:st.rg;
@@ -835,7 +844,7 @@ const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const PH=()=>{st.f.photos=st.f.photos||{pred:[],po:[]};st.f.photos.pred=st.f.photos.pred||[];st.f.photos.po=st.f.photos.po||[];return st.f.photos};
 function renderPhotos(){for(const k of ['pred','po']){const el=document.getElementById('ph_'+k),L=PH()[k];
  el.innerHTML=L.length?L.map((x,i)=>`<figure class="pf"><img src="${x.src?esc(x.src):''}" data-pid="${esc(x.pid||'')}" alt="Fotka ${k==='pred'?'pred':'po'} ošetrení ${i+1}"><figcaption><input type="date" data-pk="${k}" data-pi="${i}" value="${esc(x.d||'')}" aria-label="Dátum fotky"><button type="button" class="xb" data-pdel="${k}" data-pi="${i}" aria-label="Odstrániť fotku">×</button></figcaption></figure>`).join(''):'<p class="note">Zatiaľ bez fotiek. Na tablete sa otvorí fotoaparát alebo galéria.</p>'};FCV.hydrate(document.querySelector('.photos'))}
-const shrink=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};im.onerror=rej;im.src=u});
+const shrink=(f,mx=1600,q=.85)=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',q)};im.onerror=rej;im.src=u});
 document.querySelectorAll('[data-ph]').forEach(inp=>inp.addEventListener('change',async()=>{
  const k=inp.dataset.ph;for(const f of inp.files){try{const pid=await FCV.putPhoto(await shrink(f));PH()[k].push({pid,d:ymd(new Date(f.lastModified||Date.now()))})}catch(e){toast('Fotku sa nepodarilo načítať.')}}
  inp.value='';save();renderPhotos();
@@ -880,7 +889,8 @@ $('saverec').onclick=()=>{
  const i=C().recs.findIndex(x=>x.n===C().cur);
  if(i>=0){const now=new Date();r.changed=[...(C().recs[i].changed||[]),`${skd(ymd(now))} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`]}
  if(i<0)C().recs.push(r);else C().recs[i]=r;st=clone(r);
- dirty=false;editing=false;delete C().draft;persist();fillRecs();showDirty();applyLock();toast(`Záznam č. ${C().cur} je uložený${i>=0?' (zmena zaznamenaná)':''}.`);
+ dirty=false;editing=false;delete C().draft;persist();fillRecs();showDirty();applyLock();{let np=0;const pr=r.f.prods||{};for(const k in pr)for(const n in pr[k])for(const b of (pr[k][n]||[]))if(b&&b.pend)np++;
+ toast(`Záznam č. ${C().cur} je uložený${i>=0?' (zmena zaznamenaná)':''}.`+(np?` Pozor: ${np===1?'1 šarža je neúplná':np+' šarže sú neúplné'}, overte ${np===1?'ju':'ich'} podľa fotky etikety.`:''))}
 };
 $('newrec').onclick=()=>{
  if(!guard())return;
@@ -1014,7 +1024,7 @@ $('expv').addEventListener('click',async e=>{if(e.target.id!=='exgo')return;cons
  if(!how){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();how='file'}
  toast(`${how==='share'?'Export je odoslaný do vybranej aplikácie':'Export je uložený do Stiahnutých súborov'} (${n} riadkov). Súbor nie je šifrovaný, narábajte s ním opatrne.`)});
 
-function bkMode(m){$('bkm').hidden=!m;$('bklinks').hidden=!!m;$('bkdlg').querySelectorAll('.dbtn:not(#bkm .dbtn),#bkmail,label.f,#bkinfo,#bkdlg .dbox>p.note,#bksc').forEach(el=>{if(!el.closest('#bkm'))el.hidden=!!m});$('bkmmsg').textContent='';if(!m){$('bkmfile').value='';$('bkmsec').value=''}}
+function bkMode(m){$('bkm').hidden=!m;$('bklinks').hidden=!!m;$('bkdlg').querySelectorAll('.dbtn:not(#bkm .dbtn),#bkmail,label.f,#bkinfo,#bkdlg .dbox>p.note,#bksc').forEach(el=>{if(!el.closest('#bkm'))el.hidden=!!m});$('bkmmsg').textContent='';if(!m){$('bkmfile').value='';$('bkmsec').value='';$('bkmset').checked=false}}
 $('bkmerge').onclick=()=>bkMode(true);$('bkmback').onclick=()=>bkMode(false);
 /* merge: same client = same stable id (u), or for older data same surname + birth year and at least one identical record.
    Same record = same id, or identical content. Nothing on this device is deleted. */
@@ -1024,7 +1034,7 @@ $('bkmgo').onclick=async()=>{const f=$('bkmfile').files[0],sec=$('bkmsec').value
  if(!f){msg.textContent='Vyberte súbor so zálohou.';return}if(!sec){msg.textContent='Zadajte PIN alebo záchranný kód zálohy.';return}
  if(!guard())return;
  $('bkmgo').disabled=true;msg.textContent='Otváram zálohu…';
- try{const o=await FCV.readBackup(f);const B=await FCV.openBackup(o,sec);const bc=(B.db&&B.db.clients)||[];if(!bc.length)throw new Error('V zálohe nie sú žiadni klienti.');
+ try{const o=await FCV.readBackup(f);const B=await FCV.openBackup(o,sec);const adopt=$('bkmset').checked,full=!o.part&&!!(B.db&&B.db.set&&B.db.set.vol);const bc=(B.db&&B.db.clients)||[];if(!bc.length)throw new Error('V zálohe nie sú žiadni klienti.');
   let next=Math.max(db.maxId||0,...db.clients.map(c=>+c.id||0)),first=0;const N={cl:0,clUpd:0,rec:0,upd:0,same:0,keep:0};const map={};
   const np=async id=>{if(!id)return id;if(map[id]!==undefined)return map[id];const bl=await B.photo(id);map[id]=bl?await FCV.putPhoto(bl):'';return map[id]};
   const fix=async F=>{if(!F)return;const p=F.photos;if(p)for(const k of ['pred','po'])for(const x of (p[k]||[]))if(x&&x.pid)x.pid=await np(x.pid);const pr=F.prods||{};for(const k in pr)for(const n in pr[k])for(const b of (pr[k][n]||[]))if(b&&b.img){const v=await np(b.img);if(v)b.img=v;else delete b.img}};
@@ -1049,7 +1059,11 @@ $('bkmgo').onclick=async()=>{const f=$('bkmfile').files[0],sec=$('bkmsec').value
     if(tr){used.add(tr);if(r.u)tr.u=r.u;N.same++;continue}
     const nr=JSON.parse(JSON.stringify(r));nr.n=Math.max(0,...t.recs.map(x=>x.n))+1;if(!nr.u)nr.u=uid();await fix(nr.f);t.recs.push(nr);used.add(nr);N.rec++;ch=1}
    if(ch)N.clUpd++}
-  db.maxId=next;for(const p of (B.db.prac||[]))if(p&&!db.prac.includes(p))db.prac.push(p);
+  db.maxId=next;
+  /* workplaces: with the form settings from a full backup the whole list, otherwise only those its records use */
+  let setNote='';
+  if(adopt&&full){adoptSet(B.db.set);for(const p of (B.db.prac||[]))if(p&&!db.prac.includes(p))db.prac.push(p);setNote=' Vzhľad a nastavenie formulára sú prevzaté zo zálohy.'}
+  else{if(adopt)setNote=' Nastavenie formulára sa neprevzalo, čiastočná záloha ho neobsahuje.';const usedP=new Set();for(const c of bc)for(const r of (c.recs||[]))if(r.f&&r.f.p_prac)usedP.add(r.f.p_prac);for(const p of (B.db.prac||[]))if(p&&usedP.has(p)&&!db.prac.includes(p))db.prac.push(p)}
   persist();await FCV.flush();fillPrac();bkMode(false);$('bkdlg').hidden=true;showView('home');
   const parts=[];
   if(N.cl)parts.push(`noví klienti: ${N.cl} (ID ${first}${N.cl>1?'–'+next:''})`);
@@ -1059,7 +1073,7 @@ $('bkmgo').onclick=async()=>{const f=$('bkmfile').files[0],sec=$('bkmsec').value
   let t=parts.length?'Pridané zo zálohy, '+parts.join(', ')+'.':'Všetko zo zálohy už v zariadení je, nič sa nepridalo.';
   if(N.same)t+=` Totožné záznamy preskočené: ${N.same}.`;
   if(N.keep)t+=` Líšiace sa záznamy, ponechaná verzia z tohto zariadenia: ${N.keep}.`;
-  toast(t)}
+  toast(t+setNote)}
  catch(e){msg.textContent=e.message||'Pridanie zlyhalo.'}finally{$('bkmgo').disabled=false}};
 function dupList(){const box=$('dupl'),c=C();if(!c||c.recs.length||document.activeElement!==$('c_priez')){box.hidden=true;return}
  const toks=norm($('c_priez').value).split(/[^a-z0-9]+/).filter(Boolean);if(!toks.length||toks.join('').length<2){box.hidden=true;return}
@@ -1123,14 +1137,42 @@ async function scanFile(f){let r=await scanCode(f);if(r&&r.o)return r;
  toast(ocrP?'Kód som nenašiel, čítam text etikety…':'Kód som nenašiel, čítam text etikety… (prvýkrát sa sťahuje asi 7 MB)');
  const t=await ocrRead(f);return t?{o:null,ocr:t,raw:r&&r.raw}:r}
 function camBatch(){if(!camT)return null;const P=PB()[camT.k];return P&&P[camT.n]&&P[camT.n][camT.i]||null}
-async function applyScan(r,file){const b=camBatch();if(!b)return;
- if(r&&r.o){if(r.o['10'])b.lot=r.o['10'];if(r.o['17']){const y=r.o['17'].slice(0,2),m=r.o['17'].slice(2,4);b.exp=`${m}/20${y}`}
-  save();renderProds();toast(`Načítané z 2D kódu: šarža ${b.lot||'?'}, expirácia ${b.exp||'?'}. Skontrolujte údaje.`);return}
- if(r&&r.ocr){if(r.ocr.lot)b.lot=r.ocr.lot;if(r.ocr.exp)b.exp=r.ocr.exp;try{if(file)b.img=await FCV.putPhoto(await shrink(file))}catch(e){}
-  save();renderProds();toast(`Prečítané z textu etikety: šarža ${b.lot||'?'}, expirácia ${b.exp||'?'}. Skontrolujte, čítanie textu sa môže pomýliť. Fotka je uložená.`);return}
- if(!file)return;
- try{b.img=await FCV.putPhoto(await shrink(file));save();renderProds();
-  toast(r?'Kód sa prečítal, ale neobsahuje šaržu ani expiráciu. Fotka etikety je uložená, údaje doplňte ručne.':'Kód sa nepodarilo prečítať. Fotka etikety je uložená pri šarži, údaje doplňte ručne.')}catch(err){toast('Fotku sa nepodarilo uložiť.')}}
+/* after every label scan: show LOT + expiry for a quick check. Until confirmed the batch is marked incomplete (pend) and keeps a
+   readable photo (1600 px); on confirm the photo is dropped or shrunk further to a small proof (900 px). */
+async function applyScan(r,file){const b=camBatch();if(!b)return;let how;
+ if(r&&r.o){if(r.o['10'])b.lot=r.o['10'];if(r.o['17']){const y=r.o['17'].slice(0,2),m=r.o['17'].slice(2,4);b.exp=`${m}/20${y}`}how='code'}
+ else if(r&&r.ocr){if(r.ocr.lot)b.lot=r.ocr.lot;if(r.ocr.exp)b.exp=r.ocr.exp;how='ocr'}
+ else how=r?'nodata':'none';
+ if(file){try{b.img=await FCV.putPhoto(await shrink(file))}catch(e){toast('Fotku etikety sa nepodarilo uložiť.')}}
+ if(!file&&how!=='code')return;
+ b.pend=1;save();renderProds();lblOpen(how)}
+const LBLSUB={code:'Načítané z 2D kódu. Skontrolujte a potvrďte.',ocr:'Prečítané z textu etikety, čítanie sa môže pomýliť. Porovnajte s fotkou a opravte.',nodata:'Kód neobsahuje šaržu ani expiráciu. Dopíšte ich podľa fotky.',none:'Údaje sa nepodarilo prečítať. Dopíšte ich podľa fotky.',check:'Skontrolujte šaržu a expiráciu podľa fotky, doplňte chýbajúce a potvrďte.'};
+let lblB=null;
+async function lblOpen(how){const b=camBatch();if(!b)return;lblB=b;
+ $('lblt').textContent='Kontrola etikety: '+pname(camT.n);$('lblsub').textContent=LBLSUB[how]||LBLSUB.check;$('lblmsg').textContent='';
+ $('lbllot').value=b.lot||'';$('lblexp').value=b.exp||'';
+ const w=$('lblimg'),im=w.querySelector('img');w.classList.remove('big');w.hidden=!b.img;$('lbldropw').hidden=!b.img;$('lbldrop').checked=!!(db.set.lbl||{}).drop;
+ im.removeAttribute('src');if(b.img){const u=await FCV.photoUrl(b.img);if(u)im.src=u;else{w.hidden=true;$('lbldropw').hidden=true}}
+ $('lbl').hidden=false;setTimeout(()=>$((b.lot||'').trim()?'lblexp':'lbllot').focus(),50)}
+const expNorm=v=>{v=String(v||'').trim();let m=v.match(/^(\d{1,2})\s*[\/.\-]\s*(\d{2}|\d{4})$/);if(m){const mo=+m[1];if(mo>=1&&mo<=12)return String(mo).padStart(2,'0')+'/'+(m[2].length===2?'20'+m[2]:m[2])}
+ m=v.match(/^(\d{4})\s*[\/.\-]\s*(\d{1,2})$/);if(m&&+m[2]>=1&&+m[2]<=12)return String(+m[2]).padStart(2,'0')+'/'+m[1];return v};
+function lblClose(){$('lbl').hidden=true;lblB=null}
+$('lblimg').addEventListener('click',()=>$('lblimg').classList.toggle('big'));
+$('lblno').onclick=()=>{const b=lblB;lblClose();if(!b)return;
+ const lot=$('lbllot').value.trim(),exp=expNorm($('lblexp').value);if(lot!==(b.lot||'')||exp!==(b.exp||'')){b.lot=lot;b.exp=exp;save()}renderProds();
+ toast(b.img?'Šarža ostáva označená ako neúplná. Fotka etikety je uložená zmenšená, skontrolovať ju môžete neskôr.':'Šarža ostáva označená ako neúplná, skontrolovať ju môžete neskôr.')};
+$('lblok').onclick=async()=>{const b=lblB;if(!b)return;const lot=$('lbllot').value.trim(),exp=expNorm($('lblexp').value);$('lblexp').value=exp;
+ const miss=[!lot&&'šarža',!exp&&'expirácia'].filter(Boolean);
+ if(miss.length){$('lblmsg').textContent=`Chýba ${miss.join(' a ')}. Doplňte ${miss.length>1?'ich':'ju'} podľa fotky, alebo ťuknite Neskôr a šarža ostane označená ako neúplná.`;$(!lot?'lbllot':'lblexp').focus();return}
+ if(!/^(0[1-9]|1[0-2])\/20\d{2}$/.test(exp)){$('lblmsg').textContent='Expiráciu zadajte v tvare mm/rrrr, napríklad 08/2027.';$('lblexp').focus();return}
+ const drop=!$('lbldropw').hidden&&$('lbldrop').checked;
+ if(!$('lbldropw').hidden){const L=db.set.lbl=db.set.lbl||{};if(!!L.drop!==drop){L.drop=drop;persist()}}
+ $('lblok').disabled=true;
+ try{b.lot=lot;b.exp=exp;delete b.pend;
+  if(b.img){if(drop)delete b.img;else{try{const u=await FCV.photoUrl(b.img);const bl=await (await fetch(u)).blob();b.img=await FCV.putPhoto(await shrink(bl,900,.6))}catch(e){}}}
+  save();lblClose();renderProds();toast(`Potvrdené: šarža ${lot}, expirácia ${exp}.${drop?' Fotka etikety je zahodená.':''}`)}
+ finally{$('lblok').disabled=false}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lbl').hidden)$('lblno').click()});
 $('camin').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!camT)return;
  toast('Hľadám 2D kód na fotke…');applyScan(await scanFile(f),f)});
 /* live scanner */
@@ -1199,12 +1241,17 @@ const thLabel=()=>{$('m_theme').textContent='Motív: '+TH[thNow()].replace(' (po
 $('m_theme').onclick=()=>{const order=['auto','light','dark'],n=order[(order.indexOf(thNow())+1)%3];try{localStorage.setItem('fc-theme',n)}catch(e){}
  if(n==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=n;thLabel();toast('Motív: '+TH[n]+'. Ďalším ťuknutím ho zmeníte.')};
 const BK=()=>{db.set.backup=db.set.backup||{};return db.set.backup};
+/* take the form settings (products, dilutions, volumes, zones, display) from a full backup; this device's backup e-mail and date stay */
+function adoptSet(S){const bk=db.set.backup;db.set=clone(S);if(bk)db.set.backup=bk;else delete db.set.backup;
+ const D=SET();for(const k in D)if(db.set[k]==null)db.set[k]=D[k];if(!db.set.zones)db.set.zones=clone(DEF_TOX);
+ TOX=db.set.zones;renderTtab();showOpt()}
 const dsince=d=>d?Math.floor((Date.now()-new Date(d).getTime())/864e5):null;
 function bkBanner(){const b=BK(),d=dsince(b.last),el=$('bkban');const need=db.clients.length>0&&(d==null||d>=30);el.hidden=!need;if(need)el.querySelector('span').textContent=d==null?'Údaje ešte neboli zálohované.':`Posledná záloha pred ${d} dňami. Je čas na mesačnú zálohu.`}
 const bkPracAll=()=>{const pr=[...db.prac];let no=false;for(const c of db.clients)for(const r of (c.recs||[])){const p=r.f.p_prac||'';if(!p)no=true;else if(!pr.includes(p))pr.push(p)}return no?[...pr,'']:pr};
 const bkSel=()=>{const v=($('bksc').querySelector('input[name=bksc]:checked')||{}).value;if(v!=='prac')return null;return new Set([...$('bkpr').querySelectorAll('input:checked')].map(i=>i.value))};
 const bkSub=sel=>{const clients=[];let recs=0;for(const c of db.clients){const L=(c.recs||[]).filter(r=>sel.has(r.f.p_prac||''));if(!L.length)continue;const nc=clone(c);delete nc.draft;nc.recs=clone(L);if(!L.some(r=>r.n===nc.cur))nc.cur=L[L.length-1].n;clients.push(nc);recs+=L.length}
- return {db:{set:db.set,prac:db.prac.filter(p=>sel.has(p)),open:null,maxId:db.maxId,clients,part:[...sel]},recs}};
+ /* partial backup carries no form settings and lists only the chosen workplaces, so it does not reveal the others */
+ return {db:{prac:db.prac.filter(p=>sel.has(p)),open:null,maxId:db.maxId,clients,part:[...sel]},recs}};
 function bkScope(){const sel=bkSel();$('bkpr').hidden=!sel;if(!sel){$('bkcnt').textContent='';return}
  if(!sel.size){$('bkcnt').textContent='Zaškrtnite jedno alebo viac pracovísk.';return}
  const {db:d,recs}=bkSub(sel);$('bkcnt').textContent=`V zálohe bude klientov: ${d.clients.length}, záznamov: ${recs}, len z vybraných pracovísk. Záznamy z iných pracovísk sa do nej nedostanú.`}
@@ -1231,7 +1278,7 @@ $('bkgo').onclick=async()=>{const b=BK();b.email=$('bkmail').value.trim();
  if(!how){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();how='file'}
  bkBanner();$('bkdlg').hidden=true;
  toast(how==='share'?(b.email?`Záloha${pn} je odoslaná do vybranej aplikácie. Adresa ${b.email} je skopírovaná, v e-maile ju len vložte.`:`Záloha${pn} je odoslaná do vybranej aplikácie.`):`Záloha${pn} je uložená do Stiahnutých súborov.`)};
-$('bkrestore').onclick=async()=>{if(!await ask('Nahradenie vymaže všetkých klientov v tomto zariadení a nahradí ich údajmi zo zálohy. Používajte ho pri prechode na nové zariadenie alebo po strate údajov, s úplnou zálohou. Ak chcete klientov zo zálohy len pridať, zvoľte Pridať zo zálohy (zlúčiť). Pokračovať v nahradení?','Nahradiť všetko'))return;$('bkdlg').hidden=true;FCV.restoreUI()};
+$('bkrestore').onclick=async()=>{if(!await ask('Nahradenie vymaže všetkých klientov v tomto zariadení a nahradí ich údajmi zo zálohy. Používajte ho pri prechode na nové zariadenie alebo po strate údajov, s úplnou zálohou. Ak chcete klientov zo zálohy len pridať, zvoľte Pridať zo zálohy (zlúčiť). Pokračovať v nahradení?','Nahradiť všetko'))return;$('bkdlg').hidden=true;FCV.restoreUI(()=>clone({set:db.set,prac:db.prac}))};
 $('m_pin').onclick=()=>{menu.hidden=true;FCV.changePin()};
 $('m_lock').onclick=()=>{menu.hidden=true;FCV.lock()};
 window.FCtoast=toast;
