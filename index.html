@@ -154,6 +154,7 @@ select.recsel{font-variant-numeric:tabular-nums}
 @media(max-width:600px){.bl1{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px}.bname{grid-column:1/-1;padding-bottom:0}.rd{max-width:none}}
 .dlg{position:fixed;inset:0;background:rgba(10,15,22,.45);display:grid;place-items:center;padding:16px;z-index:20}
 .dlg[hidden]{display:none}
+#bkdlg .dbox{max-height:calc(100dvh - 32px);overflow:auto}#bksc .chk.xr{padding:6px 0}#bkpr{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}#bkpr[hidden]{display:none}.bkh{font-weight:600;margin:14px 0 2px}
 .dbox{background:var(--bg);color:var(--ink);border-radius:16px;padding:22px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.25)}
 .dbox p{margin:0 0 18px;font-size:16px}
 .dbtn{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
@@ -351,10 +352,14 @@ td.sum .pv{font-size:16px}
 <div class="dlg" id="bkdlg" hidden><div class="dbox" role="dialog" aria-modal="true" aria-labelledby="bkt"><p class="dt" id="bkt">Záloha a obnovenie</p>
 <p class="note" id="bkinfo"></p>
 <label class="f">E-mail, kam posielať zálohy<input type="email" id="bkmail" inputmode="email" autocomplete="email" placeholder="vas@email.sk"></label>
+<div id="bksc"><p class="bkh">Čo zálohovať</p>
+<label class="chk xr"><input type="radio" name="bksc" value="all" checked> <span><b>Všetko</b><small>všetci klienti, záznamy a fotky (mesačná záloha)</small></span></label>
+<label class="chk xr"><input type="radio" name="bksc" value="prac"> <span><b>Len vybrané pracoviská</b><small>napríklad na prenos do iného zariadenia</small></span></label>
+<div id="bkpr" class="chips" hidden></div><p class="note" id="bkcnt" aria-live="polite"></p></div>
 <p class="note">Záloha je šifrovaný súbor. Otvoriť sa dá len v aplikácii FaceChart s PIN alebo záchranným kódom, ktorý platil v čase zálohy. Aplikácia pripomenie zálohu raz za mesiac.</p>
 <div class="dbtn"><button type="button" class="btn" id="bkclose">Zavrieť</button><button type="button" class="btn pri" id="bkgo">Zálohovať a poslať</button></div>
-<div id="bkm" hidden><p class="note">Vyberte zálohu (.fcbak) z iného zariadenia a zadajte PIN alebo záchranný kód, ktorý platil v čase tej zálohy. Klienti zo zálohy sa pridajú k tunajším a dostanú nové ID. Tunajší klienti zostanú bez zmeny.</p><input type="file" id="bkmfile" accept=".fcbak,application/octet-stream,application/json"><input type="password" id="bkmsec" autocomplete="off" placeholder="PIN alebo záchranný kód zálohy"><p class="note" id="bkmmsg" aria-live="polite"></p><div class="dbtn"><button type="button" class="btn" id="bkmback">Späť</button><button type="button" class="btn pri" id="bkmgo">Pridať klientov</button></div></div>
-<p style="margin:14px 0 0;text-align:center;display:grid;gap:10px" id="bklinks"><button type="button" class="lklink" id="bkmerge">Pridať klientov zo zálohy iného zariadenia…</button><button type="button" class="lklink" id="bkrestore">Nahradiť všetko zálohou…</button></p></div></div>
+<div id="bkm" hidden><p class="note">Vyberte zálohu (.fcbak) z iného zariadenia a zadajte PIN alebo záchranný kód, ktorý platil v čase tej zálohy. Noví klienti sa pridajú s novým ID. Klientom, ktorí tu už sú z predošlej zálohy, sa doplnia len nové záznamy. Totožné záznamy sa preskočia a v tomto zariadení sa nič nevymaže.</p><input type="file" id="bkmfile" accept=".fcbak,application/octet-stream,application/json"><input type="password" id="bkmsec" autocomplete="off" placeholder="PIN alebo záchranný kód zálohy"><p class="note" id="bkmmsg" aria-live="polite"></p><div class="dbtn"><button type="button" class="btn" id="bkmback">Späť</button><button type="button" class="btn pri" id="bkmgo">Pridať zo zálohy</button></div></div>
+<p style="margin:14px 0 0;text-align:center;display:grid;gap:10px" id="bklinks"><button type="button" class="lklink" id="bkmerge">Pridať zo zálohy iného zariadenia (zlúčiť)…</button><button type="button" class="lklink" id="bkrestore">Nahradiť všetko zálohou…</button></p></div></div>
 <div class="dlg" id="dlg" hidden><div class="dbox" role="alertdialog" aria-modal="true" aria-labelledby="dlgt"><p id="dlgt"></p><div class="dbtn"><button type="button" class="btn" id="dlgno">Ponechať</button><button type="button" class="btn danger" id="dlgok">Vymazať</button></div></div></div>
 
 <div class="lock" id="lock">
@@ -566,6 +571,9 @@ const sample=()=>({set:SET(),prac:['Ambulancia Centrum','Ambulancia Juh','Mobiln
 let db=LOADED;
 if(!db||!db.clients)db={set:SET(),prac:[],open:null,maxId:0,clients:[]};
 if(!db.set||!db.set.vol)db.set=SET();
+/* stable ids so the same client and record are recognised when merging backups between devices */
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+let migU=false;for(const c of db.clients){if(!c.u){c.u=uid();migU=true}for(const r of (c.recs||[]))if(!r.u){r.u=uid();migU=true}}
 const clone=o=>JSON.parse(JSON.stringify(o));
 if(!db.set.zones)db.set.zones=clone(DEF_TOX);
 TOX=db.set.zones;renderTtab();
@@ -575,6 +583,7 @@ let st=!C()?{f:{},pt:{},rg:{},xp:[],xr:[]}:C().draft?C().draft:clone(recOf(C().c
 let dirty=!!(C()&&C().draft);
 let editing=!C()||dirty||!recOf(C().cur);
 const persist=()=>{FCV.saveDb(db)};
+if(migU)persist();
 const save=()=>{dirty=true;C().draft=st;persist();showDirty()};
 const showDirty=()=>{document.getElementById('dirty').hidden=!dirty};
 let mode='tox';
@@ -861,7 +870,7 @@ $('c_rok').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'')
 let warnAt=0;
 const guard=()=>{if(!dirty||Date.now()-warnAt<4000)return true;warnAt=Date.now();toast('Záznam má neuložené zmeny. Uložte ho, alebo ťuknite znova a zmeny sa zahodia.');return false};
 $('saverec').onclick=()=>{
- const r={...clone(st),n:C().cur};
+ const r={...clone(st),n:C().cur};if(!r.u)r.u=uid();
  const i=C().recs.findIndex(x=>x.n===C().cur);
  if(i>=0){const now=new Date();r.changed=[...(C().recs[i].changed||[]),`${skd(ymd(now))} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`]}
  if(i<0)C().recs.push(r);else C().recs[i]=r;st=clone(r);
@@ -885,7 +894,7 @@ $('recsel').addEventListener('change',e=>{
  C().cur=n;st=clone(recOf(n));dirty=false;editing=false;delete C().draft;persist();fill();toast(`Otvorený záznam č. ${n}.`);
 });
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-const lastRec=c=>{const L=[...c.recs];if(c.draft&&!L.some(r=>r.n===c.cur))L.push({n:c.cur,f:c.draft.f});return L.sort((a,b)=>b.n-a.n)[0]||null};
+const lastRec=c=>{const L=[...c.recs];if(c.draft&&!L.some(r=>r.n===c.cur))L.push({n:c.cur,f:c.draft.f});return L.sort((a,b)=>String(b.f&&b.f.p_datum||'').localeCompare(String(a.f&&a.f.p_datum||''))||b.n-a.n)[0]||null};
 function showView(v){$('homev').hidden=v!=='home';$('workv').hidden=v!=='work';$('setv').hidden=v!=='set';$('expv').hidden=v!=='exp';if(v==='exp')renderExp();window.scrollTo(0,0);if(v==='home')renderHome();if(v==='set')renderSet()}
 let delMode=false;
 function renderHome(){bkBanner();
@@ -909,7 +918,7 @@ function openClient(id){
 function newClient(){
  const n=Math.max(db.maxId||0,...db.clients.map(c=>+c.id||0))+1;db.maxId=n;
  const last=(C()&&lastRec(C())||{f:{}}).f.p_prac||'';
- db.clients.push({id:String(n),priez:'',rok:'',cur:1,recs:[]});db.open=String(n);
+ db.clients.push({id:String(n),u:uid(),priez:'',rok:'',cur:1,recs:[]});db.open=String(n);
  st={f:{p_datum:today(),p_prac:last},pt:{},rg:{},xp:[],xr:[]};dirty=false;editing=true;mode='tox';persist();fill();showView('work');
  setTimeout(()=>$('c_priez').focus(),50);toast(`Nový klient s ID ${n}, záznam č. 1. Doplňte priezvisko.`);
 }
@@ -999,25 +1008,52 @@ $('expv').addEventListener('click',async e=>{if(e.target.id!=='exgo')return;cons
  if(!how){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();how='file'}
  toast(`${how==='share'?'Export je odoslaný do vybranej aplikácie':'Export je uložený do Stiahnutých súborov'} (${n} riadkov). Súbor nie je šifrovaný, narábajte s ním opatrne.`)});
 
-function bkMode(m){$('bkm').hidden=!m;$('bklinks').hidden=!!m;$('bkdlg').querySelectorAll('.dbtn:not(#bkm .dbtn),#bkmail,label.f,#bkinfo,#bkdlg .dbox>p.note').forEach(el=>{if(!el.closest('#bkm'))el.hidden=!!m});$('bkmmsg').textContent='';if(!m){$('bkmfile').value='';$('bkmsec').value=''}}
+function bkMode(m){$('bkm').hidden=!m;$('bklinks').hidden=!!m;$('bkdlg').querySelectorAll('.dbtn:not(#bkm .dbtn),#bkmail,label.f,#bkinfo,#bkdlg .dbox>p.note,#bksc').forEach(el=>{if(!el.closest('#bkm'))el.hidden=!!m});$('bkmmsg').textContent='';if(!m){$('bkmfile').value='';$('bkmsec').value=''}}
 $('bkmerge').onclick=()=>bkMode(true);$('bkmback').onclick=()=>bkMode(false);
-const recSig=c=>norm(c.priez)+'|'+(c.rok||'')+'|'+JSON.stringify(c.recs||[],(k,v)=>k==='pid'||k==='img'?0:v);
+/* merge: same client = same stable id (u), or for older data same surname + birth year and at least one identical record.
+   Same record = same id, or identical content. Nothing on this device is deleted. */
+const recSig=r=>JSON.stringify(r||{},(k,v)=>k==='n'||k==='u'||k==='pid'||k==='img'||k==='changed'?undefined:v);
+const nameKey=c=>norm(c.priez)+'|'+(c.rok||'');
 $('bkmgo').onclick=async()=>{const f=$('bkmfile').files[0],sec=$('bkmsec').value.trim(),msg=$('bkmmsg');
  if(!f){msg.textContent='Vyberte súbor so zálohou.';return}if(!sec){msg.textContent='Zadajte PIN alebo záchranný kód zálohy.';return}
  if(!guard())return;
  $('bkmgo').disabled=true;msg.textContent='Otváram zálohu…';
  try{const o=await FCV.readBackup(f);const B=await FCV.openBackup(o,sec);const bc=(B.db&&B.db.clients)||[];if(!bc.length)throw new Error('V zálohe nie sú žiadni klienti.');
-  const have=new Set(db.clients.map(recSig));let next=Math.max(db.maxId||0,...db.clients.map(c=>+c.id||0)),add=0,skip=0,first=0;const map={};
+  let next=Math.max(db.maxId||0,...db.clients.map(c=>+c.id||0)),first=0;const N={cl:0,clUpd:0,rec:0,upd:0,same:0,keep:0};const map={};
   const np=async id=>{if(!id)return id;if(map[id]!==undefined)return map[id];const bl=await B.photo(id);map[id]=bl?await FCV.putPhoto(bl):'';return map[id]};
   const fix=async F=>{if(!F)return;const p=F.photos;if(p)for(const k of ['pred','po'])for(const x of (p[k]||[]))if(x&&x.pid)x.pid=await np(x.pid);const pr=F.prods||{};for(const k in pr)for(const n in pr[k])for(const b of (pr[k][n]||[]))if(b&&b.img){const v=await np(b.img);if(v)b.img=v;else delete b.img}};
-  for(const c of bc){if(have.has(recSig(c))){skip++;continue}
-   msg.textContent=`Pridávam klientov… ${add+1} z ${bc.length}`;
-   const nc=JSON.parse(JSON.stringify(c));nc.id=String(++next);if(!first)first=next;
-   for(const r of nc.recs||[])await fix(r.f);if(nc.draft)await fix(nc.draft.f);
-   db.clients.push(nc);add++}
+  const taken=new Set();
+  const findClient=c=>{let t=c.u&&db.clients.find(x=>x.u===c.u&&!taken.has(x));if(t)return t;
+   const sigs=new Set((c.recs||[]).map(recSig)),k=nameKey(c);if(!norm(c.priez)||!sigs.size)return null;
+   return db.clients.find(x=>!taken.has(x)&&nameKey(x)===k&&(x.recs||[]).some(r=>sigs.has(recSig(r))))||null};
+  let i=0;
+  for(const c of bc){i++;msg.textContent=`Spracúvam klientov… ${i} z ${bc.length}`;
+   const t=findClient(c);
+   if(!t){const nc=JSON.parse(JSON.stringify(c));nc.id=String(++next);if(!first)first=next;if(!nc.u)nc.u=uid();
+    for(const r of nc.recs||[]){if(!r.u)r.u=uid();await fix(r.f)}if(nc.draft)await fix(nc.draft.f);
+    db.clients.push(nc);taken.add(nc);N.cl++;N.rec+=(nc.recs||[]).length;continue}
+   taken.add(t);if(c.u)t.u=c.u;let ch=0;
+   for(const k of ['priez','rok','mob','mail'])if(!(t[k]||'').trim()&&(c[k]||'').trim()){t[k]=c[k];ch=1}
+   const used=new Set();
+   for(const r of (c.recs||[])){const s=recSig(r);
+    let tr=r.u&&t.recs.find(x=>x.u===r.u&&!used.has(x));
+    if(tr){used.add(tr);if(recSig(tr)===s){N.same++;continue}
+     if((r.changed||[]).length>(tr.changed||[]).length){const nr=JSON.parse(JSON.stringify(r));nr.n=tr.n;await fix(nr.f);t.recs[t.recs.indexOf(tr)]=nr;N.upd++;ch=1}else N.keep++;continue}
+    tr=t.recs.find(x=>!used.has(x)&&recSig(x)===s);
+    if(tr){used.add(tr);if(r.u)tr.u=r.u;N.same++;continue}
+    const nr=JSON.parse(JSON.stringify(r));nr.n=Math.max(0,...t.recs.map(x=>x.n))+1;if(!nr.u)nr.u=uid();await fix(nr.f);t.recs.push(nr);used.add(nr);N.rec++;ch=1}
+   if(ch)N.clUpd++}
   db.maxId=next;for(const p of (B.db.prac||[]))if(p&&!db.prac.includes(p))db.prac.push(p);
   persist();await FCV.flush();fillPrac();bkMode(false);$('bkdlg').hidden=true;showView('home');
-  toast(add?`Pridaných ${add} klientov zo zálohy${add?`, nové ID ${first}${add>1?'–'+next:''}`:''}.${skip?` ${skip} už v zariadení boli, preskočené.`:''}`:'Všetci klienti zo zálohy už v zariadení sú, nič sa nepridalo.')}
+  const parts=[];
+  if(N.cl)parts.push(`noví klienti: ${N.cl} (ID ${first}${N.cl>1?'–'+next:''})`);
+  if(N.clUpd)parts.push(`doplnení existujúci klienti: ${N.clUpd}`);
+  if(N.rec)parts.push(`nové záznamy: ${N.rec}`);
+  if(N.upd)parts.push(`aktualizované záznamy: ${N.upd}`);
+  let t=parts.length?'Pridané zo zálohy, '+parts.join(', ')+'.':'Všetko zo zálohy už v zariadení je, nič sa nepridalo.';
+  if(N.same)t+=` Totožné záznamy preskočené: ${N.same}.`;
+  if(N.keep)t+=` Líšiace sa záznamy, ponechaná verzia z tohto zariadenia: ${N.keep}.`;
+  toast(t)}
  catch(e){msg.textContent=e.message||'Pridanie zlyhalo.'}finally{$('bkmgo').disabled=false}};
 function dupList(){const box=$('dupl'),c=C();if(!c||c.recs.length||document.activeElement!==$('c_priez')){box.hidden=true;return}
  const toks=norm($('c_priez').value).split(/[^a-z0-9]+/).filter(Boolean);if(!toks.length||toks.join('').length<2){box.hidden=true;return}
@@ -1136,22 +1172,37 @@ $('m_theme').onclick=()=>{const order=['auto','light','dark'],n=order[(order.ind
 const BK=()=>{db.set.backup=db.set.backup||{};return db.set.backup};
 const dsince=d=>d?Math.floor((Date.now()-new Date(d).getTime())/864e5):null;
 function bkBanner(){const b=BK(),d=dsince(b.last),el=$('bkban');const need=db.clients.length>0&&(d==null||d>=30);el.hidden=!need;if(need)el.querySelector('span').textContent=d==null?'Údaje ešte neboli zálohované.':`Posledná záloha pred ${d} dňami. Je čas na mesačnú zálohu.`}
-function openBk(){const b=BK();$('bkmail').value=b.email||'';$('bkinfo').textContent=b.last?`Posledná záloha: ${skd(b.last.slice(0,10))}.`:'Zatiaľ žiadna záloha.';$('bkdlg').hidden=false}
+const bkPracAll=()=>{const pr=[...db.prac];let no=false;for(const c of db.clients)for(const r of (c.recs||[])){const p=r.f.p_prac||'';if(!p)no=true;else if(!pr.includes(p))pr.push(p)}return no?[...pr,'']:pr};
+const bkSel=()=>{const v=($('bksc').querySelector('input[name=bksc]:checked')||{}).value;if(v!=='prac')return null;return new Set([...$('bkpr').querySelectorAll('input:checked')].map(i=>i.value))};
+const bkSub=sel=>{const clients=[];let recs=0;for(const c of db.clients){const L=(c.recs||[]).filter(r=>sel.has(r.f.p_prac||''));if(!L.length)continue;const nc=clone(c);delete nc.draft;nc.recs=clone(L);if(!L.some(r=>r.n===nc.cur))nc.cur=L[L.length-1].n;clients.push(nc);recs+=L.length}
+ return {db:{set:db.set,prac:db.prac.filter(p=>sel.has(p)),open:null,maxId:db.maxId,clients,part:[...sel]},recs}};
+function bkScope(){const sel=bkSel();$('bkpr').hidden=!sel;if(!sel){$('bkcnt').textContent='';return}
+ if(!sel.size){$('bkcnt').textContent='Zaškrtnite jedno alebo viac pracovísk.';return}
+ const {db:d,recs}=bkSub(sel);$('bkcnt').textContent=`V zálohe bude klientov: ${d.clients.length}, záznamov: ${recs}, len z vybraných pracovísk. Záznamy z iných pracovísk sa do nej nedostanú.`}
+function openBk(){const b=BK();$('bkmail').value=b.email||'';
+ $('bkpr').innerHTML=bkPracAll().map(p=>`<label class="chk"><input type="checkbox" value="${esc(p)}"> ${esc(p||'bez pracoviska')}</label>`).join('')||'<p class="note">Zatiaľ žiadne pracoviská.</p>';
+ $('bksc').querySelector('input[value=all]').checked=true;bkScope();$('bkinfo').textContent=b.last?`Posledná záloha: ${skd(b.last.slice(0,10))}.`:'Zatiaľ žiadna záloha.';$('bkdlg').hidden=false}
 $('m_bk').onclick=()=>{menu.hidden=true;openBk()};$('bkbtn').onclick=openBk;
 $('bkclose').onclick=()=>{$('bkdlg').hidden=true};
 $('bkmail').addEventListener('change',e=>{BK().email=e.target.value.trim();persist()});
-$('bkgo').onclick=async()=>{const b=BK();b.email=$('bkmail').value.trim();const prevLast=b.last;b.last=new Date().toISOString();persist();
- let blob;try{blob=await FCV.exportBackup()}catch(e){b.last=prevLast;persist();toast('Zálohu sa nepodarilo vytvoriť.');return}
- const name=`FaceChart-zaloha-${today()}.fcbak`,file=new File([blob],name,{type:'application/octet-stream'});
- const text=`Šifrovaná záloha FaceChart z ${skd(today())}. Otvoriť sa dá len v aplikácii FaceChart (Menu → Záloha a obnovenie → Obnoviť zo zálohy).`;
+$('bksc').addEventListener('change',bkScope);
+$('bkgo').onclick=async()=>{const b=BK();b.email=$('bkmail').value.trim();
+ const sel=bkSel();let sub=null;
+ if(sel){if(!sel.size){toast('Zaškrtnite aspoň jedno pracovisko.');return}sub=bkSub(sel).db;if(!sub.clients.length){toast('Pre vybrané pracoviská nie sú žiadne uložené záznamy.');return}}
+ const prevLast=b.last;if(!sub)b.last=new Date().toISOString();persist();
+ let blob;try{blob=await FCV.exportBackup(sub)}catch(e){b.last=prevLast;persist();toast('Zálohu sa nepodarilo vytvoriť.');return}
+ const slug=sub?'-'+[...sel].map(p=>norm(p||'bez pracoviska').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')).join('_').slice(0,50):'';
+ const name=`FaceChart-zaloha${slug}-${today()}.fcbak`,file=new File([blob],name,{type:'application/octet-stream'});
+ const text=sub?`Šifrovaná záloha FaceChart z ${skd(today())}, len vybrané pracoviská. V druhom zariadení: Menu → Záloha a obnovenie → Pridať zo zálohy iného zariadenia.`:`Šifrovaná záloha FaceChart z ${skd(today())}. Otvoriť sa dá len v aplikácii FaceChart (Menu → Záloha a obnovenie).`;
  let how='';
  if(navigator.canShare&&navigator.canShare({files:[file]})){
   if(b.email&&navigator.clipboard)try{await navigator.clipboard.writeText(b.email)}catch(e){}
   try{await navigator.share({files:[file],title:'FaceChart záloha',text});how='share'}catch(e){if(e.name==='AbortError'){b.last=prevLast;persist();toast('Záloha nebola odoslaná.');return}}}
+ const pn=sub?' (len vybrané pracoviská)':'';
  if(!how){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();how='file'}
  bkBanner();$('bkdlg').hidden=true;
- toast(how==='share'?(b.email?`Záloha je odoslaná do vybranej aplikácie. Adresa ${b.email} je skopírovaná, v e-maile ju len vložte.`:'Záloha je odoslaná do vybranej aplikácie.'):'Záloha je uložená do Stiahnutých súborov.')};
-$('bkrestore').onclick=async()=>{if(!await ask('Nahradenie vymaže všetkých klientov v tomto zariadení a nahradí ich údajmi zo zálohy. Ak chcete klientov zo zálohy len pridať, zvoľte Pridať klientov zo zálohy. Pokračovať v nahradení?','Nahradiť všetko'))return;$('bkdlg').hidden=true;FCV.restoreUI()};
+ toast(how==='share'?(b.email?`Záloha${pn} je odoslaná do vybranej aplikácie. Adresa ${b.email} je skopírovaná, v e-maile ju len vložte.`:`Záloha${pn} je odoslaná do vybranej aplikácie.`):`Záloha${pn} je uložená do Stiahnutých súborov.`)};
+$('bkrestore').onclick=async()=>{if(!await ask('Nahradenie vymaže všetkých klientov v tomto zariadení a nahradí ich údajmi zo zálohy. Používajte ho pri prechode na nové zariadenie alebo po strate údajov, s úplnou zálohou. Ak chcete klientov zo zálohy len pridať, zvoľte Pridať zo zálohy (zlúčiť). Pokračovať v nahradení?','Nahradiť všetko'))return;$('bkdlg').hidden=true;FCV.restoreUI()};
 $('m_pin').onclick=()=>{menu.hidden=true;FCV.changePin()};
 $('m_lock').onclick=()=>{menu.hidden=true;FCV.lock()};
 window.FCtoast=toast;

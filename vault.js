@@ -40,15 +40,19 @@ async function putPhoto(blob){const id='p'+Date.now().toString(36)+b64(rnd(6)).r
 const urls={};
 async function photoUrl(id){if(urls[id])return urls[id];const o=await get('photos',id);if(!o)return '';urls[id]=URL.createObjectURL(new Blob([await dec(o)],{type:o.type||'image/jpeg'}));return urls[id]}
 function hydrate(root){return Promise.all([...root.querySelectorAll('img[data-pid]')].map(async im=>{if(!im.dataset.pid)return;if(urls[im.dataset.pid]){if(im.src!==urls[im.dataset.pid])im.src=urls[im.dataset.pid];im.dataset.ok=1}else{const u=await photoUrl(im.dataset.pid);if(u){im.src=u;im.dataset.ok=1}}if(im.src&&im.decode)try{await im.decode()}catch(e){}}))}
-async function gcPhotos(db){const used=new Set();const walk=f=>{if(!f)return;const p=f.photos;if(p)for(const k of ['pred','po'])(p[k]||[]).forEach(x=>x.pid&&used.add(x.pid));const pr=f.prods||{};for(const k in pr)for(const n in pr[k])(pr[k][n]||[]).forEach(b=>b&&b.img&&used.add(b.img))};
- (db.clients||[]).forEach(c=>{(c.recs||[]).forEach(r=>walk(r.f));if(c.draft)walk(c.draft.f)});
+function usedPhotos(db){const used=new Set();const walk=f=>{if(!f)return;const p=f.photos;if(p)for(const k of ['pred','po'])(p[k]||[]).forEach(x=>x.pid&&used.add(x.pid));const pr=f.prods||{};for(const k in pr)for(const n in pr[k])(pr[k][n]||[]).forEach(b=>b&&b.img&&used.add(b.img))};
+ (db.clients||[]).forEach(c=>{(c.recs||[]).forEach(r=>walk(r.f));if(c.draft)walk(c.draft.f)});return used}
+async function gcPhotos(db){const used=usedPhotos(db);
  for(const k of await keys('photos'))if(!used.has(k))await del('photos',k)}
 function flush(){return chain}
 /* ---- backup: a copy of the already-encrypted data plus the wrapped keys; opens only with the PIN or recovery code valid when it was made ---- */
 const bufB64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
-async function exportBackup(){await flush();const m=await get('kv','meta'),d=await get('kv','db');const ph={};
- for(const k of await keys('photos')){const o=await get('photos',k);ph[k]={iv:o.iv,ct:bufB64(o.ct),type:o.type}}
- return new Blob([JSON.stringify({facechart:1,created:new Date().toISOString(),meta:{v:m.v,pin:m.pin,rec:m.rec},db:d?{iv:d.iv,ct:bufB64(d.ct)}:null,photos:ph})],{type:'application/octet-stream'})}
+/* sub: optional plain db with only some workplaces (partial backup); it is encrypted with this device's key and carries only its own photos */
+async function exportBackup(sub){await flush();const m=await get('kv','meta');let d,used=null;const ph={};
+ if(sub){d=await enc(te.encode(JSON.stringify(sub)));used=usedPhotos(sub)}else d=await get('kv','db');
+ for(const k of await keys('photos')){if(used&&!used.has(k))continue;const o=await get('photos',k);ph[k]={iv:o.iv,ct:bufB64(o.ct),type:o.type}}
+ const out={facechart:1,created:new Date().toISOString(),meta:{v:m.v,pin:m.pin,rec:m.rec},db:d?{iv:d.iv,ct:bufB64(d.ct)}:null,photos:ph};if(sub)out.part=1;
+ return new Blob([JSON.stringify(out)],{type:'application/octet-stream'})}
 async function readBackup(file){let o;try{o=JSON.parse(await file.text())}catch(e){throw new Error('Súbor nie je záloha FaceChart.')}if(!o||o.facechart!==1||!o.meta)throw new Error('Súbor nie je záloha FaceChart.');return o}
 async function importBackup(o,secret){await flush();let key=null;
  try{key=await unwrap(secret,o.meta.pin)}catch(e){try{key=await unwrap(normCode(secret),o.meta.rec)}catch(e2){}}
@@ -108,14 +112,16 @@ $('lk_codeok').onclick=()=>{if(!$('lk_codechk').checked){$('lk_msg').textContent
 $('lk_forgot').onclick=()=>show('rec');
 $('lk_recback').onclick=()=>show('unlock');
 $('lk_cancel').onclick=()=>{L.hidden=true;A.hidden=false};
-let bkObj=null;
+let partOk=null;
 function restoreUI(){A.hidden=true;L.hidden=false;show('restore')}
 $('lk_restore').onclick=()=>show('restore');
 $('lk_rsback').onclick=()=>{if(started){L.hidden=true;A.hidden=false}else show(meta?'unlock':'set1')};
 $('lk_rsok').onclick=async()=>{const f=$('lk_rsfile').files[0],sec=$('lk_rssec').value.trim();
  if(!f){$('lk_msg').textContent='Vyberte súbor so zálohou.';return}if(!sec){$('lk_msg').textContent='Zadajte PIN alebo záchranný kód platný v čase zálohy.';return}
  $('lk_msg').textContent='Obnovujem…';
- try{const o=await readBackup(f);await importBackup(o,sec);$('lk_msg').textContent='Záloha je obnovená. Odomknite PIN-om, ktorý platil v čase zálohy.';setTimeout(()=>location.reload(),1800)}catch(e){$('lk_msg').textContent=e.message||'Obnovenie zlyhalo.'}};
+ try{const o=await readBackup(f);
+  if(o.part&&meta&&partOk!==f){partOk=f;$('lk_msg').textContent='Táto záloha obsahuje len vybrané pracoviská. Po nahradení zostanú v zariadení len ich klienti, všetko ostatné sa vymaže. Ak ich chcete len pridať, vráťte sa a zvoľte Pridať zo zálohy. Na potvrdenie nahradenia ťuknite Obnoviť ešte raz.';return}
+  await importBackup(o,sec);$('lk_msg').textContent='Záloha je obnovená. Odomknite PIN-om, ktorý platil v čase zálohy.';setTimeout(()=>location.reload(),1800)}catch(e){$('lk_msg').textContent=e.message||'Obnovenie zlyhalo.'}};
 $('lk_recok').onclick=async()=>{const c=normCode($('lk_recin').value);if(c.length!==20){$('lk_msg').textContent='Kód má 20 znakov.';return}
  $('lk_msg').textContent='Overujem…';try{DEK=await unwrap(c,meta.rec)}catch(e){$('lk_msg').textContent='Kód nesedí.';return}
  afterPin=start;$('lk_recin').value='';show('new1','Kód je správny. Nastavte nový PIN.')};
