@@ -1130,9 +1130,55 @@ function ocrParse(txt){const L=String(txt||'').split('\n').map(l=>l.trim()).filt
  if(!out.lot){const cand=[];for(const l of L){if(dl.test(l)||/REF|SN\b|GTIN|\(01\)|\d\s*x\s*\d/i.test(l))continue;const l2=l.replace(/\b([A-Z]{1,3}) ([A-Z]?\d)/g,'$1$2');for(let t of (l2.match(/\b[A-Z0-9]{4,14}(?:\s*\/\s*[A-Z0-9]{1,3}\b)?/g)||[])){t=t.replace(/\s+/g,'');const nd=(t.match(/\d/g)||[]).length;if(nd>=2&&(t.length>=5?nd>=3:/[A-Z]/.test(t))&&!/^\d{1,5}$/.test(t)&&!/^\d{13,14}$/.test(t)&&!/^\d{2}G\d*$/.test(t))cand.push({t,sc:t.length+nd})}}
   cand.sort((x,y)=>y.sc-x.sc);if(cand[0])out.lot=cand[0].t}
  return out}
+/* LOT check by glyph shape: Tesseract confuses I/1 and O/0. Within one LOT the font is the same, so each such character is
+   re-read from its own ink: the glyphs are split by empty columns, a "1" has a flag at the top left (I is a plain bar),
+   a "0" is as wide as the other digits (O is wider). One glyph read as two characters (I -> "I1") becomes one. */
+function lotFix(lot,data,cv){try{
+ const lines=[];for(const bk of data.blocks||[])for(const pa of bk.paragraphs||[])for(const l of pa.lines||[]){const sy=[];for(const w of l.words||[])for(const x of w.symbols||[])if(x.text&&x.text.trim())sy.push(x);if(sy.length)lines.push(sy)}
+ const key=lot.replace(/\s+/g,'').toUpperCase();
+ for(const sy of lines){const str=sy.map(x=>x.text.toUpperCase()).join(''),at=str.indexOf(key);if(at<0)continue;
+  /* map string positions to symbols (a symbol may hold more than one character) */
+  let pos=0,i0=-1,i1=-1;sy.forEach((x,i)=>{const e=pos+x.text.length;if(i0<0&&e>at)i0=i;if(pos<at+key.length)i1=i;pos=e});
+  const S=sy.slice(i0,i1+1);if(S.length<2)return lot;
+  const X0=Math.max(0,Math.min(...S.map(x=>x.bbox.x0))-2),X1=Math.min(cv.width,Math.max(...S.map(x=>x.bbox.x1))+2),Y0=Math.max(0,Math.min(...S.map(x=>x.bbox.y0))-2),Y1=Math.min(cv.height,Math.max(...S.map(x=>x.bbox.y1))+2),W=X1-X0,H=Y1-Y0;if(W<8||H<8)return lot;
+  const px=cv.getContext('2d').getImageData(X0,Y0,W,H).data,gr=new Uint8Array(W*H),hist=new Array(256).fill(0);
+  for(let j=0;j<W*H;j++){const v=px[j*4];gr[j]=v;hist[v]++}
+  let sum=0,sB=0,wB=0,best=0,th=128;for(let t=0;t<256;t++)sum+=t*hist[t];for(let t=0;t<256;t++){wB+=hist[t];if(!wB)continue;const wF=W*H-wB;if(!wF)break;sB+=t*hist[t];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)**2;if(v>best){best=v;th=t}}
+  /* light text on a dark label: the border tells which side is background */
+  let bd=0,bn=0;for(let x=0;x<W;x++){bd+=(gr[x]<=th)+(gr[(H-1)*W+x]<=th);bn+=2}for(let y=0;y<H;y++){bd+=(gr[y*W]<=th)+(gr[y*W+W-1]<=th);bn+=2}
+  const inv=bd>bn/2,ink=(x,y)=>(gr[y*W+x]<=th)!==inv;
+  /* glyphs = runs of columns that hold ink */
+  const col=[];for(let x=0;x<W;x++){let n=0;for(let y=0;y<H;y++)if(ink(x,y))n++;col.push(n)}
+  const G=[];let st=-1;for(let x=0;x<=W;x++){const on=x<W&&col[x]>=2;if(on&&st<0)st=x;if(!on&&st>=0){G.push({a:st,b:x-1});st=-1}}
+  for(const g of G){let t=H,bt=-1;for(let y=0;y<H;y++)for(let x=g.a;x<=g.b;x++)if(ink(x,y)){if(y<t)t=y;if(y>bt)bt=y;break}g.t=t;g.bt=bt;g.h=bt-t+1;g.w=g.b-g.a+1;g.syms=[]}
+  const mh=Math.max(...G.map(g=>g.h));const GG=G.filter(g=>g.h>=mh*.5);
+  const ONE=/^[1Il|!]$/,ZERO=/^[0OoDQ]$/,DIG=/^[2-9]$/;
+  for(const x of S){const c=(x.bbox.x0+x.bbox.x1)/2-X0,g=GG.find(g=>c>=g.a-1&&c<=g.b+1);if(g)g.syms.push(x);else x.lone=1}
+  /* a bar character left between glyphs, next to a bar glyph, is the same glyph read twice (I -> "I1") */
+  for(const x of S)if(x.lone&&ONE.test(x.text)){const c=(x.bbox.x0+x.bbox.x1)/2-X0;
+   const g=GG.filter(g=>g.syms.length&&g.syms.every(y=>ONE.test(y.text))).sort((p,q)=>Math.min(Math.abs(c-p.a),Math.abs(c-p.b))-Math.min(Math.abs(c-q.a),Math.abs(c-q.b)))[0];
+   if(g&&Math.min(Math.abs(c-g.a),Math.abs(c-g.b))<=mh*.4){g.syms.push(x);g.syms.sort((p,q)=>S.indexOf(p)-S.indexOf(q));delete x.lone}}
+  const rowW=(g,y)=>{let l=-1,r=-1;for(let x=g.a;x<=g.b;x++)if(ink(x,y)){if(l<0)l=x;r=x}return l<0?null:[l,r]};
+  const flag=g=>{const mid=[];for(let y=g.t+Math.round(g.h*.4);y<=g.t+Math.round(g.h*.75);y++){const r=rowW(g,y);if(r)mid.push(r)}if(!mid.length)return null;
+   mid.sort((p,q)=>p[0]-q[0]);const L=mid[mid.length>>1][0];mid.sort((p,q)=>p[1]-q[1]);const R=mid[mid.length>>1][1],sw=Math.max(1,R-L+1);
+   let lt=L,rt=R;for(let y=g.t;y<=g.t+Math.round(g.h*.3);y++){const r=rowW(g,y);if(r){lt=Math.min(lt,r[0]);rt=Math.max(rt,r[1])}}
+   return {left:(L-lt)/sw,right:(rt-R)/sw,sw}};
+  const dw=GG.filter(g=>g.syms.length===1&&DIG.test(g.syms[0].text)).map(g=>g.w).sort((p,q)=>p-q),dmed=dw.length?dw[dw.length>>1]:0;
+  /* the user's rule: inside one LOT a 1 looks like the other 1s; a bar without their flag is an I */
+  const F=GG.map(g=>g.syms.length&&g.syms.every(x=>ONE.test(x.text))?flag(g):null),refs=F.filter(f=>f&&f.left>=.6&&f.left>f.right*1.5);
+  let out='';const done=new Set();
+  for(const x of S){if(x.lone){out+=x.text;continue}const gi=GG.findIndex(g=>g.syms.includes(x));if(done.has(gi))continue;done.add(gi);const g=GG[gi];
+   if(F[gi]){const f=F[gi];const is1=f.left>=.6&&f.left>f.right*1.5;
+    const bar=f.left<.3,t0=g.syms[0].text;
+    out+=is1?'1':bar&&(refs.length||g.syms.length>1||t0!=='1')?'I':g.syms.length>1?'I':t0==='1'?'1':'I';continue}
+   if(g.syms.length===1&&ZERO.test(g.syms[0].text)&&dmed){const t=g.syms[0].text,r=g.w/dmed;out+=r<=1.08?'0':r>=1.2?'O':(t==='o'?'O':t);continue}
+   out+=g.syms.map(x=>x.text).join('')}
+  out=out.replace(/\s+/g,'').toUpperCase();
+  return S.map(x=>x.text.toUpperCase()).join('')===key&&/\d/.test(out)&&out.length>=3?out:lot}
+ return lot}catch(e){return lot}}
 async function ocrRead(file){try{const bmp=await createImageBitmap(file);const k=Math.min(1,1400/bmp.width),cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);
- const g=cv.getContext('2d');g.filter='grayscale(1) contrast(1.4)';g.drawImage(bmp,0,0,cv.width,cv.height);
- const w=await ocrLoad();const r=await w.recognize(cv);const o=ocrParse(r.data.text);return(o.lot||o.exp)?o:null}catch(e){return null}}
+ const g=cv.getContext('2d',{willReadFrequently:true});g.filter='grayscale(1) contrast(1.4)';g.drawImage(bmp,0,0,cv.width,cv.height);
+ const w=await ocrLoad();const r=await w.recognize(cv,{},{text:true,blocks:true});const o=ocrParse(r.data.text);if(o.lot)o.lot=lotFix(o.lot,r.data,cv);return(o.lot||o.exp)?o:null}catch(e){return null}}
 async function scanFile(f){let r=await scanCode(f);if(r&&r.o)return r;
  toast(ocrP?'Kód som nenašiel, čítam text etikety…':'Kód som nenašiel, čítam text etikety… (prvýkrát sa sťahuje asi 7 MB)');
  const t=await ocrRead(f);return t?{o:null,ocr:t,raw:r&&r.raw}:r}
