@@ -2,7 +2,7 @@
    Data key (DEK) is random, wrapped by a key derived from the PIN (PBKDF2-SHA256)
    and separately by a key derived from the recovery code. */
 (function(){
-const ITER=600000,PINLEN=6,IDLE_MS=5*60*1000,HIDDEN_MS=60*1000;
+const ITER=600000,PINLEN=6;
 const te=new TextEncoder(),td=new TextDecoder();
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
 const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -78,7 +78,7 @@ async function openBackup(o,secret){let key=null;
  const db=d?JSON.parse(td.decode(d)):null;
  const photo=async id=>{const p=o.photos&&o.photos[id];if(!p)return null;try{return new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(p.iv)},key,ub64(p.ct))],{type:p.type||'image/jpeg'})}catch(e){return null}};
  return {db,photo}}
-window.FCV={saveDb,putPhoto,hydrate,photoUrl,flush,lock,changePin,exportBackup,readBackup,importBackup,openBackup,restoreUI};
+window.FCV={saveDb,putPhoto,hydrate,photoUrl,flush,lock,lockUI,changePin,exportBackup,readBackup,importBackup,openBackup,restoreUI};
 
 /* ---- lock screen ---- */
 const L=document.getElementById('lock'),A=document.getElementById('app');
@@ -109,10 +109,42 @@ async function done(){const p=buf;buf='';busy=true;$('lk_msg').textContent='Over
 let afterPin=null,started=false;
 async function start(){L.hidden=true;A.hidden=false;if(started)return;started=true;
  const db=await loadDb();if(db)gcPhotos(db).catch(()=>{});window.FC_MAIN(db);armIdle()}
-function lock(){FCV.flush().then(()=>location.reload())}
+let locking=false;
+function lock(){if(locking)return;locking=true;FCV.flush().then(()=>location.reload(),()=>location.reload())}
 function changePin(){A.hidden=true;L.hidden=false;show('old')}
-function armIdle(){let t;const reset=()=>{clearTimeout(t);t=setTimeout(lock,IDLE_MS)};['pointerdown','keydown','scroll','input'].forEach(e=>addEventListener(e,reset,{passive:true,capture:true}));reset();
- let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();FCV.flush()}else if(hid&&Date.now()-hid>HIDDEN_MS)lock()})}
+/* auto-lock settings (minutes, 0 = never). Not secret, so kept in localStorage; the data key lives only in memory,
+   so closing the app (or the OS killing it) always locks, whatever is set here. */
+const LK_IDLE=[2,5,10,15,30,60,0],LK_AWAY=[1,5,15,30,60,0];
+function lkGet(){let o={};try{o=JSON.parse(localStorage.getItem('fc-lock')||'{}')||{}}catch(e){}
+ return {idle:LK_IDLE.includes(o.idle)?o.idle:5,away:LK_AWAY.includes(o.away)?o.away:1}}
+let LK=lkGet();
+const lkDur=m=>m===60?'1 hodine':m===1?'1 minúte':m+' minútach';
+function lkNote(){const n=$('locknote');if(!n)return;
+ n.textContent='Údaje sú šifrované a uložené len v tomto zariadení. '+(LK.idle?`Aplikácia sa po ${lkDur(LK.idle)} nečinnosti zamkne.`:'Pri nečinnosti sa aplikácia nezamyká.')+(LK.away?'':' Po odchode z aplikácie ostáva odomknutá, kým ju nezavriete.')}
+function armIdle(){let last=Date.now(),hid=0;
+ ['pointerdown','keydown','scroll','input'].forEach(e=>addEventListener(e,()=>{last=Date.now()},{passive:true,capture:true}));
+ /* timestamps instead of one long timer: timers are paused or delayed while the app is in the background */
+ setInterval(()=>{if(!document.hidden&&LK.idle&&Date.now()-last>LK.idle*60000)lock()},5000);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();FCV.flush();return}
+  if(hid&&LK.away&&Date.now()-hid>LK.away*60000){lock();return}
+  hid=0;last=Date.now()})}
+/* settings dialog */
+function lkSync(){const keep=$('lkopen').checked;$('lkidle').disabled=$('lkaway').disabled=keep;
+ const idle=keep?0:+$('lkidle').value,away=keep?0:+$('lkaway').value;
+ $('lkwarn').hidden=!!(idle&&away);
+ $('lkwarn').textContent=!idle&&!away?'Aplikácia ostane odomknutá, kým ju nezavriete. Údaje klientov uvidí každý, kto vezme do ruky odomknutý telefón či počítač. Majte zapnutý zámok obrazovky zariadenia a pri odchode od neho aplikáciu zamknite ručne (Menu → Zamknúť).'
+  :!idle?'Bez zamknutia pri nečinnosti ostanú údaje klientov na obrazovke, aj keď zariadenie necháte ležať. Majte zapnutý zámok obrazovky zariadenia.'
+  :'Po odchode z aplikácie ostane odomknutá, kým ju nezavriete. Kto sa dostane k odomknutému telefónu, po návrate do aplikácie uvidí údaje klientov. Majte zapnutý zámok obrazovky telefónu.'}
+function lockUI(){$('lkopen').checked=!LK.idle&&!LK.away;$('lkidle').value=LK.idle;$('lkaway').value=LK.away;lkSync();$('lkdlg').hidden=false}
+if($('lkdlg')){
+ $('lkopen').onchange=()=>{if($('lkopen').checked){$('lkidle').value=0;$('lkaway').value=0}else if(!+$('lkidle').value&&!+$('lkaway').value){$('lkidle').value=5;$('lkaway').value=1}lkSync()};
+ $('lkidle').onchange=$('lkaway').onchange=lkSync;
+ $('lkback').onclick=()=>{$('lkdlg').hidden=true};
+ $('lkok').onclick=()=>{const keep=$('lkopen').checked;LK={idle:keep?0:+$('lkidle').value,away:keep?0:+$('lkaway').value};
+  try{localStorage.setItem('fc-lock',JSON.stringify(LK))}catch(e){}$('lkdlg').hidden=true;lkNote();window.FCtoast&&FCtoast('Nastavenie zamknutia je uložené.')};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lkdlg').hidden)$('lkback').click()});
+}
+lkNote();
 
 $('lk_pad').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)});
 addEventListener('keydown',e=>{if(L.hidden)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('del')});
