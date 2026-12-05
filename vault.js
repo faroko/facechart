@@ -54,13 +54,21 @@ async function exportBackup(sub){await flush();const m=await get('kv','meta');le
  const out={facechart:1,created:new Date().toISOString(),meta:{v:m.v,pin:m.pin,rec:m.rec},db:d?{iv:d.iv,ct:bufB64(d.ct)}:null,photos:ph};if(sub)out.part=1;
  return new Blob([JSON.stringify(out)],{type:'application/octet-stream'})}
 async function readBackup(file){let o;try{o=JSON.parse(await file.text())}catch(e){throw new Error('Súbor nie je záloha FaceChart.')}if(!o||o.facechart!==1||!o.meta)throw new Error('Súbor nie je záloha FaceChart.');return o}
-async function importBackup(o,secret){await flush();let key=null;
+/* keep: this device's form settings {set,prac}; they replace the backup's unless adopt is set and the backup is a full one with settings.
+   Workplaces used by the backup's records are always added, so its records keep a valid choice in the menu. */
+async function importBackup(o,secret,keep,adopt){await flush();let key=null;
  try{key=await unwrap(secret,o.meta.pin)}catch(e){try{key=await unwrap(normCode(secret),o.meta.rec)}catch(e2){}}
  if(!key)throw new Error('PIN ani záchranný kód k tejto zálohe nesedí.');
  const test=o.db?await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(o.db.iv)},key,ub64(o.db.ct)).catch(()=>null):true;if(!test)throw new Error('Záloha je poškodená.');
+ let dbo=o.db?{iv:o.db.iv,ct:ub64(o.db.ct).buffer}:null;
+ if(o.db&&keep&&keep.set){const d=JSON.parse(td.decode(test));
+  if(!(adopt&&!o.part&&d.set&&d.set.vol)){const bp=d.prac||[],used=new Set();for(const c of (d.clients||[]))for(const r of (c.recs||[]))if(r.f&&r.f.p_prac)used.add(r.f.p_prac);
+   d.set=keep.set;d.prac=[...(keep.prac||[])];for(const p of bp)if(p&&used.has(p)&&!d.prac.includes(p))d.prac.push(p)}
+  else if(keep.set.backup)d.set.backup=keep.set.backup;
+  const iv=rnd(12);dbo={iv:b64(iv),ct:await crypto.subtle.encrypt({name:'AES-GCM',iv},key,te.encode(JSON.stringify(d)))}}
  await tx('photos','readwrite',s=>s.clear());await del('kv','db');
  for(const k in o.photos){const p=o.photos[k];await put('photos',k,{iv:p.iv,ct:ub64(p.ct).buffer,type:p.type})}
- if(o.db)await put('kv','db',{iv:o.db.iv,ct:ub64(o.db.ct).buffer});
+ if(dbo)await put('kv','db',dbo);
  meta={v:1,pin:o.meta.pin,rec:o.meta.rec,fails:0};await put('kv','meta',meta);return true}
 /* open a backup with its own PIN/recovery code and return plain data, for merging into this device (re-encrypted here with this device's key) */
 async function openBackup(o,secret){let key=null;
@@ -113,15 +121,16 @@ $('lk_forgot').onclick=()=>show('rec');
 $('lk_recback').onclick=()=>show('unlock');
 $('lk_cancel').onclick=()=>{L.hidden=true;A.hidden=false};
 let partOk=null;
-function restoreUI(){A.hidden=true;L.hidden=false;show('restore')}
-$('lk_restore').onclick=()=>show('restore');
+let keepFn=null;
+function restoreUI(fn){keepFn=fn||null;A.hidden=true;L.hidden=false;show('restore');$('lk_rssetw').hidden=!(started&&keepFn);$('lk_rsset').checked=true}
+$('lk_restore').onclick=()=>{keepFn=null;$('lk_rssetw').hidden=true;show('restore')};
 $('lk_rsback').onclick=()=>{if(started){L.hidden=true;A.hidden=false}else show(meta?'unlock':'set1')};
 $('lk_rsok').onclick=async()=>{const f=$('lk_rsfile').files[0],sec=$('lk_rssec').value.trim();
  if(!f){$('lk_msg').textContent='Vyberte súbor so zálohou.';return}if(!sec){$('lk_msg').textContent='Zadajte PIN alebo záchranný kód platný v čase zálohy.';return}
  $('lk_msg').textContent='Obnovujem…';
  try{const o=await readBackup(f);
   if(o.part&&meta&&partOk!==f){partOk=f;$('lk_msg').textContent='Táto záloha obsahuje len vybrané pracoviská. Po nahradení zostanú v zariadení len ich klienti, všetko ostatné sa vymaže. Ak ich chcete len pridať, vráťte sa a zvoľte Pridať zo zálohy. Na potvrdenie nahradenia ťuknite Obnoviť ešte raz.';return}
-  await importBackup(o,sec);$('lk_msg').textContent='Záloha je obnovená. Odomknite PIN-om, ktorý platil v čase zálohy.';setTimeout(()=>location.reload(),1800)}catch(e){$('lk_msg').textContent=e.message||'Obnovenie zlyhalo.'}};
+  await importBackup(o,sec,started&&keepFn?keepFn():null,$('lk_rsset').checked);$('lk_msg').textContent='Záloha je obnovená. Odomknite PIN-om, ktorý platil v čase zálohy.';setTimeout(()=>location.reload(),1800)}catch(e){$('lk_msg').textContent=e.message||'Obnovenie zlyhalo.'}};
 $('lk_recok').onclick=async()=>{const c=normCode($('lk_recin').value);if(c.length!==20){$('lk_msg').textContent='Kód má 20 znakov.';return}
  $('lk_msg').textContent='Overujem…';try{DEK=await unwrap(c,meta.rec)}catch(e){$('lk_msg').textContent='Kód nesedí.';return}
  afterPin=start;$('lk_recin').value='';show('new1','Kód je správny. Nastavte nový PIN.')};
