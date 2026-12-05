@@ -1,5 +1,5 @@
 /* FaceChart service worker: app shell offline. Never caches client data (that lives encrypted in IndexedDB). */
-const V='facechart-v3';
+const V='facechart-v4';
 const SHELL=['./','index.html','vault.js','manifest.webmanifest','icons/logo.svg','icons/icon-192.png','icons/icon-512.png','icons/apple-180.png','icons/fav-64.png','zx/zxing-reader.js','zx/zxing_reader.wasm'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
