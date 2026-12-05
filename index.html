@@ -1298,6 +1298,6 @@ $('m_reset').onclick=async()=>{menu.hidden=true;if(!await ask('Prajete si vymaza
 showOpt();if(C())fill();showView('home');
 };
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});</script>
 </body>
 </html>
