@@ -374,6 +374,15 @@ td.sum .pv{font-size:16px}
 <p id="lblmsg" aria-live="polite"></p>
 <label class="chk" id="lbldropw"><input type="checkbox" id="lbldrop"> <span>Po potvrdení fotku etikety zahodiť<small style="display:block;color:var(--mut);font-size:13px">inak sa ponechá výrazne zmenšená, ako doklad k šarži</small></span></label>
 <div class="dbtn"><button type="button" class="btn" id="lblno">Neskôr</button><button type="button" class="btn pri" id="lblok">Potvrdiť</button></div></div></div>
+<div class="dlg" id="lkdlg" hidden><div class="dbox" style="max-height:calc(100dvh - 32px);overflow:auto" role="dialog" aria-modal="true" aria-labelledby="lkt"><p class="dt" id="lkt">Automatické zamknutie</p>
+<label class="f" style="margin-top:14px">Pri nečinnosti v aplikácii zamknúť po<select id="lkidle"><option value="2">2 minútach</option><option value="5">5 minútach</option><option value="10">10 minútach</option><option value="15">15 minútach</option><option value="30">30 minútach</option><option value="60">1 hodine</option><option value="0">nikdy (len ručne)</option></select></label>
+<label class="f" style="margin-top:12px">Po odchode z aplikácie zamknúť po<select id="lkaway"><option value="1">1 minúte</option><option value="5">5 minútach</option><option value="15">15 minútach</option><option value="30">30 minútach</option><option value="60">1 hodine</option><option value="0">nikdy, až keď sa aplikácia zavrie</option></select></label>
+<p class="note">Odchod je prepnutie na inú aplikáciu, návrat na plochu alebo zhasnutý displej.</p>
+<label class="chk" style="margin-top:6px"><input type="checkbox" id="lkopen"> <span><b>Nechať odomknuté, kým je aplikácia otvorená</b><small style="display:block;color:var(--mut);font-size:13px">zamkne sa až po zavretí aplikácie (zatvorenie okna alebo zotretie zo zoznamu spustených aplikácií) alebo ručne cez Menu → Zamknúť</small></span></label>
+<p class="note">Po zavretí sa aplikácia zamkne vždy. Telefón ju však môže v pozadí ukončiť aj sám, napríklad keď mu chýba pamäť, a potom bude PIN potrebný aj bez zavretia.</p>
+<p class="note" id="lkwarn" style="color:#c62828" hidden></p>
+<div class="dbtn" style="margin-top:16px"><button type="button" class="btn" id="lkback">Späť</button><button type="button" class="btn pri" id="lkok">Uložiť</button></div>
+</div></div>
 <div class="dlg" id="dlg" hidden><div class="dbox" role="alertdialog" aria-modal="true" aria-labelledby="dlgt"><p id="dlgt"></p><div class="dbtn"><button type="button" class="btn" id="dlgno">Ponechať</button><button type="button" class="btn danger" id="dlgok">Vymazať</button></div></div></div>
 
 <div class="lock" id="lock">
@@ -398,7 +407,7 @@ td.sum .pv{font-size:16px}
   <h1 class="brand"><img src="icons/logo.svg" alt="" width="40" height="40">FaceChart</h1>
   <div class="acts">
     <div class="menuw"><button type="button" class="btn" id="menubtn" aria-haspopup="true" aria-expanded="false">☰ Menu</button>
-      <div class="menu" id="menu" hidden><button type="button" id="m_cl">Klienti</button><button type="button" id="m_set">Nastavenie formulára</button><button type="button" id="m_del">Vymazať klienta</button><button type="button" id="m_reset" hidden>Načítať vzorových klientov</button><button type="button" id="m_exp">Export dát (štatistika)</button><button type="button" id="m_bk">Záloha a obnovenie</button><button type="button" id="m_theme">Motív</button><button type="button" id="m_pin">Zmeniť PIN</button><button type="button" id="m_lock">Zamknúť</button></div></div>
+      <div class="menu" id="menu" hidden><button type="button" id="m_cl">Klienti</button><button type="button" id="m_set">Nastavenie formulára</button><button type="button" id="m_del">Vymazať klienta</button><button type="button" id="m_reset" hidden>Načítať vzorových klientov</button><button type="button" id="m_exp">Export dát (štatistika)</button><button type="button" id="m_bk">Záloha a obnovenie</button><button type="button" id="m_theme">Motív</button><button type="button" id="m_pin">Zmeniť PIN</button><button type="button" id="m_lk">Automatické zamknutie</button><button type="button" id="m_lock">Zamknúť</button></div></div>
     <button type="button" class="btn pri" id="newcl">+ Nový klient</button>
   </div>
 </header>
@@ -411,7 +420,7 @@ td.sum .pv{font-size:16px}
 <div class="bkban" id="bkban" hidden><span></span><button type="button" class="btn pri" id="bkbtn">Zálohovať teraz</button></div>
 <p class="count" id="qcount"></p>
 <div class="clist" id="clist" role="list"></div>
-<p class="note samp">Údaje sú šifrované a uložené len v tomto zariadení. Aplikácia sa po 5 minútach nečinnosti zamkne.</p>
+<p class="note samp" id="locknote">Údaje sú šifrované a uložené len v tomto zariadení. Aplikácia sa po 5 minútach nečinnosti zamkne.</p>
 </div>
 <div id="expv" hidden>
 <header class="homebar"><button type="button" class="btn ghost" id="exphome">← Hlavná stránka</button><h1>Export dát</h1></header>
@@ -853,7 +862,7 @@ document.querySelector('.photos').addEventListener('change',e=>{const t=e.target
 document.querySelector('.photos').addEventListener('click',async e=>{const t=e.target.closest('[data-pdel]');if(!t)return;
  if(!await ask('Prajete si vymazať túto fotku?','Vymazať fotku'))return;PH()[t.dataset.pdel].splice(+t.dataset.pi,1);save();renderPhotos()});
 const CLIENT=['camin','c_mob','c_mail','c_priez','c_rok','c_roksel','c_id','recsel','q','qprac','qsort','zsel'];
-const fields=[...document.querySelectorAll('input[id],textarea[id],select[id]')].filter(el=>!CLIENT.includes(el.id)&&!el.closest('#lock,#bkdlg'));
+const fields=[...document.querySelectorAll('input[id],textarea[id],select[id]')].filter(el=>!CLIENT.includes(el.id)&&!el.closest('#lock,#bkdlg,#lkdlg'));
 const $=id=>document.getElementById(id);
 const toastEl=$('toast');let tt;
 const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),3500)};
@@ -1327,6 +1336,7 @@ $('bkgo').onclick=async()=>{const b=BK();b.email=$('bkmail').value.trim();
 $('bkrestore').onclick=async()=>{if(!await ask('Nahradenie vymaže všetkých klientov v tomto zariadení a nahradí ich údajmi zo zálohy. Používajte ho pri prechode na nové zariadenie alebo po strate údajov, s úplnou zálohou. Ak chcete klientov zo zálohy len pridať, zvoľte Pridať zo zálohy (zlúčiť). Pokračovať v nahradení?','Nahradiť všetko'))return;$('bkdlg').hidden=true;FCV.restoreUI(()=>clone({set:db.set,prac:db.prac}))};
 $('m_pin').onclick=()=>{menu.hidden=true;FCV.changePin()};
 $('m_lock').onclick=()=>{menu.hidden=true;FCV.lock()};
+$('m_lk').onclick=()=>{menu.hidden=true;FCV.lockUI()};
 window.FCtoast=toast;
 $('delrec').onclick=async()=>{
  const c=C(),r=recOf(c.cur);if(!r)return;
