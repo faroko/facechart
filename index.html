@@ -1126,7 +1126,7 @@ function renderExp(){const L=exAll(),O=exOpts(L);const ch=(g,v,l,on=true)=>`<lab
   <label class="chk xr"><input type="radio" name="xlvl" value="prod"${XS.lvl==='prod'?' checked':''}> <span><b>Jeden riadok = prípravok a šarža v ošetrení</b><small>šarža, expirácia, riedenie, počet vpichov, ml a jednotky</small></span></label>
   <label class="chk xr"><input type="radio" name="xlvl" value="pt"${XS.lvl==='pt'?' checked':''}> <span><b>Jeden riadok = jeden vpich alebo oblasť</b><small>zóna, strana, prípravok, šarža, ml a jednotky (najpodrobnejšie)</small></span></label>
   <label class="chk"><input type="checkbox" data-x="name"${XS.name?' checked':''}> Pridať priezvisko klienta (inak len ID, vhodnejšie pre štatistiku a GDPR)</label></div>
- <div class="xfoot"><p id="excount" class="count" aria-live="polite"></p><button type="button" class="btn pri" id="exgo">Stiahnuť CSV</button></div>`;
+ <div class="xfoot"><p id="excount" class="count" aria-live="polite"></p><span class="acts"><button type="button" class="btn" id="exshare">Odoslať (e-mail, WhatsApp…)</button><button type="button" class="btn pri" id="exgo">Uložiť do zariadenia</button></span></div>`;
  exCount()}
 function exFilter(){const B=$('expbody'),gv=g=>[...B.querySelectorAll(`input[data-g="${g}"]`)].filter(i=>i.checked).map(i=>i.value),rv=k=>(B.querySelector(`[data-r="${k}"]`)||{}).value||'';
  const F={prac:new Set(gv('prac')),typ:new Set(gv('typ')),tox:new Set(gv('tox')),fil:new Set(gv('fil'))};
@@ -1166,11 +1166,11 @@ $('exphome').onclick=()=>showView('home');
 $('expv').addEventListener('click',e=>{const a=e.target.closest('[data-all],[data-none]');if(!a)return;const g=a.dataset.all||a.dataset.none;$('expbody').querySelectorAll(`input[data-g="${g}"]`).forEach(i=>i.checked=!!a.dataset.all);exCount()});
 $('expv').addEventListener('change',e=>{const t=e.target;if(t.name==='xlvl')XS.lvl=t.value;if(t.dataset.x==='name')XS.name=t.checked;exCount()});
 $('expv').addEventListener('input',e=>{if(e.target.dataset.r)exCount()});
-$('expv').addEventListener('click',async e=>{if(e.target.id!=='exgo')return;const {csv,n}=exBuild();if(!n){toast('Pre zvolený filter nie sú žiadne riadky.');return}
+$('expv').addEventListener('click',async e=>{const sh=e.target.id==='exshare';if(e.target.id!=='exgo'&&!sh)return;const {csv,n}=exBuild();if(!n){toast('Pre zvolený filter nie sú žiadne riadky.');return}
  const lv={rec:'osetrenia',prod:'pripravky',pt:'vpichy'}[XS.lvl],name=`FaceChart-export-${lv}-${today()}.csv`,blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),file=new File([blob],name,{type:'text/csv'});
- let how='';if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'FaceChart export'});how='share'}catch(err){if(err.name==='AbortError')return}}
+ let how='';if(sh&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'FaceChart export'});how='share'}catch(err){if(err.name==='AbortError')return}}
  if(!how){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();how='file'}
- toast(`${how==='share'?'Export je odoslaný do vybranej aplikácie':'Export je uložený do Stiahnutých súborov'} (${n} riadkov). Súbor nie je šifrovaný, narábajte s ním opatrne.`)});
+ toast(`${how==='share'?'Export je odoslaný do vybranej aplikácie':'Export je uložený v tomto zariadení (priečinok Stiahnuté súbory)'} (${n} riadkov). Súbor nie je šifrovaný, narábajte s ním opatrne.`)});
 
 function bkMode(m){$('bkm').hidden=!m;$('bklinks').hidden=!!m;$('bkdlg').querySelectorAll('.dbtn:not(#bkm .dbtn),#bkmail,label.f,#bkinfo,#bkdlg .dbox>p.note,#bksc').forEach(el=>{if(!el.closest('#bkm'))el.hidden=!!m});$('bkmmsg').textContent='';if(!m){$('bkmfile').value='';$('bkmsec').value='';$('bkmset').checked=false}}
 $('bkmerge').onclick=()=>bkMode(true);$('bkmback').onclick=()=>bkMode(false);
