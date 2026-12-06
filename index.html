@@ -22,7 +22,7 @@
    COLOUR white ground, near-black ink, cobalt for toxin, rose for fillers
    TYPE Manrope for headings, Inter for text
    LAYOUT laptop: diagram left, units table right; phone: one column, diagram first */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#101a24,#e7ecf2);--mut:light-dark(#5b6878,#9aa6b4);--line:light-dark(#d5dce4,#2b3440);--soft:light-dark(#f3f6fa,#151c25);--tox:light-dark(#1f47d6,#86a0ff);--fil:light-dark(#c2305c,#ff86a8);--toxs:light-dark(#e8eeff,#18223f);--fils:light-dark(#fdeaf0,#3a1824)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#101a24,#e7ecf2);--mut:light-dark(#5b6878,#9aa6b4);--line:light-dark(#d5dce4,#2b3440);--soft:light-dark(#f3f6fa,#151c25);--tox:light-dark(#1f47d6,#86a0ff);--fil:light-dark(#c2305c,#ff86a8);--toxs:light-dark(#e8eeff,#18223f);--stim:light-dark(#0b7285,#66d9e8);--fils:light-dark(#fdeaf0,#3a1824)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -66,7 +66,7 @@ input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
 .chk input:focus-visible{outline:3px solid color-mix(in srgb,var(--tox) 40%,transparent);outline-offset:2px}
 .card{border:1.5px solid var(--line);border-radius:14px;padding:18px 20px}
 .ab{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
-.ab>div:first-child{max-width:720px;width:100%;margin:0 auto}
+.ab>div:first-child{width:100%;margin:0 auto}
 .mode{display:inline-flex;border:1.5px solid var(--line);border-radius:99px;padding:3px;margin-bottom:10px}
 .mode button{font:600 14px Inter,sans-serif;border:0;background:none;color:var(--mut);padding:9px 16px;border-radius:99px;min-height:40px;cursor:pointer}
 .mode button[aria-pressed=true]{background:var(--tox);color:var(--bg)}
@@ -172,7 +172,7 @@ select.recsel{font-variant-numeric:tabular-nums}
 .addpt{margin-left:auto;font:600 14px Inter,sans-serif;border:1.5px dashed var(--ink);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
 .addpt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-style:solid}
 .addpt[hidden]{display:none}
-.mapfig{max-width:640px;margin:0 auto}
+.mapfig{max-width:none;margin:0 auto}
 #map{max-height:84vh}
 .mapfig .addpt{position:absolute;top:8px;right:8px;margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:var(--ink);padding:4px;min-height:0;border-radius:14px;font:600 13px Inter,system-ui,sans-serif}
 .mapfig .addpt[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -320,6 +320,31 @@ td.sum .pv{font-size:16px}
 .priezw{position:relative}.dupl{position:absolute;left:0;right:0;top:100%;z-index:60;margin-top:4px;background:var(--bg);border:1.5px solid var(--tox);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:50vh;overflow:auto;color:var(--ink)}.dupl[hidden]{display:none}.duph{margin:0;padding:10px 14px 6px;font-size:12.5px;color:var(--mut)}.dupl button{display:grid;width:100%;text-align:left;font:inherit;font-size:15px;background:none;border:0;border-top:1px solid var(--line);padding:10px 14px;color:var(--ink);cursor:pointer}.dupl button small{font-size:12.5px;color:var(--mut)}.dupl button:hover,.dupl button:focus{background:var(--line)}
 .limgw{display:flex;align-items:center;gap:12px;margin-top:10px}.limgw img{width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}.limgw span{font-size:14px;display:grid}.limgw small{color:var(--mut);font-size:12px}.limgw.big{display:block}.limgw.big img{width:100%;height:auto;max-height:70vh;object-fit:contain;cursor:zoom-out}.limgw.big span{display:none}
 #printsheet{display:none}
+#toxsec[hidden],#filsec[hidden]{display:none}
+.mode button.sb[aria-pressed=true]{background:var(--stim)}
+.thu{font-weight:400;opacity:.8;font-size:11px}
+.rsum{margin-top:14px;display:grid;gap:4px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}.rsum[hidden]{display:none}
+.rsum p{margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}.rsum p>span:first-child{font-weight:700;min-width:7em}
+.rsum .tp b{font:700 15px Inter,sans-serif}
+.pill.s{background:var(--stim)}
+.stico{display:inline-flex;align-items:center;gap:8px}.stico svg{flex:none}
+.pc.st[aria-pressed=true] svg{color:#fff}
+table.stm th{background:var(--stim)}
+table.stm td{vertical-align:top}
+table.stm select{min-height:40px;font-size:15px;padding:4px 6px;width:100%;min-width:6.5em}
+table.stm select[data-sf=h],table.stm select[data-sf=o]{min-width:9.5em}
+table.stm input[type=text]{min-height:40px;font-size:15px;margin-top:4px;width:100%;min-width:6em}
+table.stm td.pn{white-space:nowrap;font-weight:600}table.stm td.pn i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--pcol);margin-right:6px}
+table.stm td.pn input{min-width:9em}
+.garea{font-size:14px;white-space:nowrap}.garea small{display:block;color:var(--mut)}
+#stimsec[hidden],#gwrap[hidden]{display:none}
+.gfig{margin-top:14px}
+#gmap{max-height:84vh;touch-action:pan-y}
+#gmap.adding{cursor:crosshair;touch-action:none}
+.ga line.hit{stroke:transparent;stroke-width:22;cursor:pointer}
+.gpop{position:absolute;display:flex;gap:6px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(0,0,0,.2);transform:translate(-50%,-115%);z-index:3}.gpop[hidden]{display:none}
+.gpop button{display:grid;justify-items:center;gap:2px;font:600 12px Inter,sans-serif;border:0;background:none;color:var(--ink);padding:6px 10px;border-radius:10px;min-width:62px;min-height:52px;cursor:pointer}.gpop button:hover{background:var(--soft)}.gpop button.del{color:#c62828}
+.eqw{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin-top:8px}.eqw input{width:4.5em;min-height:40px}
 .lkpad[hidden],.lkcode[hidden],.lkdots[hidden],.lklink[hidden]{display:none}
 @media print{
  @page{size:A4;margin:9mm}
@@ -341,6 +366,8 @@ td.sum .pv{font-size:16px}
  .pst td{padding:1.5px 3px;border-bottom:.5px solid #ccc;vertical-align:top}.pst tr{break-inside:avoid}
  .pst td small{display:inline!important;font-size:7pt!important;color:#666!important;font-style:italic}.pst td b,.pst th{font-size:8pt!important}.pst td{font-size:8pt!important}.pst .n{text-align:right;white-space:nowrap}.pst .pv{display:block}
  .pssum{margin:3px 0 0;font-size:8pt;display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:flex-end}.pssum *{font-size:8pt!important}.pssum .tp b{font-weight:700}.pssum .tp i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pcol);margin-right:2px}
+ .pssumm{border-bottom:.5px solid #999;padding-bottom:3px;margin-bottom:4px}.pssumm p{margin:0;line-height:1.35;display:flex;flex-wrap:wrap;gap:0 9px;align-items:baseline}.pssumm .tp{display:inline-flex;gap:3px;align-items:baseline}.pssumm p>span:first-child{color:#555;display:inline-block;min-width:16mm}.pssumm .tp{font-size:8.5pt}.pssumm .tp b{font-size:8.5pt}.pssumm .tp i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pcol);margin-right:2px}
+ .psstim{margin-top:5px;border-top:.5px solid #999;padding-top:4px;break-inside:avoid;display:grid;grid-template-columns:1fr auto;gap:4mm;align-items:start}.psstim p{margin:0;line-height:1.35;font-size:8.5pt}.psstim .psg svg{display:block;width:44mm;height:48mm}.psstim .addpt,.psstim .gpop{display:none!important}
  .psnote{margin-top:5px;border-top:.5px solid #999;padding-top:4px;break-inside:avoid}.psnote p{margin:0;white-space:pre-wrap}
  .psph{margin-top:5px;border-top:.5px solid #999;padding-top:4px}.psph>div{display:flex;flex-wrap:wrap;gap:3mm}
  .psph figure{margin:0;break-inside:avoid;width:44mm}.psph img{width:44mm;height:44mm;object-fit:contain;background:#f4f4f4}.psph figcaption{font-size:7.5pt;color:#444}
@@ -354,7 +381,7 @@ td.sum .pv{font-size:16px}
 <p id="doset" class="dt"></p><p class="dsub" id="dosesub"></p>
 <div class="dpal" id="dosep"></div>
 <div class="vgrid" id="dosev"></div>
-<div class="dcust"><label class="f">Iný objem (ml)<input type="text" class="dml" inputmode="decimal" placeholder="napr. 0,06"></label><p class="dcalc" id="dcalc"></p></div>
+<div class="dcust"><label class="f"><span id="dmlab">Iný objem (ml)</span><input type="text" class="dml" inputmode="decimal" placeholder="napr. 0,06"></label><p class="dcalc" id="dcalc"></p></div>
 <div class="dbtn"><button type="button" class="btn danger" id="drem">Zrušiť vpich</button><span class="sp"></span><button type="button" class="btn" id="dback">Späť</button><button type="button" class="btn pri" id="dsave">Uložiť</button></div>
 </div></div>
 <div class="dlg" id="bkdlg" hidden><div class="dbox" role="dialog" aria-modal="true" aria-labelledby="bkt"><p class="dt" id="bkt">Záloha a obnovenie</p>
@@ -428,14 +455,14 @@ td.sum .pv{font-size:16px}
 </div>
 <div id="setv" hidden>
 <header class="homebar"><button type="button" class="btn ghost" id="sethome">← Hlavná stránka</button><h1>Nastavenie formulára</h1></header>
-<nav class="snav scroll"><a href="#s-pol">Polia klienta</a><a href="#s-prac">Pracoviská</a><a href="#s-tox">Toxíny</a><a href="#s-fil">Výplne</a><a href="#s-vol">Objemy</a><a href="#s-zon">Zóny a body</a></nav>
+<nav class="snav scroll"><a href="#s-pol">Polia klienta</a><a href="#s-prac">Pracoviská</a><a href="#s-tox">Toxíny</a><a href="#s-fil">Výplne</a><a href="#s-stim">Stimulátory</a><a href="#s-vol">Objemy</a><a href="#s-zon">Zóny a body</a></nav>
 <div id="setbody"></div>
 <div class="sec" id="s-zon">
   <div class="sh"><h3>Zóny a body vpichu (botulotoxín)</h3></div>
   <div class="zgrid">
     <div>
       <label class="f">Pridávať body do zóny<select id="zsel"></select></label>
-      <div class="fig smap"><svg id="smap" viewBox="0 0 600 510" role="img" aria-label="Mapa na pridávanie bodov"></svg></div>
+      <div class="fig smap"><svg id="smap" viewBox="80 28 440 482" role="img" aria-label="Mapa na pridávanie bodov"></svg></div>
       <p class="note">Ťuknite na tvár: bod sa pridá do vybranej zóny, strana sa určí podľa osi. Ťuknutím na pridaný bod (prerušovaný) ho odstránite. Pôvodné body sa odstrániť nedajú.</p>
     </div>
     <div>
@@ -472,39 +499,55 @@ td.sum .pv{font-size:16px}
     <label class="f span2" id="w_mob" hidden>Mobil<input type="tel" id="c_mob" autocomplete="off" inputmode="tel" placeholder="+421 9xx xxx xxx"></label>
     <label class="f span2" id="w_mail" hidden>E-mail<input type="email" id="c_mail" autocomplete="off" inputmode="email" placeholder="meno@domena.sk"></label>
   </div>
+  <div class="rsum" id="rsum" hidden aria-live="polite"></div>
 
   <div class="modebar">
-    <div class="mode big" role="group" aria-label="Botulotoxín alebo výplne">
+    <div class="mode big" role="group" aria-label="Botulotoxín, výplne alebo stimulátor">
       <button type="button" id="m_tox" aria-pressed="true">Botulotoxín</button>
       <button type="button" id="m_fil" class="fb" aria-pressed="false">Výplne</button>
+      <button type="button" id="m_stim" class="sb" aria-pressed="false">Stimulátor</button>
     </div>
   </div>
   <div id="prods" class="prods"></div><input type="file" id="camin" accept="image/*" capture="environment" hidden><div id="scan" hidden role="dialog" aria-label="Skener 2D kódu"><video id="scv" playsinline muted autoplay></video><div class="scbox" aria-hidden="true"></div><p id="scmsg" class="scmsg"></p><div class="scbar"><button type="button" id="scshot" class="btn pri">Odfotiť etiketu</button><button type="button" id="scfile" class="btn ghost">Fotoaparát</button><button type="button" id="sctorch" class="btn ghost" hidden>Svetlo</button><button type="button" id="scx" class="btn ghost">Zrušiť</button></div></div>
 
-  <div class="sec ab">
-    <div>
+  <div class="sec ab" id="toxsec">
+    <div id="mapcol">
       <div class="sh maph"><h3>Mapa tváre</h3><div id="pal" class="pal" role="group" aria-label="Aktívny prípravok"></div></div>
-      <div class="fig mapfig"><svg id="map" viewBox="150 28 300 482" role="img" aria-label="Mapa tváre s miestami vpichu"></svg><button type="button" class="addpt" id="addpt" aria-pressed="false"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 14v20M14 24h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg><span>Nový vpich</span></button></div>
+      <div class="fig mapfig"><svg id="map" viewBox="80 28 440 482" role="img" aria-label="Mapa tváre s miestami vpichu"></svg><button type="button" class="addpt" id="addpt" aria-pressed="false"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 14v20M14 24h20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg><span>Nový vpich</span></button></div>
       <span id="leg" style="display:none"></span>
       <p class="note" id="mapnote"></p>
     </div>
     <div>
-      <div class="sh"><h3 class="pill">Jednotky podľa zóny</h3></div>
+      <div class="sh"><h3 class="pill">Dieliky podľa zóny</h3></div>
       <div class="scroll"><table class="tb">
-        <thead><tr><th>#</th><th>Zóna a sval</th><th class="n">Vpichy</th><th class="n">Vpravo</th><th class="n">Stred</th><th class="n">Vľavo</th><th class="n">Spolu</th></tr></thead>
+        <thead><tr><th>#</th><th>Zóna a sval</th><th class="n">Vpichy</th><th class="n">Vpravo</th><th class="n">Stred</th><th class="n">Vľavo</th><th class="n">Spolu <small class="thu">d · j.</small></th></tr></thead>
         <tbody id="ttab"></tbody><tbody id="ttab8"></tbody>
       </table></div>
       <div class="total"><span>Spolu</span><output id="t_sum">0</output></div>
     </div>
   </div>
 
-  <div class="sec">
+  <div class="sec" id="filsec">
     <div class="sh"><h3 class="pill r">Výplne podľa zóny</h3></div>
     <div class="scroll"><table class="fil">
       <thead><tr><th>#</th><th>Zóna</th><th>Technika</th><th>Hĺbka / poznámka</th><th class="n">Vpravo</th><th class="n">Stred</th><th class="n">Vľavo</th><th class="n">Spolu ml</th></tr></thead>
       <tbody id="ftab"></tbody>
     </table></div>
     <div class="total r"><span>Spolu</span><output id="f_sum">0</output></div>
+  </div>
+
+  <div class="sec" id="stimsec" hidden>
+    <div class="sh"><h3 class="pill s">Stimulátory</h3></div>
+    <div class="scroll"><table class="stm">
+      <thead><tr><th>Prípravok</th><th>Technika</th><th>Hĺbka</th><th>Amp.</th><th>Objem</th><th>Oblasť</th><th>Poznámka</th></tr></thead>
+      <tbody id="stab"></tbody>
+    </table></div>
+    <div class="total s"><span>Spolu</span><output id="s_sum">0</output></div>
+    <div id="gwrap" hidden>
+      <div class="sh maph" style="margin-top:18px"><h3 id="gtit">Oblasti na tvári</h3></div>
+      <div class="fig mapfig gfig"><svg id="gmap" viewBox="80 28 440 482" role="img" aria-label="Tvár so šípkami ošetrených oblastí"></svg><button type="button" class="addpt" id="gadd" aria-pressed="false"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 32 L32 16 M24 15 h9 v9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nová oblasť</span></button><div class="gpop" id="gpop" hidden><button type="button" id="gpback"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Späť</button><button type="button" class="del" id="gpdel"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vymazať</button></div></div>
+      <p class="note" id="gnote"></p>
+    </div>
   </div>
 
   <div class="sec">
@@ -531,6 +574,15 @@ td.sum .pv{font-size:16px}
 window.FC_MAIN=function(LOADED){
 const X=20;
 const NS='http://www.w3.org/2000/svg';
+/* the face is drawn wider than its stored coordinates: x is stretched around the centre line by K.
+   Stored points, zones, added points and arrows keep the original coordinates, so older records stay valid. */
+const CX=280,K=1.6,VB='80 28 440 482';
+const sx=x=>Math.round((CX+(x-CX)*K)*10)/10;
+const ux=x=>CX+(x-CX)/K;
+const stretchD=d=>d.replace(/([A-Za-z])([^A-Za-z]*)/g,(m,c,a)=>{let i=0;return c+a.replace(/-?\d+(?:\.\d+)?/g,v=>i++%2===0?sx(+v):v)});
+const stretchSvg=h=>h.replace(/ d="([^"]+)"/g,(m,d)=>` d="${stretchD(d)}"`).replace(/<(ellipse|circle)([^>]*?) cx="([\d.]+)"/g,(m,t,a,c)=>`<${t}${a} cx="${sx(+c)}"`).replace(/(<ellipse class="det"[^>]*?) rx="([\d.]+)"/g,(m,a,r)=>`${a} rx="${Math.round(r*(1+(K-1)/2)*10)/10}"`);
+/* toxin syringe: 0,5 ml = 50 dielikov, 1 dielik = 0,01 ml */
+const DPM=100;
 const DEF_TOX=[
  {n:1,z:'Čelo',m:'Frontalis',r:'10–30 j.',p:[[230,110],[255,104],[280,102],[305,104],[330,110],[245,135],[280,132],[315,135]]},
  {n:2,z:'Glabela',m:'Corrugator supercilii, Procerus',r:'20–30 j.',p:[[258,160],[302,160],[268,170],[292,170],[280,182]]},
@@ -558,6 +610,10 @@ const D=['Anamnéza skontrolovaná a aktualizovaná','Písomný informovaný sú
 const E=[['Tehotenstvo alebo dojčenie'],['Nervovosvalové ochorenie'],['Známa precitlivenosť na botulotoxín'],['Známa precitlivenosť na kyselinu hyalurónovú alebo lidokaín',1],['Aktívna infekcia alebo zápal v mieste vpichu'],['Nedávna operácia tváre alebo zubný zákrok'],['Liečba antikoagulanciami alebo aminoglykozidmi'],['Permanentná výplň v ošetrovanej oblasti',1],['Nereálne očakávania alebo dysmorfofóbia'],['Nič nezistené, ošetrenie je bezpečné']];
 const G=[['4 hodiny zostať vo vzpriamenej polohe'],['Ošetrené miesta nemasírovať ani nešúchať'],['24 hodín necvičiť'],['2 týždne žiadne tepelné procedúry ani ošetrenia pleti'],['Odovzdaný písomný návod na starostlivosť'],['Odovzdaný kontakt na ambulanciu pri ťažkostiach'],['Výplne: poučenie o príznakoch cievnej komplikácie (bledosť, bolesť, mramorovanie kože)',1]];
 const num=v=>parseFloat(String(v==null?'':v).replace(',','.'))||0;
+/* units per ml from a dilution text: "1,8 ml / 100 j." or the older "(4 j. / 0,1 ml)" */
+const riedU=r=>{r=String(r||'');let m=/([\d.,]+)\s*ml\s*\/\s*([\d.,]+)\s*j\./i.exec(r);if(m&&num(m[1])>0)return num(m[2])/num(m[1]);m=/\(([\d.,]+)\s*j\.\s*\/\s*([\d.,]+)\s*ml\)/.exec(r);return m&&num(m[2])>0?num(m[1])/num(m[2]):null};
+const dk=ml=>Math.round(ml*DPM*10)/10;
+const f1=v=>(Math.round(v*10)/10).toLocaleString('sk-SK',{maximumFractionDigits:1});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tag=n=>n?' <span class="new">doplnené</span>':'';
 const chk=(id,t,n)=>`<label class="chk"><input type="checkbox" id="${id}"><span>${esc(t)}${tag(n)}</span></label>`;
@@ -569,22 +625,27 @@ document.getElementById('ftab').innerHTML=FIL.map((z,i)=>`<tr><td>${i+1}</td><td
 
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const skd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?`${+m[3]}. ${+m[2]}. ${m[1]}`:'bez dátumu'};
-const SET=()=>({tox:[
- {n:'Botox',c:'#1f47d6',r:['2,5 ml / 100 j. (4 j. / 0,1 ml)','1,25 ml / 100 j. (8 j. / 0,1 ml)','1 ml / 100 j. (10 j. / 0,1 ml)']},
- {n:'Dysport',c:'#d6336c',r:['2,5 ml / 500 j. (20 j. / 0,1 ml)','1,5 ml / 300 j. (20 j. / 0,1 ml)','1,25 ml / 500 j. (40 j. / 0,1 ml)']},
- {n:'Xeomin',c:'#0c8577',r:['2,5 ml / 100 j. (4 j. / 0,1 ml)','1,25 ml / 100 j. (8 j. / 0,1 ml)']},
- {n:'Azzalure',c:'#e8590c',r:['0,63 ml / 125 j. (10 j. / 0,05 ml)']}],
- fil:[{n:'Juvéderm',c:'#c2255c',r:['neriedené']},{n:'Restylane',c:'#6741d9',r:['neriedené']},{n:'Belotero',c:'#1c7ed6',r:['neriedené']},{n:'Teosyal',c:'#2f9e44',r:['neriedené']}],
- vol:{tox:[0.025,0.05,0.075,0.1,0.15,0.2],fil:[0.1,0.2,0.3,0.5,0.8,1]}});
+const JAL=['5-bodová technika','temporálna oblasť','krk'];
+const SET=()=>({v:2,tox:[
+ {n:'Botox',c:'#1f47d6',r:['1,8 ml / 100 j.'],eq:1},
+ {n:'Dysport',c:'#d6336c',r:['2,8 ml / 500 j.'],eq:3}],
+ fil:[{n:'Restylane',c:'#6741d9',r:['neriedené']},{n:'Belotero',c:'#1c7ed6',r:['neriedené']}],
+ stim:[{n:'Gouri',c:'#0b7285',r:[],m:1},{n:'Vitaran',c:'#5f3dc4',r:['okolo očí','celá tvár']},{n:'Jalupro Superhydro',c:'#2b8a3e',r:[...JAL]},{n:'Jalupro Classic',c:'#5c940d',r:[...JAL]},{n:'Jalupro HMW',c:'#e67700',r:[...JAL]},{n:'Pinklla',c:'#c2255c',r:['celá']}],
+ vol:{tox:[0.02,0.03,0.04,0.05,0.06,0.08,0.1,0.15,0.2],fil:[0.1,0.2,0.3,0.5,0.8,1]}});
+/* one-time update of an existing device's form settings to the agreed defaults (v2): only Botox and Dysport with
+   1,8 ml / 100 j. and 2,8 ml / 500 j., fillers Restylane and Belotero, stimulators, toxin volumes in dieliky.
+   Records are not touched: products used in older records still show there. */
+function migSet(S){if(!S||(S.v||0)>=2)return false;const D=SET(),col=(k,x)=>{const o=(S[k]||[]).find(y=>y.n===x.n);return o&&o.c?{...x,c:o.c}:x};
+ S.tox=D.tox.map(x=>col('tox',x));S.fil=D.fil.map(x=>col('fil',x));if(!S.stim)S.stim=D.stim;S.vol=S.vol||{};S.vol.tox=D.vol.tox;if(!S.vol.fil)S.vol.fil=D.vol.fil;S.v=2;return true}
 const inj=(ids,p,ml)=>Object.fromEntries(ids.map(id=>[id,{p,ml}]));
-const BR='2,5 ml / 100 j. (4 j. / 0,1 ml)';
+const BR='1,8 ml / 100 j.';
 const mk=(n,d,p,lot)=>({n,f:{p_datum:d,p_prac:p,prods:{tox:{Botox:[{lot,exp:'10/2027',ried:BR}]},fil:{}}},pt:inj(['2_0','2_1','2_2','2_3','2_4'],'Botox',0.1),rg:{},xp:[],xr:[]});
 const sample=()=>({set:SET(),prac:['Ambulancia Centrum','Ambulancia Juh','Mobilné ošetrenie'],open:'17',clients:[
  {id:'17',priez:'Vzorová',rok:'1984',cur:2,recs:[
   {n:1,f:{p_datum:'2026-03-12',p_prac:'Ambulancia Centrum',prods:{tox:{Botox:[{lot:'C5821AB',exp:'08/2027',ried:BR}]},fil:{}},ciel:'Zjemniť vrásky na čele, prirodzený výraz.',d0:true,d1:true,d2:true,e9:true,g0:true,g1:true,g2:true},
    pt:{...inj(['1_0','1_1','1_2','1_3','1_4'],'Botox',0.05),...inj(['2_0','2_1','2_2','2_3','2_4'],'Botox',0.1)},rg:{},xp:[]},
-  {n:2,f:{p_datum:'2026-06-18',p_prac:'Ambulancia Juh',prods:{tox:{Botox:[{lot:'C6104AB',exp:'11/2027',ried:BR},{lot:'C6110AC',exp:'12/2027',ried:'1,25 ml / 100 j. (8 j. / 0,1 ml)'}],Dysport:[{lot:'D2291',exp:'09/2027',ried:'2,5 ml / 500 j. (20 j. / 0,1 ml)'}]},fil:{'Juvéderm':[{lot:'V40213',exp:'05/2028',ried:'neriedené'}]}},ft_lab:'ihla',fh_lab:'submukózne',ciel:'Udržať výsledok, pridať vranie pätky a jemne pery.',pozor:'Bez komplikácií.',d0:true,d1:true,d2:true,d3:true,e9:true,g0:true,g1:true,g2:true,g4:true},
-   pt:{...inj(['1_0','1_1','1_2','1_3','1_4','1_6'],'Botox',0.05),...inj(['2_0','2_1','2_2','2_3','2_4'],'Botox',0.1),...inj(['3_0','3_1','3_2','3_3','3_4','3_5'],'Dysport',0.05)},rg:{lab_0:{p:'Juvéderm',ml:0.5}},xp:[]}
+  {n:2,f:{p_datum:'2026-06-18',p_prac:'Ambulancia Juh',prods:{tox:{Botox:[{lot:'C6104AB',exp:'11/2027',ried:BR},{lot:'C6110AC',exp:'12/2027',ried:'1,25 ml / 100 j. (8 j. / 0,1 ml)'}],Dysport:[{lot:'D2291',exp:'09/2027',ried:'2,8 ml / 500 j.'}]},fil:{'Restylane':[{lot:'V40213',exp:'05/2028',ried:'neriedené'}]}},ft_lab:'ihla',fh_lab:'submukózne',ciel:'Udržať výsledok, pridať vranie pätky a jemne pery.',pozor:'Bez komplikácií.',d0:true,d1:true,d2:true,d3:true,e9:true,g0:true,g1:true,g2:true,g4:true},
+   pt:{...inj(['1_0','1_1','1_2','1_3','1_4','1_6'],'Botox',0.05),...inj(['2_0','2_1','2_2','2_3','2_4'],'Botox',0.1),...inj(['3_0','3_1','3_2','3_3','3_4','3_5'],'Dysport',0.05)},rg:{lab_0:{p:'Restylane',ml:0.5}},xp:[],sm:[{p:'Gouri',t:'kanyla',h:'povrchová',a:'1',v:'1',o:'',n:'',ar:[{id:'a1',x1:214,y1:300,x2:236,y2:236},{id:'a2',x1:346,y1:300,x2:324,y2:236}]},{p:'Jalupro Classic',t:'ihla',h:'povrchová',a:'1',v:'2,5',o:'5-bodová technika',n:''}]}
 ]},
  {id:'3',priez:'Nováková',rok:'1979',cur:2,recs:[mk(1,'2025-11-20','Ambulancia Centrum','C5512AA'),mk(2,'2026-05-14','Ambulancia Centrum','C6020AB')]},
  {id:'8',priez:'Horváthová',rok:'1991',cur:1,recs:[mk(1,'2026-02-03','Ambulancia Juh','C5904AB')]},
@@ -594,6 +655,7 @@ const sample=()=>({set:SET(),prac:['Ambulancia Centrum','Ambulancia Juh','Mobiln
 let db=LOADED;
 if(!db||!db.clients)db={set:SET(),prac:[],open:null,maxId:0,clients:[]};
 if(!db.set||!db.set.vol)db.set=SET();
+let migS=migSet(db.set);if(!db.set.stim)db.set.stim=SET().stim;
 /* stable ids so the same client and record are recognised when merging backups between devices */
 const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 let migU=false;for(const c of db.clients){if(!c.u){c.u=uid();migU=true}for(const r of (c.recs||[]))if(!r.u){r.u=uid();migU=true}}
@@ -606,13 +668,13 @@ let st=!C()?{f:{},pt:{},rg:{},xp:[],xr:[]}:C().draft?C().draft:clone(recOf(C().c
 let dirty=!!(C()&&C().draft);
 let editing=!C()||dirty||!recOf(C().cur);
 const persist=()=>{FCV.saveDb(db)};
-if(migU)persist();
+if(migU||migS)persist();
 const save=()=>{dirty=true;C().draft=st;persist();showDirty()};
 const showDirty=()=>{document.getElementById('dirty').hidden=!dirty};
 let mode='tox';
 
 const svg=document.getElementById('map');
-const face=`<g transform="translate(${X},0)">
+const faceRaw=`<g transform="translate(${X},0)">
 <path class="face" d="M245 372 L242 478 M315 372 L318 478"/>
 <path class="det" d="M242 478 C205 492 150 498 100 506 M318 478 C355 492 410 498 460 506"/>
 <path class="face" d="M182 185 C170 188 168 222 186 238 M378 185 C390 188 392 222 374 238"/>
@@ -625,6 +687,7 @@ const face=`<g transform="translate(${X},0)">
 <path class="det" d="M252 300 Q266 292 280 297 Q294 292 308 300 Q280 316 252 300 Z"/>
 <path class="det" d="M266 336 Q280 343 294 336" opacity=".6"/>
 </g><g id="ov" transform="translate(${X},0)"></g><g id="lb"></g>`;
+const face=stretchSvg(faceRaw);
 svg.innerHTML=face;
 const ov=svg.querySelector('#ov'),lb=svg.querySelector('#lb');
 
@@ -634,6 +697,7 @@ function labels(L,col){
 const PB=()=>{if(!st.f.prods||typeof st.f.prods!=='object')st.f.prods={tox:{},fil:{}};st.f.prods.tox=st.f.prods.tox||{};st.f.prods.fil=st.f.prods.fil||{};for(const k of ['tox','fil'])for(const n in st.f.prods[k])for(const b of st.f.prods[k][n])if(!b.id)b.id=Math.random().toString(36).slice(2,8);return st.f.prods};
 const INE='__ine';
 function renderProds(){
+ if(mode==='stim'){renderStimIcons();return}
  const k=mode,P=PB()[k],list=db.set[k],box=document.getElementById('prods');
  const names=list.map(x=>x.n);
  const extra=Object.keys(P).filter(n=>n!==INE&&!names.includes(n));
@@ -667,6 +731,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)closeDl
 const filled=b=>!!((b.lot||'').trim()||(b.exp||'').trim());
 const pname=n=>n===INE?(st.f[mode+'_inename']||'Iný'):n;
 pbox.addEventListener('click',async e=>{
+ if(mode==='stim'){stimClick(e);return}
  const P=PB()[mode],t=e.target.closest('button');if(!t)return;
  if(t.dataset.chip){const n=t.dataset.chip;
   if(P[n]){
@@ -694,23 +759,26 @@ const pin=e=>{const t=e.target,n=t.dataset.p;if(!n)return;
  if(t.dataset.fld==='name'){st.f[mode+'_inename']=t.value}else{const b=PB()[mode][n][+t.dataset.i];b[t.dataset.fld]=t.value}
  save();if(t.dataset.fld!=='lot'&&t.dataset.fld!=='exp'){renderPal();tables()}};
 pbox.addEventListener('input',pin);pbox.addEventListener('change',pin);
-const CX=280;
 const sideOf=x=>Math.abs(x-CX)<=7?'C':(x<CX?'P':'L');
 const SIDE={P:'vpravo',C:'stred',L:'vľavo'};
-const OTHER={tox:'#7048e8',fil:'#868e96'};
+const OTHER={tox:'#7048e8',fil:'#868e96',stim:'#495057'};
 const colOf=(k,n)=>{const s=db.set[k].find(x=>x.n===n);return s?s.c:(n===INE?OTHER[k]:'#5c6670')};
 const selP=k=>{const P=PB()[k];return [...db.set[k].map(x=>x.n).filter(n=>P[n]),...Object.keys(P).filter(n=>n!==INE&&!db.set[k].some(x=>x.n===n)),...(P[INE]?[INE]:[])]};
 const active={tox:null,fil:null};
 const actP=()=>{const s=selP(mode);if(!s.includes(active[mode]))active[mode]=s[0]||null;return active[mode]};
 const batchOf=(k,n,bid)=>{const a=PB()[k][n]||[];return a.find(x=>x.id===bid)||a[0]||null};
 const lastB={};
-const upm=(k,n,bid)=>{const B=batchOf(k,n,bid);const r=B&&B.ried||'';const m=/\(([\d.,]+)\s*j\.\s*\/\s*([\d.,]+)\s*ml\)/.exec(r);return m?num(m[1])/num(m[2]):null};
+const upm=(k,n,bid)=>{const B=batchOf(k,n,bid);return riedU(B&&B.ried)};
+/* Botox-equivalent units per ml: Dysport 3 : 1 */
+const eqOf=n=>{const s=db.set.tox.find(x=>x.n===n);return s&&+s.eq>0?+s.eq:(/dysport|azzalure/i.test(n===INE?(st.f.tox_inename||''):n)?3:1)};
+const bpm=(n,bid)=>{const u=upm('tox',n,bid);return u==null?null:u/eqOf(n)};
 const fmt=v=>(Math.round(v*1000)/1000).toLocaleString('sk-SK',{maximumFractionDigits:3});
 const allPts=()=>[...TOX.flatMap(z=>z.p.map((q,i)=>({id:q[2]||z.n+'_'+i,z:z.n,x:q[0],y:q[1],s:!!q[2]}))),...(st.xp||[]).map(q=>({...q}))];
 const zoneOf=n=>TOX.find(z=>z.n===n);
 const shapeX=g=>typeof g==='string'?+(/M(\d+)/.exec(g)[1]):g[0];
 let addMode=false;
 function renderPal(){
+ if(mode==='stim'){document.getElementById('pal').innerHTML='';return}
  const s=selP(mode),a=actP(),pal=document.getElementById('pal');
  pal.innerHTML=s.length?s.map(n=>`<button type="button" class="pp" data-pp="${esc(n)}" aria-pressed="${n===a}" style="--pcol:${colOf(mode,n)}"><i></i>${esc(pname(n))}</button>`).join(''):`<span class="note">Najprv vyberte ${mode==='tox'?'toxín':'výplň'} vyššie.</span>`;
 }
@@ -726,27 +794,28 @@ function applyLock(){
 }
 function draw(){
  const tb=document.getElementById('m_tox'),fb=document.getElementById('m_fil');
- tb.setAttribute('aria-pressed',mode==='tox');fb.setAttribute('aria-pressed',mode==='fil');renderProds();renderPal();
+ tb.setAttribute('aria-pressed',mode==='tox');fb.setAttribute('aria-pressed',mode==='fil');document.getElementById('m_stim').setAttribute('aria-pressed',mode==='stim');renderProds();renderPal();
+ document.getElementById('toxsec').hidden=mode==='stim';document.getElementById('filsec').hidden=mode==='stim';
  document.querySelector('#addpt span').textContent=mode==='tox'?'Nový vpich':'Nová oblasť';
  document.getElementById('addpt').setAttribute('aria-pressed',addMode);
  svg.classList.toggle('adding',addMode);
  if(mode==='tox'){
-  ov.innerHTML=allPts().map(q=>{const v=st.pt[q.id];const z=zoneOf(q.z);const c=v?colOf('tox',v.p):'';return `<g class="pt${v?' inj':''}${q.id[0]==='x'?' xp':''}${q.s?' sp':''}" data-id="${q.id}" tabindex="0" role="button" aria-label="${esc(z.m)} ${SIDE[sideOf(q.x)]}${v?', aplikované':''}" style="${v?'--pc:'+c:''}"><circle class="h" cx="${q.x}" cy="${q.y}" r="13"/><circle class="d" cx="${q.x}" cy="${q.y}" r="6.5"/></g>`}).join('');
+  ov.innerHTML=allPts().map(q=>{const v=st.pt[q.id];const z=zoneOf(q.z);const c=v?colOf('tox',v.p):'';return `<g class="pt${v?' inj':''}${q.id[0]==='x'?' xp':''}${q.s?' sp':''}" data-id="${q.id}" data-sd="${sideOf(q.x)}" tabindex="0" role="button" aria-label="${esc(z.m)} ${SIDE[sideOf(q.x)]}${v?', aplikované':''}" style="${v?'--pc:'+c:''}"><circle class="h" cx="${sx(q.x)}" cy="${q.y}" r="13"/><circle class="d" cx="${sx(q.x)}" cy="${q.y}" r="6.5"/></g>`}).join('');
   lb.innerHTML='';
   document.getElementById('leg').innerHTML='<span><i></i>Plánovaný vpich</span><span><i class="f"></i>Aplikované, farba podľa prípravku</span>';
-  document.getElementById('mapnote').textContent=addMode?'Ťuknite na miesto na tvári, kam chcete pridať bod.':'';
- }else{
-  const xr=(st.xr||[]).map(q=>{const v=st.rg[q.id];return `<ellipse class="rg xr${v?' on':''}" data-r="${q.id}" tabindex="0" role="button" aria-label="Iná oblasť ${SIDE[sideOf(q.x)]}" style="${v?'--pc:'+colOf('fil',v.p):''}" cx="${q.x}" cy="${q.y}" rx="14" ry="10"/>`}).join('');
-  ov.innerHTML=FIL.flatMap(z=>z.g.map((g,i)=>{const id=z.id+'_'+i,v=st.rg[id];const c=v?colOf('fil',v.p):'';const a=`data-r="${id}" tabindex="0" role="button" aria-label="${esc(z.l)} ${SIDE[sideOf(shapeX(g))]}" style="${v?'--pc:'+c:''}"`;return z.s==='e'?`<ellipse class="rg${v?' on':''}" ${a} cx="${g[0]}" cy="${g[1]}" rx="${g[2]}" ry="${g[3]}"/>`:`<path class="rl${v?' on':''}" ${a} d="${g}"/>`})).join('')+xr;
+  document.getElementById('mapnote').textContent=addMode?'Ťuknite na miesto na tvári, kam chcete pridať bod.':'Čísla pri bodoch sú dieliky (striekačka 0,5 ml = 50 dielikov, 1 dielik = 0,01 ml).';
+ }else if(mode==='fil'){
+  const xr=(st.xr||[]).map(q=>{const v=st.rg[q.id];return `<ellipse class="rg xr${v?' on':''}" data-r="${q.id}" tabindex="0" role="button" aria-label="Iná oblasť ${SIDE[sideOf(q.x)]}" style="${v?'--pc:'+colOf('fil',v.p):''}" cx="${sx(q.x)}" cy="${q.y}" rx="${14*K}" ry="10"/>`}).join('');
+  ov.innerHTML=FIL.flatMap(z=>z.g.map((g,i)=>{const id=z.id+'_'+i,v=st.rg[id];const c=v?colOf('fil',v.p):'';const a=`data-r="${id}" tabindex="0" role="button" aria-label="${esc(z.l)} ${SIDE[sideOf(shapeX(g))]}" style="${v?'--pc:'+c:''}"`;return z.s==='e'?`<ellipse class="rg${v?' on':''}" ${a} cx="${sx(g[0])}" cy="${g[1]}" rx="${g[2]*K}" ry="${g[3]}"/>`:`<path class="rl${v?' on':''}" ${a} d="${stretchD(g)}"/>`})).join('')+xr;
   lb.innerHTML='';
   document.getElementById('leg').innerHTML='<span><i class="r"></i>Ošetrená zóna, farba podľa výplne</span>';
   document.getElementById('mapnote').textContent=addMode?'Ťuknite na miesto na tvári, kam chcete pridať oblasť. Zaradí sa do riadku Iné.':'';
  }
- valLabels();tables();applyLock();
+ valLabels();renderStim();tables();applyLock();
 }
 function valLabels(){
  const out=[];
- ov.querySelectorAll('.pt.inj').forEach(g=>{const v=st.pt[g.dataset.id];if(!v||v.ml==null)return;const u=upm('tox',v.p,v.bid),d=g.querySelector('.d'),cx=+d.getAttribute('cx'),cy=+d.getAttribute('cy');const sd=sideOf(cx),tx=sd==='C'?cx:sd==='P'?cx-10:cx+10,ty=sd==='C'?cy-10:cy+4;out.push(`<text class="vl" x="${tx}" y="${ty}" text-anchor="${sd==='C'?'middle':sd==='P'?'end':'start'}" style="fill:${colOf('tox',v.p)}">${u!=null?fmt(v.ml*u):fmt(v.ml)+' ml'}</text>`)});
+ ov.querySelectorAll('.pt.inj').forEach(g=>{const v=st.pt[g.dataset.id];if(!v||v.ml==null)return;const d=g.querySelector('.d'),cx=+d.getAttribute('cx'),cy=+d.getAttribute('cy');const sd=g.dataset.sd,tx=sd==='C'?cx:sd==='P'?cx-8:cx+8,ty=sd==='C'?cy-10:cy-3;out.push(`<text class="vl" x="${tx}" y="${ty}" text-anchor="${sd==='C'?'middle':sd==='P'?'end':'start'}" style="fill:${colOf('tox',v.p)}">${fmt(dk(v.ml))}</text>`)});
  ov.querySelectorAll('[data-r].on').forEach(el=>{const v=st.rg[el.dataset.r];if(!v||v.ml==null)return;let cx,cy;if(el.tagName==='ellipse'){cx=+el.getAttribute('cx');cy=+el.getAttribute('cy')}else{const n=(el.getAttribute('d').match(/-?\d+(\.\d+)?/g)||[]).map(Number);const xs=n.filter((_,i)=>i%2===0),ys=n.filter((_,i)=>i%2===1);cx=(Math.min(...xs)+Math.max(...xs))/2;cy=(Math.min(...ys)+Math.max(...ys))/2}out.push(`<text class="vl" x="${cx}" y="${cy+4}" text-anchor="middle" style="fill:${colOf('fil',v.p)}">${fmt(v.ml)} ml</text>`)});
  ov.insertAdjacentHTML('beforeend',out.join(''));
 }
@@ -761,17 +830,18 @@ function openDose(kind,id,isNew){
  else{const zid=id.split('_')[0],z=FIL.find(x=>x.id===zid),g=z.g[+id.split('_')[1]];title=`${z.z} · ${SIDE[sideOf(shapeX(g))]}`;sub=z.l+' · '+pname(v.p)}
  document.getElementById('doset').textContent=title;document.getElementById('dosesub').textContent=sub;
  document.getElementById('drem').hidden=isNew;
- dose.querySelector('.dml').value=v.ml!=null&&!db.set.vol[mode].includes(v.ml)?String(v.ml).replace('.',','):'';
+ dose.querySelector('.dml').value=v.ml!=null&&!db.set.vol[mode].includes(v.ml)?String(mode==='tox'?dk(v.ml):v.ml).replace('.',','):'';
+ document.getElementById('dmlab').textContent=mode==='tox'?'Iný počet dielikov':'Iný objem (ml)';dose.querySelector('.dml').placeholder=mode==='tox'?'napr. 7':'napr. 0,6';
  renderDose();dose.hidden=false;
  const first=dose.querySelector('.vb');if(first)first.focus();
 }
 function renderDose(){
- const k=dc.k,u=upm(k,dc.p,dc.bid),bs=PB()[k][dc.p]||[],col=colOf(k,dc.p);
+ const k=dc.k,u=k==='tox'?bpm(dc.p,dc.bid):null,bs=PB()[k][dc.p]||[],col=colOf(k,dc.p),B=k==='tox'&&eqOf(dc.p)!==1?' Botox':'';
  const bl=(b,i)=>`<b>${esc(b.lot||'šarža '+(i+1))}</b><small>${esc(b.ried||'riedenie nevybrané')}</small>`;
  document.getElementById('dosep').innerHTML=bs.length>1?`<p class="dlab">Šarža a riedenie</p><div class="bgrid">${bs.map((b,i)=>`<button type="button" class="bb" data-db="${esc(b.id)}" aria-pressed="${b.id===dc.bid}" style="--pcol:${col}">${bl(b,i)}</button>`).join('')}</div>`:(bs[0]?`<div class="bone" style="--pcol:${col}">${bl(bs[0],0)}</div>`:'');
- document.getElementById('dosev').innerHTML=db.set.vol[k].map(ml=>`<button type="button" class="vb" data-ml="${ml}" aria-pressed="${dc.ml===ml}"><b>${fmt(ml)} ml</b>${u?`<small>${fmt(ml*u)} j.</small>`:''}</button>`).join('');
+ document.getElementById('dosev').innerHTML=db.set.vol[k].map(ml=>`<button type="button" class="vb" data-ml="${ml}" aria-pressed="${dc.ml===ml}"><b>${k==='tox'?fmt(dk(ml))+' d':fmt(ml)+' ml'}</b>${k==='tox'?`<small>${fmt(ml)} ml${u?` · ${f1(ml*u)} j.${B}`:''}</small>`:''}</button>`).join('');
  const cm=num(dose.querySelector('.dml').value);
- document.getElementById('dcalc').textContent=cm?(u?`= ${fmt(cm*u)} j. (${pname(dc.p)})`:`${fmt(cm)} ml`):(u?`Riedenie ${pname(dc.p)}: ${fmt(u/10)} j. v 0,1 ml`:(k==='tox'?'Riedenie nie je vybrané, zapíše sa len objem v ml.':''));
+ document.getElementById('dcalc').textContent=k!=='tox'?(cm?`${fmt(cm)} ml`:''):cm?`${fmt(cm)} d = ${fmt(cm/DPM)} ml${u?` = ${f1(cm/DPM*u)} j.${B}`:''}`:(u?`1 dielik = ${fmt(Math.round(u/DPM*1000)/1000)} j.${B}${B?` (pomer ${eqOf(dc.p)} : 1)`:''}`:'Riedenie nie je vybrané, zapíšu sa len dieliky.');
 }
 const doseClose=()=>{dose.hidden=true;dc=null;draw()};
 const doseCommit=ml=>{const store=dc.kind==='pt'?st.pt:st.rg;store[dc.id]={p:dc.p,bid:dc.bid,ml};lastB[dc.p]=dc.bid;save();doseClose()};
@@ -784,7 +854,7 @@ dose.addEventListener('click',e=>{
 });
 dose.querySelector('.dml').addEventListener('input',renderDose);
 dose.querySelector('.dml').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('dsave').click()});
-document.getElementById('dsave').onclick=()=>{const v=num(dose.querySelector('.dml').value);if(v>0)doseCommit(v);else if(dc.ml!=null&&!dc.isNew){doseCommit(dc.ml)}else toast('Vyberte objem alebo ho dopíšte.')};
+document.getElementById('dsave').onclick=()=>{const v=num(dose.querySelector('.dml').value)/(dc&&dc.k==='tox'?DPM:1);if(v>0)doseCommit(v);else if(dc.ml!=null&&!dc.isNew){doseCommit(dc.ml)}else toast(dc.k==='tox'?'Vyberte počet dielikov alebo ho dopíšte.':'Vyberte objem alebo ho dopíšte.')};
 document.getElementById('dback').onclick=()=>{if(dc&&dc.isNew){const store=dc.kind==='pt'?st.pt:st.rg;delete store[dc.id];save()}doseClose()};
 document.getElementById('drem').onclick=()=>{const store=dc.kind==='pt'?st.pt:st.rg;delete store[dc.id];save();doseClose();toast('Vpich je zrušený, bod je znova plánovaný.')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dose.hidden)document.getElementById('dback').click()});
@@ -799,7 +869,7 @@ const act=(t,ev)=>{
 };
 function addPoint(ev){
  const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(ov.getScreenCTM().inverse());
- let best=null,bd=1e9;for(const a of allPts()){const d=(a.x-q.x)**2+(a.y-q.y)**2;if(d<bd){bd=d;best=a}}
+ q.x=ux(q.x);let best=null,bd=1e9;for(const a of allPts()){const d=(a.x-q.x)**2+(a.y-q.y)**2;if(d<bd){bd=d;best=a}}
  const x=Math.round(q.x),y=Math.round(q.y);
  if(mode==='fil'){st.xr=st.xr||[];const id='xr'+Date.now().toString(36);st.xr.push({id,x,y});addMode=false;save();draw();toast(`Oblasť pridaná do riadku Iné, ${SIDE[sideOf(x)]}. Ťuknutím ju označíte ako ošetrenú.`);return}
  if(!best)return;
@@ -812,21 +882,26 @@ document.getElementById('pal').addEventListener('click',e=>{const b=e.target.clo
 document.getElementById('addpt').onclick=()=>{addMode=!addMode;draw()};
 document.getElementById('m_tox').onclick=()=>{mode='tox';addMode=false;draw()};
 document.getElementById('m_fil').onclick=()=>{mode='fil';addMode=false;draw()};
+document.getElementById('m_stim').onclick=()=>{mode='stim';addMode=false;draw()};
 
-function cellHtml(m,k){return Object.entries(m).map(([p,a])=>`<span class="pv" style="color:${colOf(k,p)}" title="${esc(pname(p))}">${a.u!=null?fmt(a.u)+' j.':fmt(a.ml)+' ml'}</span>`).join('')}
+const bU=(p,u)=>`${f1(u)} j.${eqOf(p)!==1?' B':''}`;
+function cellHtml(m,k,sum){return Object.entries(m).map(([p,a])=>`<span class="pv" style="color:${colOf(k,p)}" title="${esc(pname(p))}">${k==='tox'?fmt(dk(a.ml))+' d'+(sum&&a.u!=null?` <small>${bU(p,a.u)}</small>`:''):fmt(a.ml)+' ml'}</span>`).join('')}
 function addTo(m,p,ml,u){const a=m[p]||(m[p]={ml:0,u:u==null?null:0});a.ml+=ml||0;if(a.u!=null&&u!=null)a.u+=(ml||0)*u;else a.u=null}
-function totalsHtml(T,k,extra){const s=Object.entries(T).map(([p,a])=>`<span class="tp" style="--pcol:${colOf(k,p)}"><i></i>${esc(pname(p))} <b>${a.u!=null?fmt(a.u)+' j.':''}</b>${a.u!=null?` <small>${fmt(a.ml)} ml</small>`:` <b>${fmt(a.ml)} ml</b>`}</span>`);if(extra)s.push(`<span class="tp">${extra}</span>`);return s.join('')||'<span class="tp">0</span>'}
+function totalsHtml(T,k,extra){const E=Object.entries(T);const s=E.map(([p,a])=>k==='tox'?`<span class="tp" style="--pcol:${colOf(k,p)}"><i></i>${esc(pname(p))} <b>${fmt(dk(a.ml))} d</b>${a.u!=null?` <small>=</small> <b>${f1(a.u)} j.</b>${eqOf(p)!==1?' <small>Botox</small>':''}`:''}</span>`:`<span class="tp" style="--pcol:${colOf(k,p)}"><i></i>${esc(pname(p))} <b>${fmt(a.ml)} ml</b></span>`);
+ if(k==='tox'&&E.length>1&&E.every(([p,a])=>a.u!=null)&&E.some(([p])=>eqOf(p)!==1))s.push(`<span class="tp">spolu <b>${f1(E.reduce((x,[p,a])=>x+a.u,0))} j.</b> <small>Botox</small></span>`);
+ if(extra)s.push(`<span class="tp">${extra}</span>`);return s.join('')||'<span class="tp">0</span>'}
+const SH={t:'',f:''};
 function tables(){
  const pts=allPts(),T={};
  TOX.filter(z=>z.n!==8).forEach(z=>{
   const zp=pts.filter(q=>q.z===z.n),B={P:{},C:{},L:{}},S={};let cnt=0;
-  zp.forEach(q=>{const v=st.pt[q.id];if(!v)return;cnt++;const u=upm('tox',v.p,v.bid);addTo(B[sideOf(q.x)],v.p,v.ml,u);addTo(S,v.p,v.ml,u);addTo(T,v.p,v.ml,u)});
+  zp.forEach(q=>{const v=st.pt[q.id];if(!v)return;cnt++;const u=bpm(v.p,v.bid);addTo(B[sideOf(q.x)],v.p,v.ml,u);addTo(S,v.p,v.ml,u);addTo(T,v.p,v.ml,u)});
   const hasC=zp.some(q=>sideOf(q.x)==='C');
   document.getElementById('tc'+z.n).textContent=cnt||'';
   document.getElementById('tP'+z.n).innerHTML=cellHtml(B.P,'tox');
   document.getElementById('tC'+z.n).innerHTML=hasC?cellHtml(B.C,'tox'):'<span class="na">—</span>';
   document.getElementById('tL'+z.n).innerHTML=cellHtml(B.L,'tox');
-  document.getElementById('tS'+z.n).innerHTML=cellHtml(S,'tox');
+  document.getElementById('tS'+z.n).innerHTML=cellHtml(S,'tox',1);
  });
  const t8=num(st.f.tu8);
  document.getElementById('t_sum').innerHTML=totalsHtml(T,'tox',t8?`Iné ručne <b>${fmt(t8)} j.</b>`:'');
@@ -842,11 +917,12 @@ function tables(){
   document.getElementById('fS_'+z.id).innerHTML=cellHtml(S,'fil');
  });
  document.getElementById('f_sum').innerHTML=totalsHtml(F,'fil','');
+ SH.t=Object.keys(T).length||t8?document.getElementById('t_sum').innerHTML:'';SH.f=Object.keys(F).length?document.getElementById('f_sum').innerHTML:'';sumHead();
 }
 const sums=()=>tables();
 document.getElementById('zaznam').addEventListener('click',e=>{
  if(!document.getElementById('zaznam').classList.contains('locked'))return;
- if(e.target.closest('#recsel,#m_tox,#m_fil,.pp,.limgw img'))return;
+ if(e.target.closest('#recsel,#m_tox,#m_fil,#m_stim,.pp,.limgw img,#gpback'))return;
  if(e.target.closest('button,label.addph,.pt,.rg,.rl,[data-r],[data-id]')||(e.target.closest('#map')&&addMode)){e.stopPropagation();e.preventDefault();toast('Záznam je uložený. Na úpravu ťuknite hore na Zmeniť záznam.')}
 },true);
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -880,7 +956,7 @@ function fill(){
  $('c_mob').value=C().mob||'';$('c_mail').value=C().mail||'';showOpt();
  fillPrac();
  fields.forEach(el=>{const v=st.f[el.id];if(el.type==='checkbox')el.checked=!!v;else el.value=v===undefined?'':v});
- fillRecs();draw();sums();renderPhotos();showDirty();applyLock();
+ stCust.clear();gAdd=false;gDraw=null;fillRecs();draw();sums();renderPhotos();showDirty();applyLock();
 }
 fields.forEach(el=>{
  el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',()=>{st.f[el.id]=el.type==='checkbox'?el.checked:el.value;save();sums();if(el.id==='p_datum'||el.id==='p_prac')fillRecs()});
@@ -954,10 +1030,73 @@ $('home').onclick=()=>{
  persist();showView('home');
 };
 $('newcl').onclick=newClient;
+/* ---- Stimulátory: one table row per product (st.sm), Gouri areas drawn as arrows on the face (row.ar, stored coordinates) ---- */
+const SM=()=>{if(!Array.isArray(st.sm))st.sm=[];return st.sm};
+const stS=n=>(db.set.stim||[]).find(x=>x.n===n);
+const smName=r=>r.p===INE?((r.nm||'').trim()||'Iný stimulátor'):r.p;
+const smMap=r=>{const s=stS(r.p);return !!(s&&s.m)};
+const AMP=['1','2','3','4'],VOLS=['1','2','2,5','4','6'],DEP=['povrchová','hlbšia'];
+const stCust=new Set();
+const ICO_AMP=`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10 2h4v3l2 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 13h8" stroke="currentColor" stroke-width="1.8"/></svg>`;
+function renderStimIcons(){
+ const box=$('prods'),L=(db.set.stim||[]).map(x=>x.n),R=SM(),ex=R.filter(r=>r.p!==INE&&!L.includes(r.p)).map(r=>r.p);
+ box.className='prods stim';
+ box.innerHTML=`<div class="pchips">${[...L,...ex].map(n=>`<button type="button" class="pc st" data-stim="${esc(n)}" aria-pressed="${R.some(r=>r.p===n)}" style="--pcol:${colOf('stim',n)}"><span class="stico">${ICO_AMP}${esc(n)}</span></button>`).join('')}<button type="button" class="pc st" data-stim="${INE}" aria-pressed="${R.some(r=>r.p===INE)}" style="--pcol:${colOf('stim',INE)}"><span class="stico">${ICO_AMP}Iné</span></button></div>${R.length?'':'<p class="note">Ťuknutím vyberte stimulátor, zapíše sa do tabuľky nižšie. Zoznam sa dá upraviť v Nastavení formulára.</p>'}`;
+}
+async function stimClick(e){const b=e.target.closest('[data-stim]');if(!b)return;const n=b.dataset.stim,R=SM(),i=R.findIndex(r=>r.p===n);
+ if(i>=0){const r=R[i],has=r.h||r.v||r.o||r.n||r.nm||(r.ar&&r.ar.length);if(has&&!await ask(`Prajete si vymazať ${smName(r)} zo záznamu aj s vyplnenými údajmi${r.ar&&r.ar.length?' a šípkami na tvári':''}?`,'Vymazať'))return;R.splice(i,1);stCust.clear()}
+ else{const r={p:n,t:'ihla',h:'',a:'1',v:'',o:'',n:''};if(stS(n)&&stS(n).m)r.ar=[];R.push(r)}
+ save();renderStimIcons();renderStim();tables();applyLock()}
+const opt=(v,l,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(l)}</option>`;
+function combo(i,f,opts,val,unit,cl,lab){const c=stCust.has(i+':'+f)||(val!==''&&val!=null&&!opts.includes(val));
+ return `<select data-si="${i}" data-sf="${f}" aria-label="${esc(lab)}">${val===''&&!c?opt('','vyberte',1):''}${opts.map(o=>opt(o,o+unit,!c&&o===val)).join('')}${opt('__c',cl,c)}</select>${c?`<input type="text" data-si="${i}" data-sf="${f}" value="${esc(val||'')}" placeholder="dopíšte" aria-label="${esc(lab)}, vlastné"${f==='a'||f==='v'?' inputmode="decimal"':''}>`:''}`}
+const nArr=n=>n+' '+(n===1?'šípka':n>=2&&n<=4?'šípky':'šípok');
+function stArea(r,i){if(smMap(r)){const n=(r.ar||[]).length;return `<span class="garea">na tvári<small>${n?nArr(n):'šípky nakreslite nižšie'}</small></span>`}
+ if(r.p===INE)return `<input type="text" data-si="${i}" data-sf="o" value="${esc(r.o||'')}" placeholder="oblasť" aria-label="Oblasť">`;
+ const s=stS(r.p);return combo(i,'o',s?s.r:[],r.o||'','','iné…','Oblasť')}
+const smLine=r=>[r.a?`${r.a} amp.`:'',r.v?`${r.v} ml`:''].filter(Boolean).join(' · ');
+function stimTot(){return SM().map(r=>`<span class="tp" style="--pcol:${colOf('stim',r.p)}"><i></i>${esc(smName(r))} <b>${esc(smLine(r)||'—')}</b></span>`).join('')}
+function sumHead(){const s=SM().length?stimTot():'';const L=[['Toxíny',SH.t],['Výplne',SH.f],['Stimulátory',s]].filter(x=>x[1]);const el=$('rsum');el.hidden=!L.length;el.innerHTML=L.map(([l,h])=>`<p><span>${l}</span>${h}</p>`).join('')}
+function renderStim(){
+ const R=SM();$('stimsec').hidden=!(mode==='stim'||R.length);
+ $('stab').innerHTML=R.length?R.map((r,i)=>`<tr><td class="pn" style="--pcol:${colOf('stim',r.p)}"><i></i>${r.p===INE?`<input type="text" data-si="${i}" data-sf="nm" value="${esc(r.nm||'')}" placeholder="Názov prípravku" aria-label="Názov iného stimulátora">`:esc(r.p)}</td><td><select data-si="${i}" data-sf="t" aria-label="Technika">${['ihla','kanyla'].map(o=>opt(o,o,o===(r.t||'ihla'))).join('')}</select></td><td>${combo(i,'h',DEP,r.h||'','','vlastná…','Hĺbka')}</td><td>${combo(i,'a',AMP,r.a||'','','vlastný…','Počet ampúl')}</td><td>${combo(i,'v',VOLS,r.v||'',' ml','vlastný…','Objem')}</td><td>${stArea(r,i)}</td><td><input type="text" data-si="${i}" data-sf="n" value="${esc(r.n||'')}" aria-label="Poznámka"></td></tr>`).join(''):`<tr><td colspan="7" class="na">Zatiaľ bez stimulátora. Vyberte ho ${mode==='stim'?'vyššie':'v časti Stimulátor'}.</td></tr>`;
+ $('s_sum').innerHTML=stimTot()||'<span class="tp">0</span>';
+ renderG();
+}
+$('stimsec').addEventListener('change',e=>{const t=e.target;if(t.tagName!=='SELECT'||!t.dataset.sf)return;const r=SM()[+t.dataset.si];if(!r)return;const f=t.dataset.sf,k=t.dataset.si+':'+f;
+ if(t.value==='__c'){stCust.add(k);r[f]='';save();renderStim();tables();applyLock();const inp=$('stab').querySelector(`input[data-si="${t.dataset.si}"][data-sf="${f}"]`);if(inp)inp.focus();return}
+ stCust.delete(k);r[f]=t.value;save();renderStim();tables();applyLock()});
+$('stimsec').addEventListener('input',e=>{const t=e.target;if(t.tagName!=='INPUT'||!t.dataset.sf)return;const r=SM()[+t.dataset.si];if(!r)return;r[t.dataset.sf]=t.value;save();$('s_sum').innerHTML=stimTot()||'<span class="tp">0</span>';sumHead()});
+/* Gouri face: arrow from where the finger goes down to where it is lifted (or two taps) */
+const gsvg=$('gmap');let gAdd=false,gDraw=null,gSel=null;
+gsvg.innerHTML=face.replace('id="ov"','id="gov"').replace('id="lb"','id="glb"');
+const gRow=()=>SM().find(r=>smMap(r));
+const r1=v=>Math.round(v*10)/10;
+function arrowSvg(a,c){const x1=sx(a.x1),x2=sx(a.x2),y1=a.y1,y2=a.y2,an=Math.atan2(y2-y1,x2-x1),L=13,W=6.5,co=Math.cos(an),si=Math.sin(an);
+ const p=[[x2,y2],[x2-L*co+W*si,y2-L*si-W*co],[x2-L*co-W*si,y2-L*si+W*co]];
+ return `<g class="ga" data-ga="${esc(a.id||'')}" style="color:${c}"><line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line x1="${x1}" y1="${y1}" x2="${r1(x2-L*.8*co)}" y2="${r1(y2-L*.8*si)}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><polygon points="${p.map(q=>r1(q[0])+','+r1(q[1])).join(' ')}" fill="currentColor"/><circle cx="${x1}" cy="${y1}" r="3.2" fill="currentColor"/></g>`}
+function renderG(){const r=gRow(),w=$('gwrap');w.hidden=!r;if(!r){gAdd=false;gDraw=null;$('gpop').hidden=true;return}
+ r.ar=r.ar||[];const c=colOf('stim',r.p);$('gtit').textContent=`${smName(r)}: oblasti na tvári`;
+ gsvg.querySelector('#gov').innerHTML=r.ar.map(a=>arrowSvg(a,c)).join('')+(gDraw?(gDraw.x2!=null?arrowSvg(gDraw,c):'')+`<circle cx="${sx(gDraw.x1)}" cy="${gDraw.y1}" r="5" fill="${c}"/>`:'');
+ $('gadd').setAttribute('aria-pressed',gAdd);gsvg.classList.toggle('adding',gAdd);
+ $('gnote').textContent=gAdd?(gDraw&&gDraw.pend?'Ťuknite tam, kde má šípka končiť.':'Položte prst na začiatok šípky a potiahnite na jej koniec (alebo ťuknite na začiatok a potom na koniec). Kreslenie ukončíte tlačidlom Nová oblasť.'):(r.ar.length?'Ťuknutím na šípku ju môžete vymazať.':'Šípku nakreslíte po ťuknutí na Nová oblasť vpravo hore.')}
+const gPt=e=>{const p=gsvg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(gsvg.querySelector('#gov').getScreenCTM().inverse());return {x:r1(ux(q.x)),y:r1(q.y)}};
+const gLocked=()=>$('zaznam').classList.contains('locked');
+gsvg.addEventListener('pointerdown',e=>{if(!gAdd||gLocked())return;e.preventDefault();const q=gPt(e);if(gDraw&&gDraw.pend){gDraw.x2=q.x;gDraw.y2=q.y}else gDraw={x1:q.x,y1:q.y,x2:null,y2:null,down:1};gDraw.down=1;try{gsvg.setPointerCapture(e.pointerId)}catch(_){}renderG()});
+gsvg.addEventListener('pointermove',e=>{if(!gAdd||!gDraw||!(gDraw.down||gDraw.pend))return;const q=gPt(e);gDraw.x2=q.x;gDraw.y2=q.y;renderG()});
+gsvg.addEventListener('pointerup',e=>{if(!gAdd||!gDraw||!gDraw.down)return;gDraw.down=0;const q=gPt(e);gDraw.x2=q.x;gDraw.y2=q.y;
+ if(Math.hypot(sx(gDraw.x2)-sx(gDraw.x1),gDraw.y2-gDraw.y1)<12){gDraw.pend=1;gDraw.x2=null;renderG();return}
+ const r=gRow();if(r){r.ar.push({id:'a'+Date.now().toString(36),x1:gDraw.x1,y1:gDraw.y1,x2:gDraw.x2,y2:gDraw.y2});save()}gDraw=null;renderStim();tables();applyLock()});
+gsvg.addEventListener('click',e=>{if(gAdd)return;const g=e.target.closest('[data-ga]'),pop=$('gpop');if(!g){pop.hidden=true;gSel=null;return}
+ if(gLocked()){toast('Záznam je uložený. Na úpravu ťuknite hore na Zmeniť záznam.');return}
+ gSel=g.dataset.ga;const fr=gsvg.parentElement.getBoundingClientRect();pop.style.left=(e.clientX-fr.left)+'px';pop.style.top=(e.clientY-fr.top)+'px';pop.hidden=false});
+$('gpback').onclick=()=>{$('gpop').hidden=true;gSel=null};
+$('gpdel').onclick=()=>{const r=gRow();if(r&&gSel){r.ar=r.ar.filter(a=>a.id!==gSel);save()}$('gpop').hidden=true;gSel=null;renderStim();tables();applyLock();toast('Šípka je vymazaná.')};
+$('gadd').onclick=()=>{gAdd=!gAdd;gDraw=null;$('gpop').hidden=true;renderG()};
 /* ---- Export dát (CSV) for statistics: filter records, three levels of detail ---- */
 const XS={lvl:'rec',name:false};
 const exDn=(f,k,n)=>n===INE?((f[k+'_inename']||'').trim()||'Iný'):n;
-const exUpm=r=>{const m=/\(([\d.,]+)\s*j\.\s*\/\s*([\d.,]+)\s*ml\)/.exec(r||'');return m?num(m[1])/num(m[2]):null};
+const exUpm=riedU;
 function exRec(c,r){const f=r.f||{},P=f.prods||{},out={c,r,f,bat:[],pts:[],used:{tox:new Set(),fil:new Set()}};
  const bOf=(k,n,bid)=>{const a=(P[k]&&P[k][n])||[];return a.find(x=>x.id===bid)||a[0]||null};
  for(const k of ['tox','fil'])for(const n in (P[k]||{})){const nm=exDn(f,k,n);out.used[k].add(nm);(P[k][n]||[]).forEach((b,i)=>out.bat.push({k,n,nm,b,i}))}
@@ -1271,17 +1410,19 @@ function printSheet(){const ps=$('printsheet'),m0=mode,a0=addMode,txt=id=>{const
  const fr=FIL.filter(z=>($('fS_'+z.id)&&$('fS_'+z.id).textContent.trim())||txt('ft_'+z.id)||txt('fh_'+z.id)).map(z=>`<tr><td><b>${esc(z.z)}</b>${z.id==='ine'&&txt('f_ine')?' <small>'+esc(txt('f_ine'))+'</small>':''}</td><td>${esc([txt('ft_'+z.id),txt('fh_'+z.id)].filter(Boolean).join(', '))}</td>${cells('fP_'+z.id,'fC_'+z.id,'fL_'+z.id,'fS_'+z.id)}</tr>`);
  const hasT=!!(Object.keys(st.pt||{}).length||tr.length),hasF=!!(Object.keys(st.rg||{}).length||fr.length);
  const mapOf=k=>{mode=k;addMode=false;draw();return `<div class="psmap">${$('map').outerHTML.replace('id="map"','')}</div>`};
- const tab=(k,rows)=>'<div class="pstab">'+(k==='tox'?`<table class="pst"><thead><tr><th>Zóna a sval</th><th class="n">Vp.</th><th class="n">Vpravo</th><th class="n">Stred</th><th class="n">Vľavo</th><th class="n">Spolu</th></tr></thead><tbody>${rows.join('')||'<tr><td colspan="6">—</td></tr>'}</tbody></table><p class="pssum">Spolu: ${$('t_sum').innerHTML}</p>`
+ const tab=(k,rows)=>'<div class="pstab">'+(k==='tox'?`<table class="pst"><thead><tr><th>Zóna a sval</th><th class="n">Vp.</th><th class="n">Vpravo</th><th class="n">Stred</th><th class="n">Vľavo</th><th class="n">Spolu</th></tr></thead><tbody>${rows.join('')||'<tr><td colspan="6">—</td></tr>'}</tbody></table><p class="pssum">Spolu: ${$('t_sum').innerHTML}</p><p class="pssum" style="justify-content:flex-start;color:#555">Čísla pri bodoch a v stĺpcoch sú dieliky (1 d = 0,01 ml); j. B = jednotky prepočítané na Botox (Dysport 3 : 1).</p>`
   :`<table class="pst"><thead><tr><th>Zóna</th><th>Technika, hĺbka</th><th class="n">Vpravo</th><th class="n">Stred</th><th class="n">Vľavo</th><th class="n">ml</th></tr></thead><tbody>${rows.join('')||'<tr><td colspan="6">—</td></tr>'}</tbody></table><p class="pssum">Spolu: ${$('f_sum').innerHTML}</p>`)+'</div>';
  /* used products with batches, one line per kind */
  const pl=k=>{const P=(st.f.prods||{})[k]||{};return Object.keys(P).filter(n=>(P[n]||[]).length).map(n=>{const nm=n===INE?(st.f[k+'_inename']||'Iný'):n;
   return `<b style="color:${colOf(k,n)}">${esc(nm)}</b> `+P[n].map(b=>[b.lot?'šarža '+esc(b.lot):'šarža ?',b.exp?'exp. '+esc(b.exp):'',b.ried&&b.ried!=='neriedené'?esc(b.ried):''].filter(Boolean).join(', ')).join('; ')}).join(' &nbsp;|&nbsp; ')};
  const pt=pl('tox'),pf=pl('fil');
  const col=(k,l,rows)=>`<div class="pscol ${k}"><h3>${l}</h3>${mapOf(k)}${tab(k,rows)}</div>`;
- let body='';
+ let body=$('rsum').hidden?'':`<div class="pssumm">${$('rsum').innerHTML}</div>`;
  if(pt||pf)body+=`<div class="psprod">${pt?`<p><span>Toxíny:</span> ${pt}</p>`:''}${pf?`<p><span>Výplne:</span> ${pf}</p>`:''}</div>`;
  const cols=[hasT&&col('tox','Botulotoxín',tr),hasF&&col('fil','Výplne',fr)].filter(Boolean);
  body+=`<div class="psgrid${cols.length===1?' one':''}">${cols.join('')}</div>`;
+ const SR=SM();if(SR.length){const g=gRow(),gm=g&&(g.ar||[]).length?`<div class="psg">${gsvg.outerHTML.replace('id="gmap"','')}</div>`:'';
+  body+=`<div class="psstim"><div><h3>Stimulátory</h3>${SR.map(r=>{const o=smMap(r)?'na tvári'+((r.ar||[]).length?' ('+nArr(r.ar.length)+')':''):(r.o||'');return `<p><b style="color:${colOf('stim',r.p)}">${esc(smName(r))}</b>: ${esc([r.t,r.h,r.a?r.a+' amp.':'',r.v?r.v+' ml':'',o].filter(Boolean).join(', '))}${r.n?' · '+esc(r.n):''}</p>`}).join('')}</div>${gm}</div>`}
  const poz=txt('pozn');if(poz)body+=`<div class="psnote"><h3>Poznámky</h3><p>${esc(poz)}</p></div>`;
  const ph=(st.f.photos)||{},pics=[...(ph.pred||[]).map(x=>['Pred',x]),...(ph.po||[]).map(x=>['Po',x])];
  const lab=[];for(const k of ['tox','fil']){const P=(st.f.prods||{})[k]||{};for(const n in P)(P[n]||[]).forEach(b=>{if(b&&b.img)lab.push(['Etiketa '+(n===INE?(st.f[k+'_inename']||'Iný'):n),{pid:b.img}])})}
@@ -1297,7 +1438,7 @@ $('m_theme').onclick=()=>{const order=['auto','light','dark'],n=order[(order.ind
  if(n==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=n;thLabel();toast('Motív: '+TH[n]+'. Ďalším ťuknutím ho zmeníte.')};
 const BK=()=>{db.set.backup=db.set.backup||{};return db.set.backup};
 /* take the form settings (products, dilutions, volumes, zones, display) from a full backup; this device's backup e-mail and date stay */
-function adoptSet(S){const bk=db.set.backup;db.set=clone(S);if(bk)db.set.backup=bk;else delete db.set.backup;
+function adoptSet(S){const bk=db.set.backup;db.set=clone(S);if(bk)db.set.backup=bk;else delete db.set.backup;migSet(db.set);
  const D=SET();for(const k in D)if(db.set[k]==null)db.set[k]=D[k];if(!db.set.zones)db.set.zones=clone(DEF_TOX);
  TOX=db.set.zones;renderTtab();showOpt()}
 const dsince=d=>d?Math.floor((Date.now()-new Date(d).getTime())/864e5):null;
@@ -1366,14 +1507,14 @@ document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('.menuw
 $('m_set').onclick=()=>{menu.hidden=true;delMode=false;showView('set')};
 $('sethome').onclick=()=>showView('home');
 // ---------- settings
-const KN={tox:'Toxíny',fil:'Výplne'};
+const KN={tox:'Toxíny',fil:'Výplne',stim:'Stimulátory'};
 function renderSet(){
  const prac=`<div class="sec" id="s-prac"><div class="sh"><h3>Pracoviská</h3></div><div class="slist">${db.prac.map((p,i)=>`<div class="srow"><input type="text" value="${esc(p)}" data-act="pracname" data-i="${i}" aria-label="Názov pracoviska"><span class="sbtns"><button type="button" class="ib" data-act="pracup" data-i="${i}" aria-label="Posunúť vyššie"${i===0?' disabled':''}>↑</button><button type="button" class="ib" data-act="pracdn" data-i="${i}" aria-label="Posunúť nižšie"${i===db.prac.length-1?' disabled':''}>↓</button><button type="button" class="ib x" data-act="pracdel" data-i="${i}" aria-label="Odstrániť">×</button></span></div>`).join('')}</div><div class="addrow"><input type="text" class="pracnew" placeholder="Nové pracovisko" aria-label="Nové pracovisko"><button type="button" class="btn" data-act="pracadd">+ Pridať pracovisko</button></div><p class="note">Premenovanie alebo odstránenie pracoviska nemení staršie záznamy, v nich zostane pôvodný názov.</p></div>`;
- const prods=k=>`<div class="sec" id="s-${k}"><div class="sh"><h3>${KN[k]}</h3></div>${db.set[k].map((s,i)=>`<div class="pcard" style="--pcol:${esc(s.c)}"><div class="srow"><input type="color" value="${esc(s.c)}" data-act="pcol" data-k="${k}" data-i="${i}" aria-label="Farba"><input type="text" value="${esc(s.n)}" data-act="pname" data-k="${k}" data-i="${i}" aria-label="Názov prípravku"><span class="sbtns"><button type="button" class="ib" data-act="pup" data-k="${k}" data-i="${i}" aria-label="Posunúť vyššie"${i===0?' disabled':''}>↑</button><button type="button" class="ib" data-act="pdn" data-k="${k}" data-i="${i}" aria-label="Posunúť nižšie"${i===db.set[k].length-1?' disabled':''}>↓</button><button type="button" class="ib x" data-act="pdel" data-k="${k}" data-i="${i}" aria-label="Odstrániť">×</button></span></div><div class="rlist"><span class="rl0">Riedenia</span>${s.r.map((r,j)=>`<span class="rchip${j===0?' def':''}">${esc(r)}${j===0?' <small>predvolené</small>':`<button type="button" data-act="rdef" data-k="${k}" data-i="${i}" data-j="${j}" title="Nastaviť ako predvolené">☆</button>`}<button type="button" data-act="rdel" data-k="${k}" data-i="${i}" data-j="${j}" aria-label="Odstrániť riedenie">×</button></span>`).join('')}<span class="radd"><input type="text" class="rnew" data-k="${k}" data-i="${i}" placeholder="${k==='tox'?'napr. 2 ml / 100 j. (5 j. / 0,1 ml)':'napr. neriedené'}" aria-label="Nové riedenie"><button type="button" class="ib" data-act="radd" data-k="${k}" data-i="${i}" aria-label="Pridať riedenie">+</button></span></div></div>`).join('')}<div class="addrow"><input type="text" class="pnew" data-k="${k}" placeholder="${k==='tox'?'Nový toxín':'Nová výplň'}" aria-label="Nový prípravok"><button type="button" class="btn" data-act="padd" data-k="${k}">+ Pridať</button></div>${k==='tox'?'<p class="note">Aby sa jednotky prepočítavali, riedenie toxínu musí obsahovať zátvorku v tvare (4 j. / 0,1 ml).</p>':''}</div>`;
- const vol=`<div class="sec" id="s-vol"><div class="sh"><h3>Predvolené objemy v okne vpichu</h3></div>${['tox','fil'].map(k=>`<div class="vrow"><b>${KN[k]}</b><div class="rlist">${db.set.vol[k].map((v,j)=>`<span class="rchip">${fmt(v)} ml<button type="button" data-act="vdel" data-k="${k}" data-j="${j}" aria-label="Odstrániť objem">×</button></span>`).join('')}<span class="radd"><input type="text" class="vnew" data-k="${k}" inputmode="decimal" placeholder="ml" aria-label="Nový objem"><button type="button" class="ib" data-act="vadd" data-k="${k}" aria-label="Pridať objem">+</button></span></div></div>`).join('')}</div>`;
+ const prods=k=>`<div class="sec" id="s-${k}"><div class="sh"><h3>${KN[k]}</h3></div>${db.set[k].map((s,i)=>`<div class="pcard" style="--pcol:${esc(s.c)}"><div class="srow"><input type="color" value="${esc(s.c)}" data-act="pcol" data-k="${k}" data-i="${i}" aria-label="Farba"><input type="text" value="${esc(s.n)}" data-act="pname" data-k="${k}" data-i="${i}" aria-label="Názov prípravku"><span class="sbtns"><button type="button" class="ib" data-act="pup" data-k="${k}" data-i="${i}" aria-label="Posunúť vyššie"${i===0?' disabled':''}>↑</button><button type="button" class="ib" data-act="pdn" data-k="${k}" data-i="${i}" aria-label="Posunúť nižšie"${i===db.set[k].length-1?' disabled':''}>↓</button><button type="button" class="ib x" data-act="pdel" data-k="${k}" data-i="${i}" aria-label="Odstrániť">×</button></span></div>${k==='tox'?`<label class="eqw">Prepočet na Botox: 1 j. Botoxu = <input type="text" inputmode="decimal" value="${esc(String(s.eq||(/dysport|azzalure/i.test(s.n)?3:1)).replace('.',','))}" data-act="peq" data-k="tox" data-i="${i}" aria-label="Pomer k Botoxu"> j. ${esc(s.n)}</label>`:''}${k==='stim'?`<label class="chk"><input type="checkbox" data-act="pmap" data-k="stim" data-i="${i}"${s.m?' checked':''}> Oblasť kresliť šípkami na tvári</label>`:''}<div class="rlist"><span class="rl0">${k==='stim'?'Oblasti':'Riedenia'}</span>${s.r.map((r,j)=>`<span class="rchip${j===0&&k!=='stim'?' def':''}">${esc(r)}${k==='tox'&&riedU(r)?` <small>1 d = ${fmt(Math.round(riedU(r)/DPM*1000)/1000)} j.</small>`:''}${k==='stim'?'':j===0?' <small>predvolené</small>':`<button type="button" data-act="rdef" data-k="${k}" data-i="${i}" data-j="${j}" title="Nastaviť ako predvolené">☆</button>`}<button type="button" data-act="rdel" data-k="${k}" data-i="${i}" data-j="${j}" aria-label="Odstrániť riedenie">×</button></span>`).join('')}<span class="radd"><input type="text" class="rnew" data-k="${k}" data-i="${i}" placeholder="${k==='tox'?'napr. 2,5 ml / 100 j.':k==='stim'?'napr. krk':'napr. neriedené'}" aria-label="${k==='stim'?'Nová oblasť':'Nové riedenie'}"><button type="button" class="ib" data-act="radd" data-k="${k}" data-i="${i}" aria-label="Pridať riedenie">+</button></span></div></div>`).join('')}<div class="addrow"><input type="text" class="pnew" data-k="${k}" placeholder="${k==='tox'?'Nový toxín':k==='stim'?'Nový stimulátor':'Nová výplň'}" aria-label="Nový prípravok"><button type="button" class="btn" data-act="padd" data-k="${k}">+ Pridať</button></div>${k==='tox'?'<p class="note">Riedenie píšte v tvare 1,8 ml / 100 j. Z neho sa dieliky prepočítajú na jednotky (striekačka 0,5 ml = 50 dielikov, 1 dielik = 0,01 ml). Pri prípravku s pomerom iným ako 1 sa zobrazujú jednotky prepočítané na Botox.</p>':k==='stim'?'<p class="note">Oblasti sa ponúkajú v rozbaľovacom menu v tabuľke, vždy aj s možnosťou iné. Pri prípravku so šípkami sa pod tabuľkou zobrazí tvár na kreslenie.</p>':''}</div>`;
+ const vol=`<div class="sec" id="s-vol"><div class="sh"><h3>Predvolené objemy v okne vpichu</h3></div>${['tox','fil'].map(k=>`<div class="vrow"><b>${k==='tox'?'Toxíny (dieliky)':KN[k]}</b><div class="rlist">${db.set.vol[k].map((v,j)=>`<span class="rchip">${k==='tox'?fmt(dk(v))+' d':fmt(v)+' ml'}<button type="button" data-act="vdel" data-k="${k}" data-j="${j}" aria-label="Odstrániť objem">×</button></span>`).join('')}<span class="radd"><input type="text" class="vnew" data-k="${k}" inputmode="decimal" placeholder="${k==='tox'?'d':'ml'}" aria-label="Nový objem"><button type="button" class="ib" data-act="vadd" data-k="${k}" aria-label="Pridať objem">+</button></span></div></div>`).join('')}</div>`;
  const o=db.set.show||{};
  const pol=`<div class="sec" id="s-pol"><div class="sh"><h3>Polia klienta</h3></div><label class="chk"><input type="checkbox" data-act="show" data-k="mob"${o.mob?' checked':''}> Zobraziť pole Mobil</label><label class="chk"><input type="checkbox" data-act="show" data-k="mail"${o.mail?' checked':''}> Zobraziť pole E-mail</label><p class="note">Polia sa ukážu na pracovnej stránke pod Pracoviskom a patria klientovi, nie záznamu. Pri vypnutí sa vyplnené údaje nevymažú, len sa skryjú.</p></div>`;
- $('setbody').innerHTML=pol+prac+prods('tox')+prods('fil')+vol;
+ $('setbody').innerHTML=pol+prac+prods('tox')+prods('fil')+prods('stim')+vol;
  renderZones();
 }
 let zsel=null;
@@ -1384,18 +1525,20 @@ function renderZones(){
  const s=$('smap');
  s.innerHTML=face.replace('id="ov"','id="sov"').replace('id="lb"','id="slb"');
  const sov=s.querySelector('#sov');
- sov.innerHTML=TOX.flatMap(z=>z.p.map((q,i)=>`<g class="pt${q[2]?' sp':''}${z.n===zsel?' zon':''}" ${q[2]?`data-sp="${esc(q[2])}" role="button" tabindex="0" aria-label="Odstrániť pridaný bod"`:''}><circle class="h" cx="${q[0]}" cy="${q[1]}" r="13"/><circle class="d" cx="${q[0]}" cy="${q[1]}" r="6.5"/></g>`)).join('');
+ sov.innerHTML=TOX.flatMap(z=>z.p.map((q,i)=>`<g class="pt${q[2]?' sp':''}${z.n===zsel?' zon':''}" ${q[2]?`data-sp="${esc(q[2])}" role="button" tabindex="0" aria-label="Odstrániť pridaný bod"`:''}><circle class="h" cx="${sx(q[0])}" cy="${q[1]}" r="13"/><circle class="d" cx="${sx(q[0])}" cy="${q[1]}" r="6.5"/></g>`)).join('');
 }
 const setv=$('setv');
-const renameProd=(k,o,n)=>{for(const c of db.clients){for(const r of [...c.recs,...(c.draft?[c.draft]:[])]){const P=r.f&&r.f.prods&&r.f.prods[k];if(P&&P[o]){P[n]=P[o];delete P[o]}const S=k==='tox'?r.pt:r.rg;for(const id in S||{})if(S[id].p===o)S[id].p=n}}};
+const renameProd=(k,o,n)=>{for(const c of db.clients){for(const r of [...c.recs,...(c.draft?[c.draft]:[])]){const P=r.f&&r.f.prods&&r.f.prods[k];if(P&&P[o]){P[n]=P[o];delete P[o]}if(k==='stim'){for(const x of (r.sm||[]))if(x.p===o)x.p=n;continue}const S=k==='tox'?r.pt:r.rg;for(const id in S||{})if(S[id].p===o)S[id].p=n}}};
 setv.addEventListener('change',e=>{const t=e.target,a=t.dataset.act,i=+t.dataset.i,k=t.dataset.k;if(!a)return;
  if(a==='show'){db.set.show=Object.assign({},db.set.show,{[k]:t.checked});showOpt()}
  else if(a==='pracname'){const v=t.value.trim();if(!v){t.value=db.prac[i];return}db.prac[i]=v}
  else if(a==='pcol'){db.set[k][i].c=t.value}
- else if(a==='pname'){const v=t.value.trim(),o=db.set[k][i].n;if(!v||db.set[k].some((x,j)=>j!==i&&x.n===v)){t.value=o;toast('Názov je prázdny alebo už existuje.');return}db.set[k][i].n=v;renameProd(k,o,v);if(st.f.prods&&st.f.prods[k]&&st.f.prods[k][o]){st.f.prods[k][v]=st.f.prods[k][o];delete st.f.prods[k][o]}const S=k==='tox'?st.pt:st.rg;for(const id in S)if(S[id].p===o)S[id].p=v}
+ else if(a==='pmap'){db.set.stim[i].m=t.checked?1:0}
+ else if(a==='peq'){const v=num(t.value);if(!(v>0)){t.value=db.set.tox[i].eq||1;return toast('Napíšte číslo, napr. 3.')}db.set.tox[i].eq=v}
+ else if(a==='pname'){const v=t.value.trim(),o=db.set[k][i].n;if(!v||db.set[k].some((x,j)=>j!==i&&x.n===v)){t.value=o;toast('Názov je prázdny alebo už existuje.');return}db.set[k][i].n=v;renameProd(k,o,v);if(st.f.prods&&st.f.prods[k]&&st.f.prods[k][o]){st.f.prods[k][v]=st.f.prods[k][o];delete st.f.prods[k][o]}if(k==='stim'){for(const x of SM())if(x.p===o)x.p=v}else{const S=k==='tox'?st.pt:st.rg;for(const id in S)if(S[id].p===o)S[id].p=v}}
  else if(a==='zname'||a==='zlat'){const z=TOX.find(x=>x.n===+t.dataset.n);if(!t.value.trim()){t.value=a==='zname'?z.z:z.m;return}z[a==='zname'?'z':'m']=t.value.trim();renderTtab()}
  else return;
- persist();toast('Uložené.');if(a==='pcol')renderSet();
+ persist();toast('Uložené.');if(a==='pcol'||a==='peq')renderSet();
 });
 $('zsel').addEventListener('change',e=>{zsel=+e.target.value;renderZones()});
 setv.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');
@@ -1410,7 +1553,7 @@ setv.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');
  else if(a==='radd'){const inp=setv.querySelector(`.rnew[data-k="${k}"][data-i="${i}"]`),v=inp.value.trim();if(!v)return toast('Napíšte riedenie.');db.set[k][i].r.push(v)}
  else if(a==='rdel'){if(!await ask(`Prajete si odstrániť riedenie ${db.set[k][i].r[j]}?`,'Odstrániť'))return;db.set[k][i].r.splice(j,1)}
  else if(a==='rdef'){const r=db.set[k][i].r;r.unshift(r.splice(j,1)[0])}
- else if(a==='vadd'){const inp=setv.querySelector(`.vnew[data-k="${k}"]`),v=num(inp.value);if(!(v>0))return toast('Napíšte objem v ml.');if(!db.set.vol[k].includes(v)){db.set.vol[k].push(v);db.set.vol[k].sort((a,b)=>a-b)}}
+ else if(a==='vadd'){const inp=setv.querySelector(`.vnew[data-k="${k}"]`),v=num(inp.value)/(k==='tox'?DPM:1);if(!(v>0))return toast(k==='tox'?'Napíšte počet dielikov.':'Napíšte objem v ml.');if(!db.set.vol[k].includes(v)){db.set.vol[k].push(v);db.set.vol[k].sort((a,b)=>a-b)}}
  else if(a==='vdel'){db.set.vol[k].splice(j,1)}
  else if(a==='zpick'){zsel=+t.dataset.n;renderZones();return}
  else if(a==='zadd'){const n1=setv.querySelector('.znew').value.trim(),m1=setv.querySelector('.znewm').value.trim();if(!n1)return toast('Napíšte názov zóny.');const n=Math.max(...TOX.map(z=>z.n))+1;TOX.splice(TOX.findIndex(z=>z.n===8),0,{n,z:n1,m:m1||'—',r:'',p:[]});zsel=n;renderTtab();persist();renderZones();toast(`Zóna ${n1} pridaná. Ťuknite na tvár a pridajte jej body.`);return}
@@ -1424,7 +1567,7 @@ $('smap').addEventListener('click',async e=>{
  if(e.target.closest('.pt'))return;
  const z=TOX.find(x=>x.n===zsel);if(!z)return toast('Najprv pridajte alebo vyberte zónu.');
  const s=$('smap'),pt=s.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(s.querySelector('#sov').getScreenCTM().inverse());
- const x=Math.round(q.x),y=Math.round(q.y);z.p.push([x,y,'s'+Date.now().toString(36)]);persist();renderZones();toast(`Bod pridaný do zóny ${z.z}, ${SIDE[sideOf(x)]}.`);
+ const x=Math.round(ux(q.x)),y=Math.round(q.y);z.p.push([x,y,'s'+Date.now().toString(36)]);persist();renderZones();toast(`Bod pridaný do zóny ${z.z}, ${SIDE[sideOf(x)]}.`);
 });
 $('m_reset').onclick=async()=>{menu.hidden=true;if(!await ask('Prajete si vymazať všetkých klientov a záznamy v aplikácii a načítať 5 vzorových klientov na skúšanie? Vymazané údaje sa nedajú vrátiť.','Vymazať a načítať'))return;db=sample();st=clone(recOf(C().cur));dirty=false;editing=false;persist();fill();renderHome();toast('Vzoroví klienti sú načítaní.')};
 showOpt();if(C())fill();showView('home');
