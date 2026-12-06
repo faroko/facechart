@@ -626,25 +626,26 @@ document.getElementById('ftab').innerHTML=FIL.map((z,i)=>`<tr><td>${i+1}</td><td
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const skd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?`${+m[3]}. ${+m[2]}. ${m[1]}`:'bez dátumu'};
 const JAL=['5-bodová technika','temporálna oblasť','krk'];
-const SET=()=>({v:2,tox:[
- {n:'Botox',c:'#1f47d6',r:['1,8 ml / 100 j.'],eq:1},
- {n:'Dysport',c:'#d6336c',r:['2,8 ml / 500 j.'],eq:3}],
+const RB='1,8 ml / 100 j. (5,56 j. / 0,1 ml = 10 dielikov)',RD='2,8 ml / 500 j. Dysport (17,86 j. ≈ 5,95 j. Botox / 0,1 ml = 10 dielikov)';
+const SET=()=>({v:3,tox:[
+ {n:'Botox',c:'#1f47d6',r:[RB],eq:1},
+ {n:'Dysport',c:'#d6336c',r:[RD],eq:3}],
  fil:[{n:'Restylane',c:'#6741d9',r:['neriedené']},{n:'Belotero',c:'#1c7ed6',r:['neriedené']}],
  stim:[{n:'Gouri',c:'#0b7285',r:[],m:1},{n:'Vitaran',c:'#5f3dc4',r:['okolo očí','celá tvár']},{n:'Jalupro Superhydro',c:'#2b8a3e',r:[...JAL]},{n:'Jalupro Classic',c:'#5c940d',r:[...JAL]},{n:'Jalupro HMW',c:'#e67700',r:[...JAL]},{n:'Pinklla',c:'#c2255c',r:['celá']}],
  vol:{tox:[0.02,0.03,0.04,0.05,0.06,0.08,0.1,0.15,0.2],fil:[0.1,0.2,0.3,0.5,0.8,1]}});
 /* one-time update of an existing device's form settings to the agreed defaults (v2): only Botox and Dysport with
    1,8 ml / 100 j. and 2,8 ml / 500 j., fillers Restylane and Belotero, stimulators, toxin volumes in dieliky.
    Records are not touched: products used in older records still show there. */
-function migSet(S){if(!S||(S.v||0)>=2)return false;const D=SET(),col=(k,x)=>{const o=(S[k]||[]).find(y=>y.n===x.n);return o&&o.c?{...x,c:o.c}:x};
- S.tox=D.tox.map(x=>col('tox',x));S.fil=D.fil.map(x=>col('fil',x));if(!S.stim)S.stim=D.stim;S.vol=S.vol||{};S.vol.tox=D.vol.tox;if(!S.vol.fil)S.vol.fil=D.vol.fil;S.v=2;return true}
+function migSet(S){if(!S||(S.v||0)>=3)return false;if(S.v===2){const L={'1,8 ml / 100 j.':RB,'2,8 ml / 500 j.':RD};for(const t of (S.tox||[]))t.r=(t.r||[]).map(x=>L[x]||x);S.v=3;return true}const D=SET(),col=(k,x)=>{const o=(S[k]||[]).find(y=>y.n===x.n);return o&&o.c?{...x,c:o.c}:x};
+ S.tox=D.tox.map(x=>col('tox',x));S.fil=D.fil.map(x=>col('fil',x));if(!S.stim)S.stim=D.stim;S.vol=S.vol||{};S.vol.tox=D.vol.tox;if(!S.vol.fil)S.vol.fil=D.vol.fil;S.v=3;return true}
 const inj=(ids,p,ml)=>Object.fromEntries(ids.map(id=>[id,{p,ml}]));
-const BR='1,8 ml / 100 j.';
+const BR=RB;
 const mk=(n,d,p,lot)=>({n,f:{p_datum:d,p_prac:p,prods:{tox:{Botox:[{lot,exp:'10/2027',ried:BR}]},fil:{}}},pt:inj(['2_0','2_1','2_2','2_3','2_4'],'Botox',0.1),rg:{},xp:[],xr:[]});
 const sample=()=>({set:SET(),prac:['Ambulancia Centrum','Ambulancia Juh','Mobilné ošetrenie'],open:'17',clients:[
  {id:'17',priez:'Vzorová',rok:'1984',cur:2,recs:[
   {n:1,f:{p_datum:'2026-03-12',p_prac:'Ambulancia Centrum',prods:{tox:{Botox:[{lot:'C5821AB',exp:'08/2027',ried:BR}]},fil:{}},ciel:'Zjemniť vrásky na čele, prirodzený výraz.',d0:true,d1:true,d2:true,e9:true,g0:true,g1:true,g2:true},
    pt:{...inj(['1_0','1_1','1_2','1_3','1_4'],'Botox',0.05),...inj(['2_0','2_1','2_2','2_3','2_4'],'Botox',0.1)},rg:{},xp:[]},
-  {n:2,f:{p_datum:'2026-06-18',p_prac:'Ambulancia Juh',prods:{tox:{Botox:[{lot:'C6104AB',exp:'11/2027',ried:BR},{lot:'C6110AC',exp:'12/2027',ried:'1,25 ml / 100 j. (8 j. / 0,1 ml)'}],Dysport:[{lot:'D2291',exp:'09/2027',ried:'2,8 ml / 500 j.'}]},fil:{'Restylane':[{lot:'V40213',exp:'05/2028',ried:'neriedené'}]}},ft_lab:'ihla',fh_lab:'submukózne',ciel:'Udržať výsledok, pridať vranie pätky a jemne pery.',pozor:'Bez komplikácií.',d0:true,d1:true,d2:true,d3:true,e9:true,g0:true,g1:true,g2:true,g4:true},
+  {n:2,f:{p_datum:'2026-06-18',p_prac:'Ambulancia Juh',prods:{tox:{Botox:[{lot:'C6104AB',exp:'11/2027',ried:BR},{lot:'C6110AC',exp:'12/2027',ried:'1,25 ml / 100 j. (8 j. / 0,1 ml)'}],Dysport:[{lot:'D2291',exp:'09/2027',ried:RD}]},fil:{'Restylane':[{lot:'V40213',exp:'05/2028',ried:'neriedené'}]}},ft_lab:'ihla',fh_lab:'submukózne',ciel:'Udržať výsledok, pridať vranie pätky a jemne pery.',pozor:'Bez komplikácií.',d0:true,d1:true,d2:true,d3:true,e9:true,g0:true,g1:true,g2:true,g4:true},
    pt:{...inj(['1_0','1_1','1_2','1_3','1_4','1_6'],'Botox',0.05),...inj(['2_0','2_1','2_2','2_3','2_4'],'Botox',0.1),...inj(['3_0','3_1','3_2','3_3','3_4','3_5'],'Dysport',0.05)},rg:{lab_0:{p:'Restylane',ml:0.5}},xp:[],sm:[{p:'Gouri',t:'kanyla',h:'povrchová',a:'1',v:'1',o:'',n:'',ar:[{id:'a1',x1:214,y1:300,x2:236,y2:236},{id:'a2',x1:346,y1:300,x2:324,y2:236}]},{p:'Jalupro Classic',t:'ihla',h:'povrchová',a:'1',v:'2,5',o:'5-bodová technika',n:''}]}
 ]},
  {id:'3',priez:'Nováková',rok:'1979',cur:2,recs:[mk(1,'2025-11-20','Ambulancia Centrum','C5512AA'),mk(2,'2026-05-14','Ambulancia Centrum','C6020AB')]},
@@ -982,7 +983,8 @@ $('newrec').onclick=()=>{
  const n=Math.max(0,...C().recs.map(r=>r.n))+1;
  const last=st.f.p_prac||'';
  const prev=[...C().recs].sort((a,b)=>b.n-a.n)[0],pp=prev&&prev.f.prods||{},prods={tox:{},fil:{}};let cnt=0;
- for(const k of ['tox','fil'])for(const nm in (pp[k]||{})){const B=pp[k][nm]||[];prods[k][nm]=[{lot:'',exp:'',ried:(B[0]||{}).ried||''}];cnt++}
+ const upR=(k,nm,r)=>{const L=((db.set[k]||[]).find(x=>x.n===nm)||{r:[]}).r;if(!r||L.includes(r))return r;const h=x=>(/^\s*[\d.,]+\s*ml\s*\/\s*[\d.,]+\s*j\./i.exec(x)||[''])[0].replace(/\s+/g,'');const m=h(r)&&L.find(x=>h(x)===h(r));return m||r};
+ for(const k of ['tox','fil'])for(const nm in (pp[k]||{})){const B=pp[k][nm]||[];prods[k][nm]=[{lot:'',exp:'',ried:upR(k,nm,(B[0]||{}).ried||'')}];cnt++}
  C().cur=n;st={f:{p_datum:today(),p_prac:last,prods},pt:{},rg:{},xp:[],xr:[]};if(prev)for(const k of ['tox','fil'])if(prev.f[k+'_inename'])st.f[k+'_inename']=prev.f[k+'_inename'];
  if(cnt&&!Object.keys(prods.tox).length&&Object.keys(prods.fil).length)mode='fil';else mode='tox';
  dirty=false;editing=true;delete C().draft;persist();fill();
