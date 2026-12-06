@@ -1044,7 +1044,7 @@ function renderStimIcons(){
  box.innerHTML=`<div class="pchips">${[...L,...ex].map(n=>`<button type="button" class="pc st" data-stim="${esc(n)}" aria-pressed="${R.some(r=>r.p===n)}" style="--pcol:${colOf('stim',n)}"><span class="stico">${ICO_AMP}${esc(n)}</span></button>`).join('')}<button type="button" class="pc st" data-stim="${INE}" aria-pressed="${R.some(r=>r.p===INE)}" style="--pcol:${colOf('stim',INE)}"><span class="stico">${ICO_AMP}Iné</span></button></div>${R.length?'':'<p class="note">Ťuknutím vyberte stimulátor, zapíše sa do tabuľky nižšie. Zoznam sa dá upraviť v Nastavení formulára.</p>'}`;
 }
 async function stimClick(e){const b=e.target.closest('[data-stim]');if(!b)return;const n=b.dataset.stim,R=SM(),i=R.findIndex(r=>r.p===n);
- if(i>=0){const r=R[i],has=r.h||r.v||r.o||r.n||r.nm||(r.ar&&r.ar.length);if(has&&!await ask(`Prajete si vymazať ${smName(r)} zo záznamu aj s vyplnenými údajmi${r.ar&&r.ar.length?' a šípkami na tvári':''}?`,'Vymazať'))return;R.splice(i,1);stCust.clear()}
+ if(i>=0){const r=R[i],det=[r.t,r.h,r.a?r.a+' amp.':'',r.v?r.v+' ml':'',smMap(r)?((r.ar||[]).length?nArr(r.ar.length)+' na tvári':''):r.o].filter(Boolean).join(', ');if(!await ask(`${smName(r)} je už použitý v tomto zázname${det?' ('+det+')':''}. Prajete si ho naozaj vymazať aj so všetkými údajmi${r.ar&&r.ar.length?' a šípkami na tvári':''}?`,'Vymazať '+smName(r)))return;R.splice(i,1);stCust.clear();toast(`${smName(r)} je vymazaný zo záznamu.`)}
  else{const r={p:n,t:'ihla',h:'',a:'1',v:'',o:'',n:''};if(stS(n)&&stS(n).m)r.ar=[];R.push(r)}
  save();renderStimIcons();renderStim();tables();applyLock()}
 const opt=(v,l,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(l)}</option>`;
