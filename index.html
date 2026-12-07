@@ -315,7 +315,7 @@ td.sum .pv{font-size:16px}
 .lkcode input[type=file],.lkcode input[type=password]{font:16px Inter,system-ui,sans-serif;width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 #scan{position:fixed;inset:0;z-index:400;background:#000;color:#fff}#scan[hidden]{display:none}#scv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scbox{position:absolute;left:50%;top:50%;width:min(60vw,60vh);height:min(60vw,60vh);transform:translate(-50%,-50%);border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}.scmsg{position:absolute;left:16px;right:16px;top:calc(50% + min(30vw,30vh) + 14px);margin:0;text-align:center;font-size:15px;line-height:1.35;text-shadow:0 1px 3px #000}.scbar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 12px calc(14px + env(safe-area-inset-bottom))}.scbar .btn{min-height:46px}#scan .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6);background:rgba(0,0,0,.35)}#sctorch.on{background:#fff;color:#000}body.scanning{overflow:hidden}
 .menu button[hidden]{display:none!important}
-.xsec{margin-top:26px}.xsec .sh{justify-content:space-between;flex-wrap:wrap}.xall{font-size:14px;color:var(--mut)}.xgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.pair2{display:flex;align-items:center;gap:8px;margin-top:6px}.pair2 input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.pair2 span{color:var(--mut);font-size:14px}.chk.xr input{border-radius:50%}.chk.xr span{display:grid}.chk.xr small{color:var(--mut);font-size:13px}.xfoot{position:sticky;bottom:0;background:var(--bg);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;margin-top:20px;border-top:1.5px solid var(--line)}.xfoot .count{margin:0}#expv .chips{display:flex;flex-wrap:wrap;gap:8px}
+.xfmt{display:flex;gap:22px;flex-wrap:wrap}.xsec{margin-top:26px}.xsec .sh{justify-content:space-between;flex-wrap:wrap}.xall{font-size:14px;color:var(--mut)}.xgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.pair2{display:flex;align-items:center;gap:8px;margin-top:6px}.pair2 input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.pair2 span{color:var(--mut);font-size:14px}.chk.xr input{border-radius:50%}.chk.xr span{display:grid}.chk.xr small{color:var(--mut);font-size:13px}.xfoot{position:sticky;bottom:0;background:var(--bg);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;margin-top:20px;border-top:1.5px solid var(--line)}.xfoot .count{margin:0}#expv .chips{display:flex;flex-wrap:wrap;gap:8px}
 #bkm input:not([type=checkbox]){display:block;width:100%;margin:8px 0;font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}#bkm[hidden],#bklinks[hidden],#bkdlg [hidden]{display:none!important}
 .priezw{position:relative}.dupl{position:absolute;left:0;right:0;top:100%;z-index:60;margin-top:4px;background:var(--bg);border:1.5px solid var(--tox);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:50vh;overflow:auto;color:var(--ink)}.dupl[hidden]{display:none}.duph{margin:0;padding:10px 14px 6px;font-size:12.5px;color:var(--mut)}.dupl button{display:grid;width:100%;text-align:left;font:inherit;font-size:15px;background:none;border:0;border-top:1px solid var(--line);padding:10px 14px;color:var(--ink);cursor:pointer}.dupl button small{font-size:12.5px;color:var(--mut)}.dupl button:hover,.dupl button:focus{background:var(--line)}
 .limgw{display:flex;align-items:center;gap:12px;margin-top:10px}.limgw img{width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}.limgw span{font-size:14px;display:grid}.limgw small{color:var(--mut);font-size:12px}.limgw.big{display:block}.limgw.big img{width:100%;height:auto;max-height:70vh;object-fit:contain;cursor:zoom-out}.limgw.big span{display:none}
@@ -1096,10 +1096,10 @@ $('gpback').onclick=()=>{$('gpop').hidden=true;gSel=null};
 $('gpdel').onclick=()=>{const r=gRow();if(r&&gSel){r.ar=r.ar.filter(a=>a.id!==gSel);save()}$('gpop').hidden=true;gSel=null;renderStim();tables();applyLock();toast('Šípka je vymazaná.')};
 $('gadd').onclick=()=>{gAdd=!gAdd;gDraw=null;$('gpop').hidden=true;renderG()};
 /* ---- Export dát (CSV) for statistics: filter records, three levels of detail ---- */
-const XS={lvl:'rec',name:false};
+const XS={lvl:'rec',name:false,fmt:'csv'};
 const exDn=(f,k,n)=>n===INE?((f[k+'_inename']||'').trim()||'Iný'):n;
 const exUpm=riedU;
-function exRec(c,r){const f=r.f||{},P=f.prods||{},out={c,r,f,bat:[],pts:[],used:{tox:new Set(),fil:new Set()}};
+function exRec(c,r){const f=r.f||{},P=f.prods||{},out={c,r,f,bat:[],pts:[],sm:[],used:{tox:new Set(),fil:new Set(),stim:new Set()}};
  const bOf=(k,n,bid)=>{const a=(P[k]&&P[k][n])||[];return a.find(x=>x.id===bid)||a[0]||null};
  for(const k of ['tox','fil'])for(const n in (P[k]||{})){const nm=exDn(f,k,n);out.used[k].add(nm);(P[k][n]||[]).forEach((b,i)=>out.bat.push({k,n,nm,b,i}))}
  const pmap={};TOX.forEach(z=>z.p.forEach((q,i)=>{pmap[q[2]||z.n+'_'+i]={zn:z.z,zl:z.m||'',x:q[0]}}));(r.xp||[]).forEach(q=>{const z=TOX.find(t=>t.n===q.z)||{};pmap[q.id]={zn:(z.z||'Iné')+' (doplnený bod)',zl:z.m||'',x:q.x}});
@@ -1108,30 +1108,38 @@ function exRec(c,r){const f=r.f||{},P=f.prods||{},out={c,r,f,bat:[],pts:[],used:
  const rmap={};FIL.forEach(z=>{if(z.id==='ine')return;z.g.forEach((g,i)=>{rmap[z.id+'_'+i]={zn:z.z,zl:z.l||'',x:shapeX(g)}})});(r.xr||[]).forEach(q=>{rmap[q.id]={zn:'Iné',zl:'',x:q.x}});
  for(const id in (r.rg||{})){const v=r.rg[id];if(!v||!v.p)continue;const q=rmap[id]||{zn:'?',zl:'',x:CX};const B=bOf('fil',v.p,v.bid);const nm=exDn(f,'fil',v.p);out.used.fil.add(nm);
   out.pts.push({k:'fil',n:v.p,nm,lot:B&&B.lot||'',bi:((P.fil&&P.fil[v.p])||[]).indexOf(B),zone:q.zn,lat:q.zl,side:SIDE[sideOf(q.x)],ml:v.ml==null?null:+v.ml,u:null,id})}
- out.type=out.used.tox.size&&out.used.fil.size?'komb':out.used.tox.size?'tox':out.used.fil.size?'fil':'none';
+ for(const x of (r.sm||[])){if(!x||!x.p)continue;const nm=smName(x);out.used.stim.add(nm);
+  const o=x.p!==INE&&stS(x.p)&&stS(x.p).m?'na tvári'+((x.ar||[]).length?' ('+nArr(x.ar.length)+')':''):(x.o||'');
+  out.sm.push({k:'stim',n:x.p,nm,a:x.a===''||x.a==null?null:num(x.a),v:x.v===''||x.v==null?null:num(x.v),t:x.t||'',h:x.h||'',o})}
+ out.type=out.used.tox.size&&out.used.fil.size?'komb':out.used.tox.size?'tox':out.used.fil.size?'fil':out.used.stim.size?'stim':'none';
  return out}
 const exAll=()=>{const L=[];for(const c of db.clients)for(const r of (c.recs||[]))L.push(exRec(c,r));return L};
-function exOpts(L){const pr=new Set(db.prac),t=db.set.tox.map(x=>x.n),fl=db.set.fil.map(x=>x.n);let noPr=false;
- for(const d of L){if(d.f.p_prac)pr.add(d.f.p_prac);else noPr=true;d.used.tox.forEach(n=>{if(!t.includes(n))t.push(n)});d.used.fil.forEach(n=>{if(!fl.includes(n))fl.push(n)})}
- return {prac:[...pr],noPr,tox:t,fil:fl}}
+function exOpts(L){const pr=new Set(db.prac),t=db.set.tox.map(x=>x.n),fl=db.set.fil.map(x=>x.n),sm=(db.set.stim||[]).map(x=>x.n);let noPr=false;
+ for(const d of L){if(d.f.p_prac)pr.add(d.f.p_prac);else noPr=true;d.used.tox.forEach(n=>{if(!t.includes(n))t.push(n)});d.used.fil.forEach(n=>{if(!fl.includes(n))fl.push(n)});d.used.stim.forEach(n=>{if(!sm.includes(n))sm.push(n)})}
+ return {prac:[...pr],noPr,tox:t,fil:fl,stim:sm}}
 function renderExp(){const L=exAll(),O=exOpts(L);const ch=(g,v,l,on=true)=>`<label class="chk"><input type="checkbox" data-g="${g}" value="${esc(v)}"${on?' checked':''}> ${esc(l)}</label>`;
  const grp=(g,h,items,note)=>`<div class="sec xsec"><div class="sh"><h3>${h}</h3><span class="xall"><button type="button" class="lklink" data-all="${g}">Všetky</button> · <button type="button" class="lklink" data-none="${g}">Žiadne</button></span></div>${note?`<p class="note">${note}</p>`:''}<div class="chips">${items}</div></div>`;
  const rng=(k,l,type,ph)=>`<div class="f">${l}<div class="pair2"><input type="${type}" data-r="${k}_od" placeholder="${ph?ph[0]:'od'}" aria-label="${l} od"${type==='text'?' inputmode="numeric"':''}><span>až</span><input type="${type}" data-r="${k}_do" placeholder="${ph?ph[1]:'do'}" aria-label="${l} do"${type==='text'?' inputmode="numeric"':''}></div></div>`;
- $('expbody').innerHTML=`<p class="note">Export obsahuje len uložené záznamy. Zaškrtnite, čo sa má zahrnúť, prázdne pole „od – do“ znamená bez obmedzenia. Súbor CSV sa otvorí v Exceli, Google Tabuľkách aj v štatistických programoch.</p>
+ $('expbody').innerHTML=`<p class="note">Export obsahuje len uložené záznamy. Zaškrtnite, čo sa má zahrnúť, prázdne pole „od – do“ znamená bez obmedzenia. Súbor CSV sa otvorí v Exceli, Google Tabuľkách aj v štatistických programoch, PDF je prehľad na tlač alebo do archívu.</p>
  <div class="sec xsec"><div class="sh"><h3>Rozsah</h3></div><div class="xgrid">${rng('id','ID klienta','text',['od','do'])}${rng('dat','Dátum ošetrenia','date')}${rng('rok','Rok narodenia','text',['rrrr','rrrr'])}</div></div>
  ${grp('prac','Pracoviská',O.prac.map(p=>ch('prac',p,p)).join('')+(O.noPr?ch('prac','','bez pracoviska'):''))}
- ${grp('typ','Typ ošetrenia',ch('typ','tox','Len toxín')+ch('typ','fil','Len výplň')+ch('typ','komb','Kombinované (toxín aj výplň)')+ch('typ','none','Bez prípravku',false))}
+ ${grp('typ','Typ ošetrenia',ch('typ','tox','Len toxín')+ch('typ','fil','Len výplň')+ch('typ','komb','Kombinované (toxín aj výplň)')+ch('typ','stim','Len stimulátor')+ch('typ','none','Bez prípravku',false))}
  ${grp('tox','Toxíny',O.tox.map(n=>ch('tox',n,n)).join('')||'<p class="note">Zatiaľ žiadne.</p>','Záznam sa zahrnie, ak obsahuje aspoň jeden zaškrtnutý prípravok. Do súčtov a riadkov idú len zaškrtnuté prípravky.')}
  ${grp('fil','Výplne',O.fil.map(n=>ch('fil',n,n)).join('')||'<p class="note">Zatiaľ žiadne.</p>')}
+ ${grp('stim','Stimulátory',O.stim.map(n=>ch('stim',n,n)).join('')||'<p class="note">Zatiaľ žiadne.</p>','Pri stimulátoroch sa sčítava počet ampúl.')}
  <div class="sec xsec"><div class="sh"><h3>Podoba súboru</h3></div>
-  <label class="chk xr"><input type="radio" name="xlvl" value="rec"${XS.lvl==='rec'?' checked':''}> <span><b>Jeden riadok = jedno ošetrenie</b><small>dátum, pracovisko, typ, súčty jednotiek a ml, stĺpec pre každý prípravok</small></span></label>
-  <label class="chk xr"><input type="radio" name="xlvl" value="prod"${XS.lvl==='prod'?' checked':''}> <span><b>Jeden riadok = prípravok a šarža v ošetrení</b><small>šarža, expirácia, riedenie, počet vpichov, ml a jednotky</small></span></label>
-  <label class="chk xr"><input type="radio" name="xlvl" value="pt"${XS.lvl==='pt'?' checked':''}> <span><b>Jeden riadok = jeden vpich alebo oblasť</b><small>zóna, strana, prípravok, šarža, ml a jednotky (najpodrobnejšie)</small></span></label>
+  <div class="xfmt" role="radiogroup" aria-label="Formát súboru"><label class="chk"><input type="radio" name="xfmt" value="csv"${XS.fmt==='csv'?' checked':''}> <b>CSV</b> (tabuľka pre Excel a štatistiku)</label><label class="chk"><input type="radio" name="xfmt" value="pdf"${XS.fmt==='pdf'?' checked':''}> <b>PDF</b> (prehľad na tlač)</label></div>
+  <p class="note" id="xpdfnote"${XS.fmt==='pdf'?'':' hidden'}>PDF obsahuje v záhlaví obdobie a pracoviská, prehľadovú tabuľku (toxíny v jednotkách s prepočtom na Botox, výplne v ml, stimulátory v ampulách, len použité prípravky) a pod ňou výpis, jeden riadok = jedno ošetrenie.</p>
+  <div id="xlvls"${XS.fmt==='pdf'?' hidden':''}>
+  <label class="chk xr"><input type="radio" name="xlvl" value="rec"${XS.lvl==='rec'?' checked':''}> <span><b>Jeden riadok = jedno ošetrenie</b><small>dátum, pracovisko, typ, súčty jednotiek, ml a ampúl, stĺpec pre každý prípravok</small></span></label>
+  <label class="chk xr"><input type="radio" name="xlvl" value="prod"${XS.lvl==='prod'?' checked':''}> <span><b>Jeden riadok = prípravok a šarža v ošetrení</b><small>šarža, expirácia, riedenie, počet vpichov, ml, jednotky a ampuly</small></span></label>
+  <label class="chk xr"><input type="radio" name="xlvl" value="pt"${XS.lvl==='pt'?' checked':''}> <span><b>Jeden riadok = jeden vpich alebo oblasť</b><small>zóna, strana, prípravok, šarža, ml, jednotky, pri stimulátore oblasť a ampuly (najpodrobnejšie)</small></span></label>
+  </div>
   <label class="chk"><input type="checkbox" data-x="name"${XS.name?' checked':''}> Pridať priezvisko klienta (inak len ID, vhodnejšie pre štatistiku a GDPR)</label></div>
  <div class="xfoot"><p id="excount" class="count" aria-live="polite"></p><span class="acts"><button type="button" class="btn" id="exshare">Odoslať (e-mail, WhatsApp…)</button><button type="button" class="btn pri" id="exgo">Uložiť do zariadenia</button></span></div>`;
  exCount()}
 function exFilter(){const B=$('expbody'),gv=g=>[...B.querySelectorAll(`input[data-g="${g}"]`)].filter(i=>i.checked).map(i=>i.value),rv=k=>(B.querySelector(`[data-r="${k}"]`)||{}).value||'';
- const F={prac:new Set(gv('prac')),typ:new Set(gv('typ')),tox:new Set(gv('tox')),fil:new Set(gv('fil'))};
+ const F={prac:new Set(gv('prac')),typ:new Set(gv('typ')),tox:new Set(gv('tox')),fil:new Set(gv('fil')),stim:new Set(gv('stim'))};
  const n=(v)=>v.trim()===''?null:+v.replace(/^0+(?=\d)/,'');const idA=n(rv('id_od')),idB=n(rv('id_do')),rA=n(rv('rok_od')),rB=n(rv('rok_do')),dA=rv('dat_od'),dB=rv('dat_do');
  const L=exAll().filter(d=>{const id=+d.c.id,rok=+d.c.rok||null,dt=d.f.p_datum||'';
   if(idA!=null&&id<idA||idB!=null&&id>idB)return false;
@@ -1140,39 +1148,125 @@ function exFilter(){const B=$('expbody'),gv=g=>[...B.querySelectorAll(`input[dat
   if(!F.prac.has(d.f.p_prac||''))return false;
   if(!F.typ.has(d.type))return false;
   if(d.type==='none')return true;
-  return [...d.used.tox].some(x=>F.tox.has(x))||[...d.used.fil].some(x=>F.fil.has(x))});
- return {L,F}}
+  return [...d.used.tox].some(x=>F.tox.has(x))||[...d.used.fil].some(x=>F.fil.has(x))||[...d.used.stim].some(x=>F.stim.has(x))});
+ L.sort((a,b)=>(a.f.p_datum||'').localeCompare(b.f.p_datum||'')||(+a.c.id-+b.c.id)||(a.r.n-b.r.n));
+ return {L,F,R:{idA,idB,rA,rB,dA,dB}}}
 function exCount(){const {L}=exFilter();const k=new Set(L.map(d=>d.c.id)).size;const w=(n,a,b,c)=>n===1?a:n>=2&&n<=4?b:c;
  $('excount').textContent=`Vybrané: ${L.length} ${w(L.length,'ošetrenie','ošetrenia','ošetrení')} u ${k} ${w(k,'klienta','klientov','klientov')}`;$('exgo').disabled=!L.length}
 const csvN=v=>v==null||v===''||isNaN(v)?'':String(Math.round(v*10000)/10000).replace('.',',');
 const csvQ=v=>{const s=String(v==null?'':v);return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 function exBuild(){const {L,F}=exFilter(),lvl=XS.lvl,nm=XS.name;const ok=(k,n)=>F[k].has(n);
  const age=d=>{const y=+(d.f.p_datum||'').slice(0,4),r=+d.c.rok;return y&&r?y-r:''};
- const typL={tox:'toxín',fil:'výplň',komb:'kombinované',none:'bez prípravku'};
+ const typL={tox:'toxín',fil:'výplň',komb:'kombinované',stim:'stimulátor',none:'bez prípravku'};
  const base=d=>[d.c.id,...(nm?[d.c.priez||'']:[]),d.c.rok||'',age(d),d.r.n,d.f.p_datum||'',d.f.p_prac||'',typL[d.type]];
  const bh=['id_klienta',...(nm?['priezvisko']:[]),'rok_narodenia','vek_pri_osetreni','cislo_zaznamu','datum_osetrenia','pracovisko','typ_osetrenia'];
  const rows=[];let head;
- if(lvl==='rec'){const tN=[],fN=[];for(const d of L){d.used.tox.forEach(n=>{if(ok('tox',n)&&!tN.includes(n))tN.push(n)});d.used.fil.forEach(n=>{if(ok('fil',n)&&!fN.includes(n))fN.push(n)})}
-  head=[...bh,'toxiny','vyplne','toxin_jednotky_spolu','toxin_ml_spolu','toxin_pocet_vpichov','vypln_ml_spolu','vypln_pocet_oblasti','toxin_ine_rucne_jednotky',...tN.map(n=>'j_'+n),...fN.map(n=>'ml_'+n)];
-  for(const d of L){const P=d.pts.filter(p=>ok(p.k,p.nm)),T=P.filter(p=>p.k==='tox'),Fi=P.filter(p=>p.k==='fil');const s=(a,f)=>a.reduce((x,p)=>x+(p[f]||0),0);
-   rows.push([...base(d),[...d.used.tox].filter(n=>ok('tox',n)).join(', '),[...d.used.fil].filter(n=>ok('fil',n)).join(', '),csvN(s(T,'u')),csvN(s(T,'ml')),T.length,csvN(s(Fi,'ml')),Fi.length,csvN(num(d.f.tu8)||null),
-    ...tN.map(n=>csvN(s(T.filter(p=>p.nm===n),'u')||(d.used.tox.has(n)?0:null))),...fN.map(n=>csvN(s(Fi.filter(p=>p.nm===n),'ml')||(d.used.fil.has(n)?0:null)))])}}
- else if(lvl==='prod'){head=[...bh,'kategoria','pripravok','sarza','expiracia','riedenie','jednotky_na_ml','pocet_vpichov_alebo_oblasti','ml_spolu','jednotky_spolu'];
-  for(const d of L)for(const x of d.bat){if(!ok(x.k,x.nm))continue;const P=d.pts.filter(p=>p.k===x.k&&p.n===x.n&&p.bi===x.i);const upm=x.k==='tox'?exUpm(x.b.ried):null;
-   rows.push([...base(d),x.k==='tox'?'toxín':'výplň',x.nm,x.b.lot||'',x.b.exp||'',x.b.ried||'',csvN(upm),P.length,csvN(P.reduce((a,p)=>a+(p.ml||0),0)),x.k==='tox'?csvN(P.reduce((a,p)=>a+(p.u||0),0)):''])}}
- else{head=[...bh,'kategoria','pripravok','sarza','zona','zona_latinsky','strana_klienta','ml','jednotky','bod'];
-  for(const d of L)for(const p of d.pts){if(!ok(p.k,p.nm))continue;rows.push([...base(d),p.k==='tox'?'toxín':'výplň',p.nm,p.lot,p.zone,p.lat,p.side,csvN(p.ml),csvN(p.u),p.id])}}
+ if(lvl==='rec'){const tN=[],fN=[],sN=[];for(const d of L){d.used.tox.forEach(n=>{if(ok('tox',n)&&!tN.includes(n))tN.push(n)});d.used.fil.forEach(n=>{if(ok('fil',n)&&!fN.includes(n))fN.push(n)});d.used.stim.forEach(n=>{if(ok('stim',n)&&!sN.includes(n))sN.push(n)})}
+  head=[...bh,'toxiny','vyplne','stimulatory','toxin_jednotky_spolu','toxin_ml_spolu','toxin_pocet_vpichov','vypln_ml_spolu','vypln_pocet_oblasti','stimulator_ampule_spolu','toxin_ine_rucne_jednotky',...tN.map(n=>'j_'+n),...fN.map(n=>'ml_'+n),...sN.map(n=>'amp_'+n)];
+  for(const d of L){const P=d.pts.filter(p=>ok(p.k,p.nm)),T=P.filter(p=>p.k==='tox'),Fi=P.filter(p=>p.k==='fil'),S=d.sm.filter(x=>ok('stim',x.nm));const s=(a,f)=>a.reduce((x,p)=>x+(p[f]||0),0);
+   rows.push([...base(d),[...d.used.tox].filter(n=>ok('tox',n)).join(', '),[...d.used.fil].filter(n=>ok('fil',n)).join(', '),[...d.used.stim].filter(n=>ok('stim',n)).join(', '),csvN(s(T,'u')),csvN(s(T,'ml')),T.length,csvN(s(Fi,'ml')),Fi.length,csvN(S.length?s(S,'a'):null),csvN(num(d.f.tu8)||null),
+    ...tN.map(n=>csvN(s(T.filter(p=>p.nm===n),'u')||(d.used.tox.has(n)?0:null))),...fN.map(n=>csvN(s(Fi.filter(p=>p.nm===n),'ml')||(d.used.fil.has(n)?0:null))),...sN.map(n=>csvN(s(S.filter(p=>p.nm===n),'a')||(d.used.stim.has(n)?0:null)))])}}
+ else if(lvl==='prod'){head=[...bh,'kategoria','pripravok','sarza','expiracia','riedenie','jednotky_na_ml','pocet_vpichov_alebo_oblasti','ml_spolu','jednotky_spolu','ampule'];
+  for(const d of L){for(const x of d.bat){if(!ok(x.k,x.nm))continue;const P=d.pts.filter(p=>p.k===x.k&&p.n===x.n&&p.bi===x.i);const upm=x.k==='tox'?exUpm(x.b.ried):null;
+   rows.push([...base(d),x.k==='tox'?'toxín':'výplň',x.nm,x.b.lot||'',x.b.exp||'',x.b.ried||'',csvN(upm),P.length,csvN(P.reduce((a,p)=>a+(p.ml||0),0)),x.k==='tox'?csvN(P.reduce((a,p)=>a+(p.u||0),0)):'',''])}
+   for(const x of d.sm){if(!ok('stim',x.nm))continue;rows.push([...base(d),'stimulátor',x.nm,'','','','','',csvN(x.v),'',csvN(x.a)])}}}
+ else{head=[...bh,'kategoria','pripravok','sarza','zona','zona_latinsky','strana_klienta','ml','jednotky','bod','ampule','technika','hlbka'];
+  for(const d of L){for(const p of d.pts){if(!ok(p.k,p.nm))continue;rows.push([...base(d),p.k==='tox'?'toxín':'výplň',p.nm,p.lot,p.zone,p.lat,p.side,csvN(p.ml),csvN(p.u),p.id,'','',''])}
+   for(const x of d.sm){if(!ok('stim',x.nm))continue;rows.push([...base(d),'stimulátor',x.nm,'',x.o,'','',csvN(x.v),'','',csvN(x.a),x.t,x.h])}}}
  return {csv:'﻿'+[head,...rows].map(r=>r.map(csvQ).join(';')).join('\r\n')+'\r\n',n:rows.length}}
 $('m_exp').onclick=()=>{menu.hidden=true;delMode=false;showView('exp')};
 $('exphome').onclick=()=>showView('home');
 $('expv').addEventListener('click',e=>{const a=e.target.closest('[data-all],[data-none]');if(!a)return;const g=a.dataset.all||a.dataset.none;$('expbody').querySelectorAll(`input[data-g="${g}"]`).forEach(i=>i.checked=!!a.dataset.all);exCount()});
-$('expv').addEventListener('change',e=>{const t=e.target;if(t.name==='xlvl')XS.lvl=t.value;if(t.dataset.x==='name')XS.name=t.checked;exCount()});
+$('expv').addEventListener('change',e=>{const t=e.target;if(t.name==='xlvl')XS.lvl=t.value;if(t.name==='xfmt'){XS.fmt=t.value;$('xlvls').hidden=XS.fmt==='pdf';$('xpdfnote').hidden=XS.fmt!=='pdf'}if(t.dataset.x==='name')XS.name=t.checked;exCount()});
 $('expv').addEventListener('input',e=>{if(e.target.dataset.r)exCount()});
-$('expv').addEventListener('click',async e=>{const sh=e.target.id==='exshare';if(e.target.id!=='exgo'&&!sh)return;const {csv,n}=exBuild();if(!n){toast('Pre zvolený filter nie sú žiadne riadky.');return}
- const lv={rec:'osetrenia',prod:'pripravky',pt:'vpichy'}[XS.lvl],name=`FaceChart-export-${lv}-${today()}.csv`,blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),file=new File([blob],name,{type:'text/csv'});
+$('expv').addEventListener('click',async e=>{const sh=e.target.id==='exshare';if(e.target.id!=='exgo'&&!sh)return;
+ const pdf=XS.fmt==='pdf';let blob,name,n,unit;
+ if(pdf){const o=exPdf();if(!o.n){toast('Pre zvolený filter nie sú žiadne ošetrenia.');return}n=o.n;unit=n===1?'ošetrenie':n<=4?'ošetrenia':'ošetrení';blob=new Blob([o.pdf],{type:'application/pdf'});name=`FaceChart-prehlad-${today()}.pdf`}
+ else{const o=exBuild();n=o.n;if(!n){toast('Pre zvolený filter nie sú žiadne riadky.');return}unit='riadkov';blob=new Blob([o.csv],{type:'text/csv;charset=utf-8'});const lv={rec:'osetrenia',prod:'pripravky',pt:'vpichy'}[XS.lvl];name=`FaceChart-export-${lv}-${today()}.csv`}
+ const file=new File([blob],name,{type:blob.type.split(';')[0]});
  let how='';if(sh&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'FaceChart export'});how='share'}catch(err){if(err.name==='AbortError')return}}
- if(!how){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();how='file'}
- toast(`${how==='share'?'Export je odoslaný do vybranej aplikácie':'Export je uložený v tomto zariadení (priečinok Stiahnuté súbory)'} (${n} riadkov). Súbor nie je šifrovaný, narábajte s ním opatrne.`)});
+ if(!how){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);how='file'}
+ toast(`${how==='share'?'Export je odoslaný do vybranej aplikácie':'Export je uložený v tomto zariadení (priečinok Stiahnuté súbory)'} (${n} ${unit}). Súbor nie je šifrovaný, narábajte s ním opatrne.`)});
+/* ---- Export PDF: overview table + one row per treatment. Own tiny PDF writer (A4, Helvetica, no library, works offline).
+   Slovak letters outside WinAnsi (č ď ľ ĺ ň ŕ ť …) get free codes 1–30 via /Differences, so the standard font shows them. ---- */
+const PDFX='ČčĎďĽľĹĺŇňŔŕŤťĚěŘřŮůŐőŰűŁłŚśŹź',PDFXG=['Ccaron','ccaron','Dcaron','dcaron','Lcaron','lcaron','Lacute','lacute','Ncaron','ncaron','Racute','racute','Tcaron','tcaron','Ecaron','ecaron','Rcaron','rcaron','Uring','uring','Ohungarumlaut','ohungarumlaut','Uhungarumlaut','uhungarumlaut','Lslash','lslash','Sacute','sacute','Zacute','zacute'];
+const PDFW={'€':128,'‚':130,'„':132,'…':133,'Š':138,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'š':154,'œ':156,'ž':158,'Ÿ':159,'≈':126,' ':32,' ':32};
+const pdfStr=t=>{let o='(';for(const ch of String(t)){const c=ch.codePointAt(0),x=PDFX.indexOf(ch);let b=x>=0?x+1:c>=32&&c<127?c:c>=160&&c<=255?c:PDFW[ch]!=null?PDFW[ch]:63;
+ o+=b===40||b===41||b===92?'\\'+ch:b>=32&&b<127?String.fromCharCode(b):'\\'+b.toString(8).padStart(3,'0')}return o+')'};
+let pdfCtx=null;
+const pdfW=(t,sz,b)=>{try{if(!pdfCtx)pdfCtx=document.createElement('canvas').getContext('2d');pdfCtx.font=`${b?'bold ':''}100px Helvetica, Arial, "Liberation Sans", sans-serif`;return pdfCtx.measureText(String(t).replace(/[≈]/g,'~')).width*sz/100*1.02}catch(e){return String(t).length*sz*.55}};
+function pdfWrap(t,w,sz,b){const out=[];for(const para of String(t==null?'':t).split('\n')){let line='';for(let word of para.split(' ')){
+  while(pdfW(word,sz,b)>w&&word.length>1){let k=word.length;while(k>1&&pdfW((line?line+' ':'')+word.slice(0,k),sz,b)>w)k--;if(k<=1&&line){out.push(line);line='';continue}out.push((line?line+' ':'')+word.slice(0,k));line='';word=word.slice(k)}
+  const tr=line?line+' '+word:word;if(pdfW(tr,sz,b)<=w)line=tr;else{out.push(line);line=word}}out.push(line)}return out}
+function pdfMake(){const PW=595.28,PH=841.89,M=36,pages=[];let ops,y;
+ const np=()=>{ops=[];pages.push(ops);y=M};np();
+ const T=(x,yy,t,sz,b,col)=>{ops.push(`BT /${b?'F2':'F1'} ${sz} Tf ${col||'0 0 0'} rg ${x.toFixed(2)} ${(PH-yy).toFixed(2)} Td ${pdfStr(t)} Tj ET`)};
+ const R=(x,yy,w,h,fill)=>ops.push(`${fill} rg ${x.toFixed(2)} ${(PH-yy-h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`);
+ const Ln=(x1,y1,x2,y2,c,lw)=>ops.push(`${c||'0.6 0.6 0.6'} RG ${lw||.5} w ${x1.toFixed(2)} ${(PH-y1).toFixed(2)} m ${x2.toFixed(2)} ${(PH-y2).toFixed(2)} l S`);
+ const api={PW,PH,M,CW:PW-2*M,get y(){return y},set y(v){y=v},np,T,R,Ln,
+  para(t,sz,b,col,gap){for(const l of pdfWrap(t,PW-2*M,sz,b)){if(y+sz*1.3>PH-M-14)np();T(M,y+sz,l,sz,b,col);y+=sz*1.3}y+=gap||0},
+  /* rows: [{c:[cells],b:bold,fill:'r g b',hd:header}], widths in pt, align: 'l'|'r' per column; header row repeats on a new page */
+  table(cols,rows,o={}){const sz=o.sz||9,lh=sz*1.25,pad=4,X=[M];cols.forEach((c,i)=>X.push(X[i]+c.w));const tw=X[X.length-1]-M,hdr=rows.find(r=>r.hd);
+   const draw=r=>{const L=r.c.map((t,i)=>pdfWrap(t,cols[i].w-2*pad,sz,r.b||r.hd)),h=Math.max(...L.map(l=>l.length))*lh+2*pad;
+    if(y+h>PH-M-14){np();if(hdr&&r!==hdr)draw(hdr)}
+    if(r.fill)R(M,y,tw,h,r.fill);
+    L.forEach((ls,i)=>ls.forEach((l,j)=>{const x=cols[i].a==='r'?X[i+1]-pad-pdfW(l,sz,r.b||r.hd):X[i]+pad;T(x,y+pad+sz*.85+j*lh,l,sz,r.b||r.hd,r.col)}));
+    Ln(M,y+h,M+tw,y+h,r.hd||r.line?'0.25 0.25 0.25':'0.75 0.75 0.75',r.hd||r.line?.8:.4);y+=h};
+   if(hdr)Ln(M,y,M+tw,y,'0.25 0.25 0.25',.8);rows.forEach(draw)},
+  out(foot){const objs=[];const add=s=>{objs.push(s);return objs.length};
+   const diff='/Differences [1 '+PDFXG.map(g=>'/'+g).join(' ')+']';
+   const f1=add(`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding << /Type /Encoding /BaseEncoding /WinAnsiEncoding ${diff} >> >>`),f2=add(`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding << /Type /Encoding /BaseEncoding /WinAnsiEncoding ${diff} >> >>`);
+   const pagesId=objs.length+1;add('');const kids=[];
+   pages.forEach((o,i)=>{const fo=`BT /F1 7.5 Tf 0.45 0.45 0.45 rg ${M} ${(M-14).toFixed(2)} Td ${pdfStr(foot)} Tj ET BT /F1 7.5 Tf 0.45 0.45 0.45 rg ${(PW-M-pdfW(`strana ${i+1} / ${pages.length}`,7.5)).toFixed(2)} ${(M-14).toFixed(2)} Td ${pdfStr(`strana ${i+1} / ${pages.length}`)} Tj ET`;
+    const body=[...o,fo].join('\n'),cs=add(`<< /Length ${body.length} >>\nstream\n${body}\nendstream`);
+    kids.push(add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${cs} 0 R >>`))});
+   objs[pagesId-1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
+   const cat=add(`<< /Type /Catalog /Pages ${pagesId} 0 R >>`),info=add(`<< /Producer (FaceChart) /Title (FaceChart - prehlad osetreni) >>`);
+   let s='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const off=[];objs.forEach((o,i)=>{off.push(s.length);s+=`${i+1} 0 obj\n${o}\nendobj\n`});
+   const xr=s.length;s+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n${off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R /Info ${info} 0 R >>\nstartxref\n${xr}\n%%EOF\n`;
+   const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u}};
+ return api}
+const skD=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?`${+m[3]}. ${+m[2]}. ${m[1]}`:(d||'')};
+const nAmp=v=>{const w=Number.isInteger(v)?(v===1?'ampula':v>=2&&v<=4?'ampuly':'ampúl'):'ampuly';return `${fmt(v)} ${w}`};
+function exPdf(){const {L,F,R}=exFilter();if(!L.length)return {n:0};const ok=(k,n)=>F[k].has(n),wN=XS.name;
+ const eqX=(d,n)=>{const s=db.set.tox.find(x=>x.n===n);return s&&+s.eq>0?+s.eq:(/dysport|azzalure/i.test(exDn(d.f,'tox',n))?3:1)};
+ const TX=new Map(),FX=new Map(),SX=new Map();let man=0;
+ const rows=L.map(d=>{const tc=new Map(),fc=new Map(),sc=new Map();
+  for(const p of d.pts){if(!ok(p.k,p.nm))continue;if(p.k==='tox'){const a=tc.get(p.nm)||{u:0,ml:0,miss:0,eq:eqX(d,p.n)};a.ml+=p.ml||0;if(p.u!=null)a.u+=p.u;else if(p.ml)a.miss++;tc.set(p.nm,a)}else fc.set(p.nm,(fc.get(p.nm)||0)+(p.ml||0))}
+  for(const x of d.sm)if(ok('stim',x.nm))sc.set(x.nm,(sc.get(x.nm)||0)+(x.a||0));
+  const t8=num(d.f.tu8);man+=t8;
+  tc.forEach((a,n)=>{const g=TX.get(n)||{u:0,miss:0,eq:a.eq};g.u+=a.u;g.miss+=a.miss;TX.set(n,g)});fc.forEach((v,n)=>FX.set(n,(FX.get(n)||0)+v));sc.forEach((v,n)=>SX.set(n,(SX.get(n)||0)+v));
+  const NB='\u00a0',tl=[...tc].map(([n,a])=>a.u?`${n} ${f1(a.u)}${NB}j.${a.eq!==1?` (=${NB}${f1(a.u/a.eq)}${NB}j.${NB}Botox)`:''}${a.miss?' + bez riedenia':''}`:`${n} ${fmt(a.ml)}${NB}ml (bez riedenia)`);if(t8)tl.push(`Iné ručne ${fmt(t8)}${NB}j.${d.f.t_ine?' ('+d.f.t_ine+')':''}`);
+  return {d:skD(d.f.p_datum)||'bez dátumu',k:`${d.c.id}${wN&&d.c.priez?' '+d.c.priez:''}`,p:d.f.p_prac||'—',t:tl.join('\n'),f:[...fc].map(([n,v])=>`${n} ${fmt(v)}${NB}ml`).join('\n'),s:[...sc].map(([n,v])=>`${n} ${v?fmt(v)+NB+'amp.':'(počet ampúl nezapísaný)'}`).join('\n')}});
+ const D=pdfMake(),now=new Date(),dates=L.map(d=>d.f.p_datum).filter(Boolean).sort();
+ D.para('FaceChart – prehľad ošetrení',16,1,'0.06 0.1 0.14',4);
+ const per=R.dA||R.dB?(R.dA&&R.dB?`${skD(R.dA)} – ${skD(R.dB)}`:R.dA?`od ${skD(R.dA)}`:`do ${skD(R.dB)}`):`bez obmedzenia${dates.length?` (záznamy z obdobia ${skD(dates[0])} – ${skD(dates[dates.length-1])})`:''}`;
+ const pr=[...F.prac].map(p=>p||'bez pracoviska');
+ const line=(l,v)=>{D.para(`${l}: ${v}`,10,0,'0.15 0.15 0.15',1)};
+ line('Obdobie',per);line(pr.length===1?'Pracovisko':'Pracoviská',pr.join(', ')||'—');
+ const lim=[];if(R.idA!=null||R.idB!=null)lim.push(`ID klienta ${R.idA??'…'} – ${R.idB??'…'}`);if(R.rA!=null||R.rB!=null)lim.push(`rok narodenia ${R.rA??'…'} – ${R.rB??'…'}`);
+ const O=exOpts(exAll());if(O.tox.some(n=>!F.tox.has(n))||O.fil.some(n=>!F.fil.has(n))||O.stim.some(n=>!F.stim.has(n)))lim.push('len zaškrtnuté prípravky');
+ if(lim.length)line('Obmedzenie',lim.join(', '));
+ const kl=new Set(L.map(d=>d.c.id)).size,w=(n,a,b,c)=>n===1?a:n>=2&&n<=4?b:c;
+ line('Počet',`${L.length} ${w(L.length,'ošetrenie','ošetrenia','ošetrení')} u ${kl} ${w(kl,'klienta','klientov','klientov')}`);
+ D.y+=8;D.para('Prehľad použitých prípravkov',12,1,'0.06 0.1 0.14',3);
+ const S=[{c:['Prípravok','Spolu'],hd:1,fill:'0.9 0.92 0.95'}],sec=t=>S.push({c:[t,''],b:1,fill:'0.96 0.97 0.98'});
+ const TL=[...TX].filter(([n,g])=>g.u>0||g.miss>0);
+ if(TL.length||man){sec('Toxíny');let tot=0;TL.sort((a,b)=>(a[1].eq!==1)-(b[1].eq!==1));
+  for(const [n,g] of TL){S.push({c:[`${n} spolu${g.miss?` (${g.miss} ${w(g.miss,'vpich','vpichy','vpichov')} bez riedenia nezapočítané)`:''}`,`${f1(g.u)} j.`]});tot+=g.u/g.eq;
+   if(g.eq!==1)S.push({c:[`${n} – prepočet na Botox (${fmt(g.eq)} : 1)`,`${f1(g.u/g.eq)} j.`]})}
+  if(man)S.push({c:['Iné, ručne zapísané jednotky (bez určenia prípravku, nezapočítané do súčtu)',`${fmt(man)} j.`]});
+  if(TL.length)S.push({c:['Spolu v Botox jednotkách',`${f1(tot)} j.`],b:1,line:1})}
+ const FL=[...FX].filter(([n,v])=>v>0);if(FL.length){sec('Výplne');FL.forEach(([n,v])=>S.push({c:[n,`${fmt(v)} ml`]}))}
+ const SL=[...SX].filter(([n,v])=>v>0);if(SL.length){sec('Stimulátory (počet ampúl)');SL.forEach(([n,v])=>S.push({c:[n,nAmp(v)]}))}
+ if(S.length===1)S.push({c:['Vo vybraných ošetreniach nie sú zapísané žiadne množstvá.','']});
+ D.table([{w:D.CW-130},{w:130,a:'r'}],S,{sz:10});
+ D.y+=16;D.para('Výpis ošetrení (jeden riadok = jedno ošetrenie)',12,1,'0.06 0.1 0.14',3);
+ const multiP=new Set(L.map(d=>d.f.p_prac||'')).size>1,cw=[{w:58,k:'d',h:'Dátum'},{w:wN?92:44,k:'k',h:wN?'Klient (ID, priezvisko)':'ID klienta'},...(multiP?[{w:96,k:'p',h:'Pracovisko'}]:[])];
+ const rest=D.CW-cw.reduce((a,c)=>a+c.w,0);cw.push({w:rest*.42,k:'t',h:'Toxín'},{w:rest*.26,k:'f',h:'Výplň'},{w:rest*.32,k:'s',h:'Stimulátor'});
+ D.table(cw,[{c:cw.map(c=>c.h),hd:1,fill:'0.9 0.92 0.95'},...rows.map(r=>({c:cw.map(c=>r[c.k]||'')}))],{sz:8.5});
+ const pad=n=>String(n).padStart(2,'0');
+ return {pdf:D.out(`FaceChart · vytvorené ${now.getDate()}. ${now.getMonth()+1}. ${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())} · súbor nie je šifrovaný`),n:L.length}}
 
 function bkMode(m){$('bkm').hidden=!m;$('bklinks').hidden=!!m;$('bkdlg').querySelectorAll('.dbtn:not(#bkm .dbtn),#bkmail,label.f,#bkinfo,#bkdlg .dbox>p.note,#bksc').forEach(el=>{if(!el.closest('#bkm'))el.hidden=!!m});$('bkmmsg').textContent='';if(!m){$('bkmfile').value='';$('bkmsec').value='';$('bkmset').checked=false}}
 $('bkmerge').onclick=()=>bkMode(true);$('bkmback').onclick=()=>bkMode(false);
