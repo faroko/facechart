@@ -366,12 +366,13 @@ table.stm td.pn input{min-width:9em}
 .paper .psprod{border-bottom:.5px solid #999;padding-bottom:4px;margin-bottom:5px}
 .paper .psprod p{margin:0;line-height:1.35}
 .paper .psprod p>span{color:#555;display:inline-block;min-width:13mm}
-.paper .psgrid{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
-.paper .psgrid.one{grid-template-columns:62mm 1fr}
-.paper .psgrid.one .pscol{display:contents}
-.paper .psgrid.one h3{grid-column:1/-1}
-.paper .psmap svg{display:block;width:100%;height:78mm}
-.paper .psgrid.one .psmap svg{height:90mm}
+.paper .psgrid{display:flex;flex-direction:column;gap:4mm}
+.paper .psmaps{display:contents}
+.paper .psmap svg{display:block;width:100%;max-width:120mm;height:auto;margin:0 auto}
+.paper .pstab{overflow-x:auto}.paper .pscap{margin:0;font-weight:600}
+.paper .tp,.paper .tp>*{min-width:auto!important}.paper .pssum .tp,.paper .pssumm .tp{flex-wrap:wrap;white-space:normal}
+.paper .prhead{flex-wrap:wrap}.paper .rst td.n:nth-child(2){white-space:normal}
+@media(max-width:700px){.paper{padding:4mm}.paper .prhead span{margin-left:0;text-align:left}.paper .psstim{grid-template-columns:1fr!important}.paper .psstim .psg svg{margin:0 auto}.paper .rst td>b{display:block!important}}
 .paper .psmap .addpt{display:none!important}
 .paper .pst{width:100%;border-collapse:collapse;font-size:8pt;margin-top:3px}
 .paper .pst th{background:#eee!important;color:#000!important;font-weight:600;text-align:left;padding:2px 3px;border-bottom:1px solid #000}
@@ -416,9 +417,10 @@ table.stm td.pn input{min-width:9em}
  #printsheet h3{font-size:10pt;margin:0 0 3px}
  .psprod{border-bottom:.5px solid #999;padding-bottom:4px;margin-bottom:5px}
  .psprod p{margin:0;line-height:1.35}.psprod p>span{color:#555;display:inline-block;min-width:13mm}
- .psgrid{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
- .psgrid.one{grid-template-columns:62mm 1fr}.psgrid.one .pscol{display:contents}.psgrid.one h3{grid-column:1/-1}
- .psmap svg{display:block;width:100%;height:78mm}.psgrid.one .psmap svg{height:90mm}
+ .psgrid{display:block}.psmaps{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}.psgrid.one .psmaps{grid-template-columns:90mm;justify-content:center}
+ .pstw{margin-top:3mm;break-inside:avoid}.pscap{margin:0;font-weight:600;font-size:8.5pt}
+ .tp,.tp>*{min-width:auto!important}.pssum .tp,.pssumm .tp{flex-wrap:wrap;white-space:normal}
+ .psmap svg{display:block;width:100%;height:60mm}.psgrid.one .psmap svg{height:90mm}
  .psmap .addpt{display:none!important}
  .pst{width:100%;border-collapse:collapse;font-size:8pt;margin-top:3px}
  .pst th{background:#eee!important;color:#000!important;font-weight:600;text-align:left;padding:2px 3px;border-bottom:1px solid #000}
@@ -427,7 +429,7 @@ table.stm td.pn input{min-width:9em}
  .pssum{margin:3px 0 0;font-size:8pt;display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:flex-end}.pssum *{font-size:8pt!important}.pssum .tp b{font-weight:700}.pssum .tp i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pcol);margin-right:2px}
  .rst{font-size:8.5pt}.rst th{font-size:7.5pt;padding:1px 4px 2px;color:#555}.rst td{padding:1.5px 4px}.rnote{margin-top:3px!important;font-size:8.5pt}
  .pssumm{border-bottom:.5px solid #999;padding-bottom:3px;margin-bottom:4px}.pssumm p{margin:0;line-height:1.35;display:flex;flex-wrap:wrap;gap:0 9px;align-items:baseline}.pssumm .tp{display:inline-flex;gap:3px;align-items:baseline}.pssumm p>span:first-child{color:#555;display:inline-block;min-width:16mm}.pssumm .tp{font-size:8.5pt}.pssumm .tp b{font-size:8.5pt}.pssumm .tp i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pcol);margin-right:2px}
- .psstim{margin-top:5px;border-top:.5px solid #999;padding-top:4px;break-inside:avoid;display:grid;grid-template-columns:1fr auto;gap:4mm;align-items:start}.psstim p{margin:0;line-height:1.35;font-size:8.5pt}.psstim .psg svg{display:block;width:44mm;height:48mm}.psstim .addpt,.psstim .gpop{display:none!important}
+ .psstim{margin-top:5px;border-top:.5px solid #999;padding-top:4px;break-inside:avoid;display:grid;grid-template-columns:1fr auto;gap:4mm;align-items:start}.psstim p{margin:0;line-height:1.35;font-size:8.5pt}.psstim .psg svg{display:block;width:36mm;height:38mm}.psstim .addpt,.psstim .gpop{display:none!important}
  .psnote{margin-top:5px;border-top:.5px solid #999;padding-top:4px;break-inside:avoid}.psnote p{margin:0;white-space:pre-wrap}
  .psph{margin-top:5px;border-top:.5px solid #999;padding-top:4px}.psph>div{display:flex;flex-wrap:wrap;gap:3mm}
  .psph figure{margin:0;break-inside:avoid;width:44mm}.psph img{width:44mm;height:44mm;object-fit:contain;background:#f4f4f4}.psph figcaption{font-size:7.5pt;color:#444}
@@ -1641,11 +1643,11 @@ function printSheet(){const ps=$('printsheet'),m0=mode,a0=addMode,txt=id=>{const
  const pl=k=>{const P=(st.f.prods||{})[k]||{};return Object.keys(P).filter(n=>(P[n]||[]).length).map(n=>{const nm=n===INE?(st.f[k+'_inename']||'Iný'):n;
   return `<b style="color:${colOf(k,n)}">${esc(nm)}</b> `+P[n].map(b=>[b.lot?'šarža '+esc(b.lot):'šarža ?',b.exp?'exp. '+esc(b.exp):'',b.ried&&b.ried!=='neriedené'?esc(b.ried):''].filter(Boolean).join(', ')).join('; ')}).join(' &nbsp;|&nbsp; ')};
  const pt=pl('tox'),pf=pl('fil');
- const col=(k,l,rows)=>`<div class="pscol ${k}"><h3>${l}</h3>${mapOf(k)}${tab(k,rows)}</div>`;
  const rr=recRows(st),nt=txt('pozn');let body=rr.length||nt?`<div class="pssumm">${rsumHtml(rr,nt,false)}</div>`:'';
  if(pt||pf)body+=`<div class="psprod">${pt?`<p><span>Toxíny:</span> ${pt}</p>`:''}${pf?`<p><span>Výplne:</span> ${pf}</p>`:''}</div>`;
- const cols=[hasT&&col('tox','Botulotoxín',tr),hasF&&col('fil','Výplne',fr)].filter(Boolean);
- body+=`<div class="psgrid${cols.length===1?' one':''}">${cols.join('')}</div>`;
+ /* faces next to each other, tables under them (A4); the on-screen preview stacks face, table, face, table (CSS order) */
+ const K=[hasT&&['tox','Botulotoxín',tr],hasF&&['fil','Výplne',fr]].filter(Boolean);
+ if(K.length)body+=`<div class="psgrid${K.length===1?' one':''}"><div class="psmaps">${K.map(([k,l],i)=>`<div class="pscol ${k}" style="order:${2*i}"><h3>${l}</h3>${mapOf(k)}</div>`).join('')}</div>${K.map(([k,l,rows],i)=>`<div class="pstw ${k}" style="order:${2*i+1}">${K.length>1?`<p class="pscap">${l}</p>`:''}${tab(k,rows)}</div>`).join('')}</div>`;
  const SR=SM();if(SR.length){const g=gRow(),gm=g&&(g.ar||[]).length?`<div class="psg">${gsvg.outerHTML.replace('id="gmap"','')}</div>`:'';
   body+=`<div class="psstim"><div><h3>Stimulátory</h3>${SR.map(r=>{const o=smMap(r)?'na tvári'+((r.ar||[]).length?' ('+nArr(r.ar.length)+')':''):(r.o||'');return `<p><b style="color:${colOf('stim',r.p)}">${esc(smName(r))}</b>: ${esc([r.t,r.h,r.a?r.a+' amp.':'',r.v?r.v+' ml':'',o].filter(Boolean).join(', '))}${r.n?' · '+esc(r.n):''}${r.lot||r.exp?' · '+esc([r.lot?'šarža '+r.lot:'',r.exp?'exp. '+r.exp:''].filter(Boolean).join(', ')):''}</p>`}).join('')}</div>${gm}</div>`}
  const ph=(st.f.photos)||{},pics=[...(ph.pred||[]).map(x=>['Pred',x]),...(ph.po||[]).map(x=>['Po',x])];
