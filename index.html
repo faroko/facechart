@@ -326,6 +326,16 @@ td.sum .pv{font-size:16px}
 .rsum{margin-top:14px;display:grid;gap:4px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}.rsum[hidden]{display:none}
 .rsum p{margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}.rsum p>span:first-child{font-weight:700;min-width:7em}
 .rsum .tp b{font:700 15px Inter,sans-serif}
+.rst{width:100%;border-collapse:collapse;font-size:14px}.rst th{text-align:left;font-weight:600;color:var(--mut);font-size:12.5px;padding:2px 6px 4px;border-bottom:1.5px solid var(--line)}
+.rst td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}.rst .n{text-align:right;white-space:nowrap}.rst td small{color:var(--mut);font-size:12px;margin-right:6px}
+.rst td i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pcol);margin-right:6px}.rst tr.tot td{font-weight:700;border-bottom:0}.rst .na{color:var(--mut)}
+.rst th,.paper .rst th{background:none!important;color:var(--mut)!important;text-transform:none;letter-spacing:0}.rst td b{display:inline!important}.rst td small{display:inline!important;font-style:normal}.rst td i{display:inline-block!important}
+.rst input.dal{width:5.5em;min-height:38px;text-align:right;font-size:15px;padding:4px 6px;border:1.5px solid var(--line);border-radius:8px}
+.rnote{margin:8px 0 0!important;display:block!important;white-space:pre-wrap}.rnote b{margin-right:6px}
+#pview[hidden],#zaznam[hidden]{display:none}
+.pvbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:end;margin:6px 0 14px}.pvbar .f{min-width:16em}.pvbar .note{margin:0 0 8px}
+.paper{background:#fff;color:#000;color-scheme:light;max-width:210mm;margin:0 auto;padding:9mm;border:1px solid #d5dce4;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.12);font-size:9pt;--ink:#101a24;--mut:#5b6878;--line:#d5dce4;--soft:#f3f6fa}
+.smb td{border-top:0!important;padding-top:0!important}.smb .sbl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end}.smb .sbl .f{min-width:9em;flex:1}.smb .cam{border-color:var(--stim);color:var(--stim)}
 .pill.s{background:var(--stim)}
 .stico{display:inline-flex;align-items:center;gap:8px}.stico svg{flex:none}
 .pc.st[aria-pressed=true] svg{color:#fff}
@@ -344,12 +354,61 @@ table.stm td.pn input{min-width:9em}
 .ga line.hit{stroke:transparent;stroke-width:22;cursor:pointer}
 .gpop{position:absolute;display:flex;gap:6px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 6px 20px rgba(0,0,0,.2);transform:translate(-50%,-115%);z-index:3}.gpop[hidden]{display:none}
 .gpop button{display:grid;justify-items:center;gap:2px;font:600 12px Inter,sans-serif;border:0;background:none;color:var(--ink);padding:6px 10px;border-radius:10px;min-width:62px;min-height:52px;cursor:pointer}.gpop button:hover{background:var(--soft)}.gpop button.del{color:#c62828}
-.eqw{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin-top:8px}.eqw input{width:4.5em;min-height:40px}
+.eqw input.prin{width:9em}.eqw small{font-size:13px}
+.eqw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin-top:8px}.eqw input{width:4.5em;min-height:40px}
 .lkpad[hidden],.lkcode[hidden],.lkdots[hidden],.lklink[hidden]{display:none}
+.paper .prhead{display:flex!important;align-items:center;gap:6px;border-bottom:1.5px solid #000;padding-bottom:4px;margin-bottom:5px;font-size:9.5pt}
+.paper .prhead b{font-size:10.5pt}
+.paper .prhead>b{font-size:12pt;margin-right:6px}
+.paper .prhead span{margin-left:auto;text-align:right}
+.paper{display:block!important}
+.paper h3{font-size:10pt;margin:0 0 3px}
+.paper .psprod{border-bottom:.5px solid #999;padding-bottom:4px;margin-bottom:5px}
+.paper .psprod p{margin:0;line-height:1.35}
+.paper .psprod p>span{color:#555;display:inline-block;min-width:13mm}
+.paper .psgrid{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.paper .psgrid.one{grid-template-columns:62mm 1fr}
+.paper .psgrid.one .pscol{display:contents}
+.paper .psgrid.one h3{grid-column:1/-1}
+.paper .psmap svg{display:block;width:100%;height:78mm}
+.paper .psgrid.one .psmap svg{height:90mm}
+.paper .psmap .addpt{display:none!important}
+.paper .pst{width:100%;border-collapse:collapse;font-size:8pt;margin-top:3px}
+.paper .pst th{background:#eee!important;color:#000!important;font-weight:600;text-align:left;padding:2px 3px;border-bottom:1px solid #000}
+.paper .pst td{padding:1.5px 3px;border-bottom:.5px solid #ccc;vertical-align:top}
+.paper .pst tr{break-inside:avoid}
+.paper .pst td small{display:inline!important;font-size:7pt!important;color:#666!important;font-style:italic}
+.paper .pst td b,.paper .pst th{font-size:8pt!important}
+.paper .pst td{font-size:8pt!important}
+.paper .pst .n{text-align:right;white-space:nowrap}
+.paper .pst .pv{display:block}
+.paper .pssum{margin:3px 0 0;font-size:8pt;display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:flex-end}
+.paper .pssum *{font-size:8pt!important}
+.paper .pssum .tp b{font-weight:700}
+.paper .pssum .tp i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pcol);margin-right:2px}
+.paper .pssumm{border-bottom:.5px solid #999;padding-bottom:3px;margin-bottom:4px}
+.paper .pssumm p{margin:0;line-height:1.35;display:flex;flex-wrap:wrap;gap:0 9px;align-items:baseline}
+.paper .pssumm .tp{display:inline-flex;gap:3px;align-items:baseline}
+.paper .pssumm p>span:first-child{color:#555;display:inline-block;min-width:16mm}
+.paper .pssumm .tp{font-size:8.5pt}
+.paper .pssumm .tp b{font-size:8.5pt}
+.paper .pssumm .tp i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pcol);margin-right:2px}
+.paper .psstim{margin-top:5px;border-top:.5px solid #999;padding-top:4px;break-inside:avoid;display:grid;grid-template-columns:1fr auto;gap:4mm;align-items:start}
+.paper .psstim p{margin:0;line-height:1.35;font-size:8.5pt}
+.paper .psstim .psg svg{display:block;width:44mm;height:48mm}
+.paper .psstim .addpt,.paper .psstim .gpop{display:none!important}
+.paper .psnote{margin-top:5px;border-top:.5px solid #999;padding-top:4px;break-inside:avoid}
+.paper .psnote p{margin:0;white-space:pre-wrap}
+.paper .psph{margin-top:5px;border-top:.5px solid #999;padding-top:4px}
+.paper .psph>div{display:flex;flex-wrap:wrap;gap:3mm}
+.paper .psph figure{margin:0;break-inside:avoid;width:44mm}
+.paper .psph img{width:44mm;height:44mm;object-fit:contain;background:#f4f4f4}
+.paper .psph figcaption{font-size:7.5pt;color:#444}
+.paper .rst{font-size:8.5pt}.paper .rst th{font-size:7.5pt;padding:1px 4px 2px}.paper .rst td{padding:1.5px 4px}.paper .rnote{margin-top:3px!important;font-size:8.5pt}
 @media print{
  @page{size:A4;margin:9mm}
  body{background:#fff!important;color:#000;font-size:9pt}
- #homev,#setv,#expv,.lock,.toast,.dlg,.menu,.appbar,.delbar,#zaznam,#lockinfo,#scan{display:none!important}
+ #homev,#setv,#expv,.lock,.toast,.dlg,.menu,.appbar,.delbar,#zaznam,#pview,#lockinfo,#scan{display:none!important}
  #workv{display:block!important}
  .prhead{display:flex!important;align-items:center;gap:6px;border-bottom:1.5px solid #000;padding-bottom:4px;margin-bottom:5px;font-size:9.5pt}
  .prhead b{font-size:10.5pt}.prhead>b{font-size:12pt;margin-right:6px}.prhead span{margin-left:auto;text-align:right}
@@ -366,6 +425,7 @@ table.stm td.pn input{min-width:9em}
  .pst td{padding:1.5px 3px;border-bottom:.5px solid #ccc;vertical-align:top}.pst tr{break-inside:avoid}
  .pst td small{display:inline!important;font-size:7pt!important;color:#666!important;font-style:italic}.pst td b,.pst th{font-size:8pt!important}.pst td{font-size:8pt!important}.pst .n{text-align:right;white-space:nowrap}.pst .pv{display:block}
  .pssum{margin:3px 0 0;font-size:8pt;display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:flex-end}.pssum *{font-size:8pt!important}.pssum .tp b{font-weight:700}.pssum .tp i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pcol);margin-right:2px}
+ .rst{font-size:8.5pt}.rst th{font-size:7.5pt;padding:1px 4px 2px;color:#555}.rst td{padding:1.5px 4px}.rnote{margin-top:3px!important;font-size:8.5pt}
  .pssumm{border-bottom:.5px solid #999;padding-bottom:3px;margin-bottom:4px}.pssumm p{margin:0;line-height:1.35;display:flex;flex-wrap:wrap;gap:0 9px;align-items:baseline}.pssumm .tp{display:inline-flex;gap:3px;align-items:baseline}.pssumm p>span:first-child{color:#555;display:inline-block;min-width:16mm}.pssumm .tp{font-size:8.5pt}.pssumm .tp b{font-size:8.5pt}.pssumm .tp i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pcol);margin-right:2px}
  .psstim{margin-top:5px;border-top:.5px solid #999;padding-top:4px;break-inside:avoid;display:grid;grid-template-columns:1fr auto;gap:4mm;align-items:start}.psstim p{margin:0;line-height:1.35;font-size:8.5pt}.psstim .psg svg{display:block;width:44mm;height:48mm}.psstim .addpt,.psstim .gpop{display:none!important}
  .psnote{margin-top:5px;border-top:.5px solid #999;padding-top:4px;break-inside:avoid}.psnote p{margin:0;white-space:pre-wrap}
@@ -480,12 +540,14 @@ table.stm td.pn input{min-width:9em}
     <span class="dirty" id="dirty" hidden>Neuložené zmeny</span>
     <button type="button" class="btn" id="printrec">Tlačiť / PDF</button>
     <button type="button" class="btn" id="newrec">+ Nový záznam</button>
+    <button type="button" class="btn" id="newcopy" hidden>+ Nová kópia</button>
     <button type="button" class="btn danger" id="delrec" hidden>Vymazať záznam</button>
     <button type="button" class="btn" id="editrec" hidden>Zmeniť záznam</button>
     <button type="button" class="btn pri" id="saverec">Uložiť záznam</button>
   </div>
 </header>
 <div class="prhead" id="prhead"></div><div id="printsheet"></div>
+<div id="pview" hidden><div class="pvbar"><label class="f">Číslo záznamu<select id="pvsel" class="recsel"></select></label><p class="note">Uložený záznam, náhľad ako v PDF. Na úpravu ťuknite Zmeniť záznam.</p></div><div class="paper" id="paper"></div></div>
 <section id="zaznam">
   <div class="grid idrow">
     <label class="f span2 priezw">Priezvisko<input type="text" id="c_priez" autocomplete="off" aria-autocomplete="list" aria-controls="dupl"><div id="dupl" class="dupl" hidden></div></label>
@@ -773,6 +835,10 @@ const upm=(k,n,bid)=>{const B=batchOf(k,n,bid);return riedU(B&&B.ried)};
 /* Botox-equivalent units per ml: Dysport 3 : 1 */
 const eqOf=n=>{const s=db.set.tox.find(x=>x.n===n);return s&&+s.eq>0?+s.eq:(/dysport|azzalure/i.test(n===INE?(st.f.tox_inename||''):n)?3:1)};
 const bpm=(n,bid)=>{const u=upm('tox',n,bid);return u==null?null:u/eqOf(n)};
+/* price for 1 unit (1 j. Botox, 1 ml, 1 amp.) from the setting text: "1 j. / 10", "2,5 ml / 50", "1 amp / 100" or just "10" */
+const prParse=t=>{t=String(t||'').trim();if(!t)return null;let m=/([\d.,]+)[^\d\/]*\/\s*([\d.,]+)/.exec(t);if(m){const q=num(m[1]);return q>0?num(m[2])/q:null}m=/^([\d.,]+)/.exec(t);return m?num(m[1]):null};
+const prSet=(k,n)=>{const s=(db.set[k]||[]).find(x=>x.n===n);return s?prParse(s.pr):null};
+const money=v=>v==null||isNaN(v)?'':(Math.round(v*100)/100).toLocaleString('sk-SK',{maximumFractionDigits:2});
 const fmt=v=>(Math.round(v*1000)/1000).toLocaleString('sk-SK',{maximumFractionDigits:3});
 const allPts=()=>[...TOX.flatMap(z=>z.p.map((q,i)=>({id:q[2]||z.n+'_'+i,z:z.n,x:q[0],y:q[1],s:!!q[2]}))),...(st.xp||[]).map(q=>({...q}))];
 const zoneOf=n=>TOX.find(z=>z.n===n);
@@ -938,7 +1004,7 @@ document.querySelectorAll('[data-ph]').forEach(inp=>inp.addEventListener('change
 document.querySelector('.photos').addEventListener('change',e=>{const t=e.target;if(t.dataset.pk){PH()[t.dataset.pk][+t.dataset.pi].d=t.value;save()}});
 document.querySelector('.photos').addEventListener('click',async e=>{const t=e.target.closest('[data-pdel]');if(!t)return;
  if(!await ask('Prajete si vymazať túto fotku?','Vymazať fotku'))return;PH()[t.dataset.pdel].splice(+t.dataset.pi,1);save();renderPhotos()});
-const CLIENT=['camin','c_mob','c_mail','c_priez','c_rok','c_roksel','c_id','recsel','q','qprac','qsort','zsel'];
+const CLIENT=['camin','pvsel','c_mob','c_mail','c_priez','c_rok','c_roksel','c_id','recsel','q','qprac','qsort','zsel'];
 const fields=[...document.querySelectorAll('input[id],textarea[id],select[id]')].filter(el=>!CLIENT.includes(el.id)&&!el.closest('#lock,#bkdlg,#lkdlg'));
 const $=id=>document.getElementById(id);
 const toastEl=$('toast');let tt;
@@ -957,7 +1023,7 @@ function fill(){
  $('c_mob').value=C().mob||'';$('c_mail').value=C().mail||'';showOpt();
  fillPrac();
  fields.forEach(el=>{const v=st.f[el.id];if(el.type==='checkbox')el.checked=!!v;else el.value=v===undefined?'':v});
- stCust.clear();gAdd=false;gDraw=null;fillRecs();draw();sums();renderPhotos();showDirty();applyLock();
+ stCust.clear();gAdd=false;gDraw=null;fillRecs();draw();sums();renderPhotos();showDirty();applyLock();pv();
 }
 fields.forEach(el=>{
  el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',()=>{st.f[el.id]=el.type==='checkbox'?el.checked:el.value;save();sums();if(el.id==='p_datum'||el.id==='p_prac')fillRecs()});
@@ -971,11 +1037,11 @@ $('c_rok').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'')
 let warnAt=0;
 const guard=()=>{if(!dirty||Date.now()-warnAt<4000)return true;warnAt=Date.now();toast('Záznam má neuložené zmeny. Uložte ho, alebo ťuknite znova a zmeny sa zahodia.');return false};
 $('saverec').onclick=()=>{
- const r={...clone(st),n:C().cur};if(!r.u)r.u=uid();
+ const r={...clone(st),n:C().cur};if(!r.u)r.u=uid();{const cn=r.f.cena=r.f.cena||{};for(const x of recRows(r))if(x.pu!=null&&cn[x.key]==null)cn[x.key]=x.pu}
  const i=C().recs.findIndex(x=>x.n===C().cur);
  if(i>=0){const now=new Date();r.changed=[...(C().recs[i].changed||[]),`${skd(ymd(now))} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`]}
  if(i<0)C().recs.push(r);else C().recs[i]=r;st=clone(r);
- dirty=false;editing=false;delete C().draft;persist();fillRecs();showDirty();applyLock();{let np=0;const pr=r.f.prods||{};for(const k in pr)for(const n in pr[k])for(const b of (pr[k][n]||[]))if(b&&b.pend)np++;
+ dirty=false;editing=false;delete C().draft;persist();fillRecs();showDirty();applyLock();pv();window.scrollTo({top:0,behavior:'smooth'});{let np=0;const pr=r.f.prods||{};for(const k in pr)for(const n in pr[k])for(const b of (pr[k][n]||[]))if(b&&b.pend)np++;
  toast(`Záznam č. ${C().cur} je uložený${i>=0?' (zmena zaznamenaná)':''}.`+(np?` Pozor: ${np===1?'1 šarža je neúplná':np+' šarže sú neúplné'}, overte ${np===1?'ju':'ich'} podľa fotky etikety.`:''))}
 };
 $('newrec').onclick=()=>{
@@ -1058,12 +1124,43 @@ function stArea(r,i){if(smMap(r)){const n=(r.ar||[]).length;return `<span class=
  const s=stS(r.p);return combo(i,'o',s?s.r:[],r.o||'','','iné…','Oblasť')}
 const smLine=r=>[r.a?`${r.a} amp.`:'',r.v?`${r.v} ml`:''].filter(Boolean).join(' · ');
 function stimTot(){return SM().map(r=>`<span class="tp" style="--pcol:${colOf('stim',r.p)}"><i></i>${esc(smName(r))} <b>${esc(smLine(r)||'—')}</b></span>`).join('')}
-function sumHead(){const s=SM().length?stimTot():'';const L=[['Toxíny',SH.t],['Výplne',SH.f],['Stimulátory',s]].filter(x=>x[1]);const el=$('rsum');el.hidden=!L.length;el.innerHTML=L.map(([l,h])=>`<p><span>${l}</span>${h}</p>`).join('')}
+/* one row per used product of a record (toxins in Botox units, fillers in ml, stimulators in ampoules) with planned price and paid amount (Dal).
+   Unit price: the one stored with the saved record (f.cena), otherwise the current one from the form settings. */
+const KL={tox:'Toxín',fil:'Výplň',stim:'Stimulátor'},MAN='__man';
+function recRows(r){const f=r.f||{},P=f.prods||{},M=new Map(),CN=f.cena||{},DL=f.dal||{};
+ const bOf=(k,n,bid)=>{const a=(P[k]&&P[k][n])||[];return a.find(x=>x.id===bid)||a[0]||null};
+ const eqR=n=>{const s=db.set.tox.find(x=>x.n===n);return s&&+s.eq>0?+s.eq:(/dysport|azzalure/i.test(exDn(f,'tox',n))?3:1)};
+ const row=(k,n,nm)=>{const key=k+':'+n;let x=M.get(key);if(!x){x={k,n,key,nm:nm||exDn(f,k,n),ml:0,u:0,ub:0,miss:0,a:0,v:0,eq:k==='tox'&&n!==MAN?eqR(n):1};M.set(key,x)}return x};
+ for(const id in (r.pt||{})){const v=r.pt[id];if(!v||!v.p||!(+v.ml>0))continue;const x=row('tox',v.p),B=bOf('tox',v.p,v.bid),u=riedU(B&&B.ried);x.ml+=+v.ml;if(u==null)x.miss++;else{x.u+=v.ml*u;x.ub+=v.ml*u/x.eq}}
+ const t8=num(f.tu8);if(t8){const x=row('tox',MAN,'Iné, ručne'+(String(f.t_ine||'').trim()?' ('+String(f.t_ine).trim()+')':''));x.u=t8}
+ for(const id in (r.rg||{})){const v=r.rg[id];if(!v||!v.p||!(+v.ml>0))continue;row('fil',v.p).ml+=+v.ml}
+ for(const s of (r.sm||[])){if(!s||!s.p)continue;const x=row('stim',s.p,smName(s));x.a+=num(s.a);x.v+=num(s.v);x.sm=1}
+ const ord=x=>['tox','fil','stim'].indexOf(x.k)*1000+(x.n===MAN?999:(i=>i<0?998:i)((db.set[x.k]||[]).findIndex(y=>y.n===x.n)));
+ const L=[...M.values()].sort((a,b)=>ord(a)-ord(b));
+ for(const x of L){x.pu=x.n===MAN||x.n===INE?null:CN[x.key]!=null?CN[x.key]:prSet(x.k,x.n);
+  const q=x.k==='tox'?(x.n===MAN||(!x.ub&&x.miss)?null:x.ub):x.k==='fil'?x.ml:(x.a||null);x.plan=x.pu!=null&&q!=null?q*x.pu:null;
+  x.dal=DL[x.key]==null?'':String(DL[x.key]);x.dn=x.dal.trim()===''?null:num(x.dal);
+  x.q=x.k==='tox'?(x.n===MAN?`${fmt(x.u)} j.`:`${fmt(dk(x.ml))} d`+(x.u?` = ${f1(x.u)} j.`+(x.eq!==1?` (${f1(x.ub)} j. Botox)`:''):'')+(x.miss?' (bez riedenia)':'')):x.k==='fil'?`${fmt(x.ml)} ml`:[x.a?fmt(x.a)+' amp.':'ampuly nezapísané',x.v?fmt(x.v)+' ml':''].filter(Boolean).join(' · ')}
+ return L}
+const sumOf=(L,f)=>{const v=L.filter(x=>x[f]!=null);return v.length?v.reduce((a,x)=>a+x[f],0):null};
+function rsumHtml(L,note,live){const lk=live&&$('zaznam').classList.contains('locked');
+ const T=L.filter(x=>x.k==='tox'&&x.n!==MAN),bt=T.length>1&&T.some(x=>x.eq!==1)&&T.every(x=>!x.miss)?`spolu ${f1(T.reduce((a,x)=>a+x.ub,0))} j. Botox`:'';
+ const tb=L.length?`<table class="rst"><thead><tr><th>Prípravok</th><th class="n">Množstvo</th><th class="n">Cena plán</th><th class="n">Dal</th></tr></thead><tbody>${L.map(x=>`<tr><td><i style="--pcol:${colOf(x.k,x.n===MAN?INE:x.n)}"></i><small>${KL[x.k]}</small><b>${esc(x.nm)}</b></td><td class="n">${esc(x.q)}</td><td class="n">${x.plan!=null?money(x.plan):'<span class="na">–</span>'}</td><td class="n">${live?`<input type="text" class="dal" data-dal="${esc(x.key)}" inputmode="decimal" value="${esc(x.dal)}" aria-label="Dal ${esc(x.nm)}"${lk?' disabled':''}>`:esc(x.dal)}</td></tr>`).join('')}<tr class="tot"><td>Spolu</td><td class="n">${bt}</td><td class="n">${money(sumOf(L,'plan'))}</td><td class="n" data-dalsum>${money(sumOf(L,'dn'))}</td></tr></tbody></table>`:'';
+ return tb+(note?`<p class="rnote"><b>Poznámka:</b>${esc(note)}</p>`:'')}
+function sumHead(){const L=recRows(st),nt=String(st.f.pozn||'').trim(),el=$('rsum');el.hidden=!L.length&&!nt;el.innerHTML=rsumHtml(L,nt,true)}
+$('rsum').addEventListener('input',e=>{const t=e.target;if(!t.dataset.dal)return;const D=st.f.dal=st.f.dal||{},v=t.value.trim();if(v)D[t.dataset.dal]=v;else delete D[t.dataset.dal];save();
+ const c=$('rsum').querySelector('[data-dalsum]');if(c)c.textContent=money(sumOf(recRows(st),'dn'))});
+const ICO_CAM=`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
+const smBatch=(r,i)=>`<tr class="smb"><td colspan="7"><div class="sbl"><button type="button" class="cam" data-scam="${i}" aria-label="Načítať šaržu a expiráciu kamerou" title="Načítať kamerou">${ICO_CAM}</button><label class="f">Šarža / LOT<input type="text" data-si="${i}" data-sf="lot" value="${esc(r.lot||'')}"></label><label class="f">Expirácia<input type="text" data-si="${i}" data-sf="exp" placeholder="mm/rrrr" inputmode="numeric" value="${esc(r.exp||'')}"></label></div>${r.img?`<div class="limgw"><img data-pid="${esc(r.img)}" alt="Fotka etikety ${esc(smName(r))}"><span>Fotka etikety<small>ťuknutím zväčšíte</small></span><button type="button" class="xb" data-slimgdel="${i}" aria-label="Odstrániť fotku etikety">×</button></div>`:''}${r.pend?`<div class="lwarn"><span>⚠ <b>Neúplné:</b> šarža a expirácia nie sú overené${r.img?', porovnajte s fotkou etikety':''}.</span><button type="button" data-slchk="${i}">Skontrolovať</button></div>`:''}</td></tr>`;
+$('stimsec').addEventListener('click',async e=>{const t=e.target.closest('[data-scam],[data-slchk],[data-slimgdel]');if(!t)return;
+ if(t.dataset.scam!=null){camT={k:'stim',i:+t.dataset.scam};scanOpen();return}
+ if(t.dataset.slchk!=null){camT={k:'stim',i:+t.dataset.slchk};lblOpen('check');return}
+ const r=SM()[+t.dataset.slimgdel];if(!r||!await ask('Prajete si vymazať fotku etikety?','Vymazať fotku'))return;delete r.img;save();renderStim();applyLock()});
 function renderStim(){
  const R=SM();$('stimsec').hidden=!(mode==='stim'||R.length);
- $('stab').innerHTML=R.length?R.map((r,i)=>`<tr><td class="pn" style="--pcol:${colOf('stim',r.p)}"><i></i>${r.p===INE?`<input type="text" data-si="${i}" data-sf="nm" value="${esc(r.nm||'')}" placeholder="Názov prípravku" aria-label="Názov iného stimulátora">`:esc(r.p)}</td><td><select data-si="${i}" data-sf="t" aria-label="Technika">${['ihla','kanyla'].map(o=>opt(o,o,o===(r.t||'ihla'))).join('')}</select></td><td>${combo(i,'h',DEP,r.h||'','','vlastná…','Hĺbka')}</td><td>${combo(i,'a',AMP,r.a||'','','vlastný…','Počet ampúl')}</td><td>${combo(i,'v',VOLS,r.v||'',' ml','vlastný…','Objem')}</td><td>${stArea(r,i)}</td><td><input type="text" data-si="${i}" data-sf="n" value="${esc(r.n||'')}" aria-label="Poznámka"></td></tr>`).join(''):`<tr><td colspan="7" class="na">Zatiaľ bez stimulátora. Vyberte ho ${mode==='stim'?'vyššie':'v časti Stimulátor'}.</td></tr>`;
+ $('stab').innerHTML=R.length?R.map((r,i)=>`<tr><td class="pn" style="--pcol:${colOf('stim',r.p)}"><i></i>${r.p===INE?`<input type="text" data-si="${i}" data-sf="nm" value="${esc(r.nm||'')}" placeholder="Názov prípravku" aria-label="Názov iného stimulátora">`:esc(r.p)}</td><td><select data-si="${i}" data-sf="t" aria-label="Technika">${['ihla','kanyla'].map(o=>opt(o,o,o===(r.t||'ihla'))).join('')}</select></td><td>${combo(i,'h',DEP,r.h||'','','vlastná…','Hĺbka')}</td><td>${combo(i,'a',AMP,r.a||'','','vlastný…','Počet ampúl')}</td><td>${combo(i,'v',VOLS,r.v||'',' ml','vlastný…','Objem')}</td><td>${stArea(r,i)}</td><td><input type="text" data-si="${i}" data-sf="n" value="${esc(r.n||'')}" aria-label="Poznámka"></td></tr>${smBatch(r,i)}`).join(''):`<tr><td colspan="7" class="na">Zatiaľ bez stimulátora. Vyberte ho ${mode==='stim'?'vyššie':'v časti Stimulátor'}.</td></tr>`;
  $('s_sum').innerHTML=stimTot()||'<span class="tp">0</span>';
- renderG();
+ FCV.hydrate($('stab'));renderG();
 }
 $('stimsec').addEventListener('change',e=>{const t=e.target;if(t.tagName!=='SELECT'||!t.dataset.sf)return;const r=SM()[+t.dataset.si];if(!r)return;const f=t.dataset.sf,k=t.dataset.si+':'+f;
  if(t.value==='__c'){stCust.add(k);r[f]='';save();renderStim();tables();applyLock();const inp=$('stab').querySelector(`input[data-si="${t.dataset.si}"][data-sf="${f}"]`);if(inp)inp.focus();return}
@@ -1110,7 +1207,8 @@ function exRec(c,r){const f=r.f||{},P=f.prods||{},out={c,r,f,bat:[],pts:[],sm:[]
   out.pts.push({k:'fil',n:v.p,nm,lot:B&&B.lot||'',bi:((P.fil&&P.fil[v.p])||[]).indexOf(B),zone:q.zn,lat:q.zl,side:SIDE[sideOf(q.x)],ml:v.ml==null?null:+v.ml,u:null,id})}
  for(const x of (r.sm||[])){if(!x||!x.p)continue;const nm=smName(x);out.used.stim.add(nm);
   const o=x.p!==INE&&stS(x.p)&&stS(x.p).m?'na tvári'+((x.ar||[]).length?' ('+nArr(x.ar.length)+')':''):(x.o||'');
-  out.sm.push({k:'stim',n:x.p,nm,a:x.a===''||x.a==null?null:num(x.a),v:x.v===''||x.v==null?null:num(x.v),t:x.t||'',h:x.h||'',o})}
+  out.sm.push({k:'stim',n:x.p,nm,lot:x.lot||'',exp:x.exp||'',a:x.a===''||x.a==null?null:num(x.a),v:x.v===''||x.v==null?null:num(x.v),t:x.t||'',h:x.h||'',o})}
+ out.cost=recRows(r);out.note=String(f.pozn||'').trim();
  out.type=out.used.tox.size&&out.used.fil.size?'komb':out.used.tox.size?'tox':out.used.fil.size?'fil':out.used.stim.size?'stim':'none';
  return out}
 const exAll=()=>{const L=[];for(const c of db.clients)for(const r of (c.recs||[]))L.push(exRec(c,r));return L};
@@ -1154,25 +1252,30 @@ function exFilter(){const B=$('expbody'),gv=g=>[...B.querySelectorAll(`input[dat
 function exCount(){const {L}=exFilter();const k=new Set(L.map(d=>d.c.id)).size;const w=(n,a,b,c)=>n===1?a:n>=2&&n<=4?b:c;
  $('excount').textContent=`Vybrané: ${L.length} ${w(L.length,'ošetrenie','ošetrenia','ošetrení')} u ${k} ${w(k,'klienta','klientov','klientov')}`;$('exgo').disabled=!L.length}
 const csvN=v=>v==null||v===''||isNaN(v)?'':String(Math.round(v*10000)/10000).replace('.',',');
+const csvM=v=>v==null||isNaN(v)?'':csvN(Math.round(v*100)/100);
 const csvQ=v=>{const s=String(v==null?'':v);return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 function exBuild(){const {L,F}=exFilter(),lvl=XS.lvl,nm=XS.name;const ok=(k,n)=>F[k].has(n);
  const age=d=>{const y=+(d.f.p_datum||'').slice(0,4),r=+d.c.rok;return y&&r?y-r:''};
  const typL={tox:'toxín',fil:'výplň',komb:'kombinované',stim:'stimulátor',none:'bez prípravku'};
+ const okC=x=>x.n===MAN||ok(x.k,x.nm),cost=d=>d.cost.filter(okC),cK=x=>x.n===MAN?'tox:'+MAN:x.k+':'+x.nm,cH=x=>x.n===MAN?'ine_rucne':x.nm;
  const base=d=>[d.c.id,...(nm?[d.c.priez||'']:[]),d.c.rok||'',age(d),d.r.n,d.f.p_datum||'',d.f.p_prac||'',typL[d.type]];
  const bh=['id_klienta',...(nm?['priezvisko']:[]),'rok_narodenia','vek_pri_osetreni','cislo_zaznamu','datum_osetrenia','pracovisko','typ_osetrenia'];
  const rows=[];let head;
- if(lvl==='rec'){const tN=[],fN=[],sN=[];for(const d of L){d.used.tox.forEach(n=>{if(ok('tox',n)&&!tN.includes(n))tN.push(n)});d.used.fil.forEach(n=>{if(ok('fil',n)&&!fN.includes(n))fN.push(n)});d.used.stim.forEach(n=>{if(ok('stim',n)&&!sN.includes(n))sN.push(n)})}
-  head=[...bh,'toxiny','vyplne','stimulatory','toxin_jednotky_spolu','toxin_ml_spolu','toxin_pocet_vpichov','vypln_ml_spolu','vypln_pocet_oblasti','stimulator_ampule_spolu','toxin_ine_rucne_jednotky',...tN.map(n=>'j_'+n),...fN.map(n=>'ml_'+n),...sN.map(n=>'amp_'+n)];
+ if(lvl==='rec'){const tN=[],fN=[],sN=[],cN=[];for(const d of L)for(const x of cost(d))if(!cN.some(y=>cK(y)===cK(x)))cN.push(x);for(const d of L){d.used.tox.forEach(n=>{if(ok('tox',n)&&!tN.includes(n))tN.push(n)});d.used.fil.forEach(n=>{if(ok('fil',n)&&!fN.includes(n))fN.push(n)});d.used.stim.forEach(n=>{if(ok('stim',n)&&!sN.includes(n))sN.push(n)})}
+  head=[...bh,'toxiny','vyplne','stimulatory','toxin_jednotky_spolu','toxin_ml_spolu','toxin_pocet_vpichov','vypln_ml_spolu','vypln_pocet_oblasti','stimulator_ampule_spolu','toxin_ine_rucne_jednotky','cena_plan_spolu','dal_spolu',...tN.map(n=>'j_'+n),...fN.map(n=>'ml_'+n),...sN.map(n=>'amp_'+n),...cN.flatMap(x=>['cena_plan_'+cH(x),'dal_'+cH(x)]),'poznamka'];
   for(const d of L){const P=d.pts.filter(p=>ok(p.k,p.nm)),T=P.filter(p=>p.k==='tox'),Fi=P.filter(p=>p.k==='fil'),S=d.sm.filter(x=>ok('stim',x.nm));const s=(a,f)=>a.reduce((x,p)=>x+(p[f]||0),0);
-   rows.push([...base(d),[...d.used.tox].filter(n=>ok('tox',n)).join(', '),[...d.used.fil].filter(n=>ok('fil',n)).join(', '),[...d.used.stim].filter(n=>ok('stim',n)).join(', '),csvN(s(T,'u')),csvN(s(T,'ml')),T.length,csvN(s(Fi,'ml')),Fi.length,csvN(S.length?s(S,'a'):null),csvN(num(d.f.tu8)||null),
-    ...tN.map(n=>csvN(s(T.filter(p=>p.nm===n),'u')||(d.used.tox.has(n)?0:null))),...fN.map(n=>csvN(s(Fi.filter(p=>p.nm===n),'ml')||(d.used.fil.has(n)?0:null))),...sN.map(n=>csvN(s(S.filter(p=>p.nm===n),'a')||(d.used.stim.has(n)?0:null)))])}}
- else if(lvl==='prod'){head=[...bh,'kategoria','pripravok','sarza','expiracia','riedenie','jednotky_na_ml','pocet_vpichov_alebo_oblasti','ml_spolu','jednotky_spolu','ampule'];
+   rows.push([...base(d),[...d.used.tox].filter(n=>ok('tox',n)).join(', '),[...d.used.fil].filter(n=>ok('fil',n)).join(', '),[...d.used.stim].filter(n=>ok('stim',n)).join(', '),csvN(s(T,'u')),csvN(s(T,'ml')),T.length,csvN(s(Fi,'ml')),Fi.length,csvN(S.length?s(S,'a'):null),csvN(num(d.f.tu8)||null),csvM(sumOf(cost(d),'plan')),csvM(sumOf(cost(d),'dn')),
+    ...tN.map(n=>csvN(s(T.filter(p=>p.nm===n),'u')||(d.used.tox.has(n)?0:null))),...fN.map(n=>csvN(s(Fi.filter(p=>p.nm===n),'ml')||(d.used.fil.has(n)?0:null))),...sN.map(n=>csvN(s(S.filter(p=>p.nm===n),'a')||(d.used.stim.has(n)?0:null))),...cN.flatMap(c=>{const x=cost(d).find(y=>cK(y)===cK(c));return x?[csvM(x.plan),csvM(x.dn)]:['','']}),d.note])}}
+ else if(lvl==='prod'){head=[...bh,'kategoria','pripravok','sarza','expiracia','riedenie','jednotky_na_ml','pocet_vpichov_alebo_oblasti','ml_spolu','jednotky_spolu','ampule','cena_plan','dal'];
+  const cP=(d,k,nm,first)=>{const x=first&&d.cost.find(y=>y.k===k&&y.nm===nm);return x?[csvM(x.plan),csvM(x.dn)]:['','']};
   for(const d of L){for(const x of d.bat){if(!ok(x.k,x.nm))continue;const P=d.pts.filter(p=>p.k===x.k&&p.n===x.n&&p.bi===x.i);const upm=x.k==='tox'?exUpm(x.b.ried):null;
-   rows.push([...base(d),x.k==='tox'?'toxín':'výplň',x.nm,x.b.lot||'',x.b.exp||'',x.b.ried||'',csvN(upm),P.length,csvN(P.reduce((a,p)=>a+(p.ml||0),0)),x.k==='tox'?csvN(P.reduce((a,p)=>a+(p.u||0),0)):'',''])}
-   for(const x of d.sm){if(!ok('stim',x.nm))continue;rows.push([...base(d),'stimulátor',x.nm,'','','','','',csvN(x.v),'',csvN(x.a)])}}}
- else{head=[...bh,'kategoria','pripravok','sarza','zona','zona_latinsky','strana_klienta','ml','jednotky','bod','ampule','technika','hlbka'];
-  for(const d of L){for(const p of d.pts){if(!ok(p.k,p.nm))continue;rows.push([...base(d),p.k==='tox'?'toxín':'výplň',p.nm,p.lot,p.zone,p.lat,p.side,csvN(p.ml),csvN(p.u),p.id,'','',''])}
-   for(const x of d.sm){if(!ok('stim',x.nm))continue;rows.push([...base(d),'stimulátor',x.nm,'',x.o,'','',csvN(x.v),'','',csvN(x.a),x.t,x.h])}}}
+   rows.push([...base(d),x.k==='tox'?'toxín':'výplň',x.nm,x.b.lot||'',x.b.exp||'',x.b.ried||'',csvN(upm),P.length,csvN(P.reduce((a,p)=>a+(p.ml||0),0)),x.k==='tox'?csvN(P.reduce((a,p)=>a+(p.u||0),0)):'','',...cP(d,x.k,x.nm,!d.bat.some(y=>y.k===x.k&&y.n===x.n&&y.i<x.i))])}
+   for(const x of d.sm){if(!ok('stim',x.nm))continue;rows.push([...base(d),'stimulátor',x.nm,x.lot,x.exp,'','','',csvN(x.v),'',csvN(x.a),...cP(d,'stim',x.nm,1)])}
+   const m=d.cost.find(y=>y.n===MAN);if(m)rows.push([...base(d),'toxín',m.nm,'','','','','','',csvN(m.u),'',...cP(d,'tox',m.nm,1)])}}
+ else{head=[...bh,'kategoria','pripravok','sarza','zona','zona_latinsky','strana_klienta','ml','jednotky','bod','ampule','technika','hlbka','cena_plan'];
+  const pu=(d,k,nm)=>{const x=d.cost.find(y=>y.k===k&&y.nm===nm);return x?x.pu:null};
+  for(const d of L){for(const p of d.pts){if(!ok(p.k,p.nm))continue;rows.push([...base(d),p.k==='tox'?'toxín':'výplň',p.nm,p.lot,p.zone,p.lat,p.side,csvN(p.ml),csvN(p.u),p.id,'','','',(u=>u==null?'':csvM(p.k==='tox'?(p.u==null?null:p.u/(d.cost.find(y=>y.k==='tox'&&y.nm===p.nm)||{eq:1}).eq*u):(p.ml||0)*u))(pu(d,p.k,p.nm))])}
+   for(const x of d.sm){if(!ok('stim',x.nm))continue;rows.push([...base(d),'stimulátor',x.nm,x.lot,x.o,'','',csvN(x.v),'','',csvN(x.a),x.t,x.h,(u=>u==null||x.a==null?'':csvM(x.a*u))(pu(d,'stim',x.nm))])}}}
  return {csv:'﻿'+[head,...rows].map(r=>r.map(csvQ).join(';')).join('\r\n')+'\r\n',n:rows.length}}
 $('m_exp').onclick=()=>{menu.hidden=true;delMode=false;showView('exp')};
 $('exphome').onclick=()=>showView('home');
@@ -1207,10 +1310,10 @@ function pdfMake(){const PW=595.28,PH=841.89,M=36,pages=[];let ops,y;
   para(t,sz,b,col,gap){for(const l of pdfWrap(t,PW-2*M,sz,b)){if(y+sz*1.3>PH-M-14)np();T(M,y+sz,l,sz,b,col);y+=sz*1.3}y+=gap||0},
   /* rows: [{c:[cells],b:bold,fill:'r g b',hd:header}], widths in pt, align: 'l'|'r' per column; header row repeats on a new page */
   table(cols,rows,o={}){const sz=o.sz||9,lh=sz*1.25,pad=4,X=[M];cols.forEach((c,i)=>X.push(X[i]+c.w));const tw=X[X.length-1]-M,hdr=rows.find(r=>r.hd);
-   const draw=r=>{const L=r.c.map((t,i)=>pdfWrap(t,cols[i].w-2*pad,sz,r.b||r.hd)),h=Math.max(...L.map(l=>l.length))*lh+2*pad;
+   const draw=r=>{const CS=r.span?[{w:tw}]:cols,XS=r.span?[M,M+tw]:X,L=r.c.map((t,i)=>pdfWrap(t,CS[i].w-2*pad,r.sz||sz,r.b||r.hd)),h=Math.max(...L.map(l=>l.length))*lh+2*pad;
     if(y+h>PH-M-14){np();if(hdr&&r!==hdr)draw(hdr)}
     if(r.fill)R(M,y,tw,h,r.fill);
-    L.forEach((ls,i)=>ls.forEach((l,j)=>{const x=cols[i].a==='r'?X[i+1]-pad-pdfW(l,sz,r.b||r.hd):X[i]+pad;T(x,y+pad+sz*.85+j*lh,l,sz,r.b||r.hd,r.col)}));
+    L.forEach((ls,i)=>ls.forEach((l,j)=>{const z=r.sz||sz,x=CS[i].a==='r'?XS[i+1]-pad-pdfW(l,z,r.b||r.hd):XS[i]+pad;T(x,y+pad+z*.85+j*lh,l,z,r.b||r.hd,r.col)}));
     Ln(M,y+h,M+tw,y+h,r.hd||r.line?'0.25 0.25 0.25':'0.75 0.75 0.75',r.hd||r.line?.8:.4);y+=h};
    if(hdr)Ln(M,y,M+tw,y,'0.25 0.25 0.25',.8);rows.forEach(draw)},
   out(foot){const objs=[];const add=s=>{objs.push(s);return objs.length};
@@ -1230,14 +1333,14 @@ const skD=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?`${+m[3]}. 
 const nAmp=v=>{const w=Number.isInteger(v)?(v===1?'ampula':v>=2&&v<=4?'ampuly':'ampúl'):'ampuly';return `${fmt(v)} ${w}`};
 function exPdf(){const {L,F,R}=exFilter();if(!L.length)return {n:0};const ok=(k,n)=>F[k].has(n),wN=XS.name;
  const eqX=(d,n)=>{const s=db.set.tox.find(x=>x.n===n);return s&&+s.eq>0?+s.eq:(/dysport|azzalure/i.test(exDn(d.f,'tox',n))?3:1)};
- const TX=new Map(),FX=new Map(),SX=new Map();let man=0;
+ const TX=new Map(),FX=new Map(),SX=new Map(),PX=new Map();let man=0;const okC=x=>x.n===MAN||ok(x.k,x.nm);
  const rows=L.map(d=>{const tc=new Map(),fc=new Map(),sc=new Map();
   for(const p of d.pts){if(!ok(p.k,p.nm))continue;if(p.k==='tox'){const a=tc.get(p.nm)||{u:0,ml:0,miss:0,eq:eqX(d,p.n)};a.ml+=p.ml||0;if(p.u!=null)a.u+=p.u;else if(p.ml)a.miss++;tc.set(p.nm,a)}else fc.set(p.nm,(fc.get(p.nm)||0)+(p.ml||0))}
   for(const x of d.sm)if(ok('stim',x.nm))sc.set(x.nm,(sc.get(x.nm)||0)+(x.a||0));
-  const t8=num(d.f.tu8);man+=t8;
+  const t8=num(d.f.tu8);man+=t8;const cs=d.cost.filter(okC);for(const x of cs){const kk=x.n===MAN?'tox:'+MAN:x.k+':'+x.nm,g=PX.get(kk)||{plan:null,dn:null};if(x.plan!=null)g.plan=(g.plan||0)+x.plan;if(x.dn!=null)g.dn=(g.dn||0)+x.dn;PX.set(kk,g)}
   tc.forEach((a,n)=>{const g=TX.get(n)||{u:0,miss:0,eq:a.eq};g.u+=a.u;g.miss+=a.miss;TX.set(n,g)});fc.forEach((v,n)=>FX.set(n,(FX.get(n)||0)+v));sc.forEach((v,n)=>SX.set(n,(SX.get(n)||0)+v));
   const NB='\u00a0',tl=[...tc].map(([n,a])=>a.u?`${n} ${f1(a.u)}${NB}j.${a.eq!==1?` (=${NB}${f1(a.u/a.eq)}${NB}j.${NB}Botox)`:''}${a.miss?' + bez riedenia':''}`:`${n} ${fmt(a.ml)}${NB}ml (bez riedenia)`);if(t8)tl.push(`Iné ručne ${fmt(t8)}${NB}j.${d.f.t_ine?' ('+d.f.t_ine+')':''}`);
-  return {d:skD(d.f.p_datum)||'bez dátumu',k:`${d.c.id}${wN&&d.c.priez?' '+d.c.priez:''}`,p:d.f.p_prac||'—',t:tl.join('\n'),f:[...fc].map(([n,v])=>`${n} ${fmt(v)}${NB}ml`).join('\n'),s:[...sc].map(([n,v])=>`${n} ${v?fmt(v)+NB+'amp.':'(počet ampúl nezapísaný)'}`).join('\n')}});
+  return {d:skD(d.f.p_datum)||'bez dátumu',k:`${d.c.id}${wN&&d.c.priez?' '+d.c.priez:''}`,p:d.f.p_prac||'—',t:tl.join('\n'),f:[...fc].map(([n,v])=>`${n} ${fmt(v)}${NB}ml`).join('\n'),s:[...sc].map(([n,v])=>`${n} ${v?fmt(v)+NB+'amp.':'(počet ampúl nezapísaný)'}`).join('\n'),pl:money(sumOf(cs,'plan')),dl:money(sumOf(cs,'dn')),note:d.note}});
  const D=pdfMake(),now=new Date(),dates=L.map(d=>d.f.p_datum).filter(Boolean).sort();
  D.para('FaceChart – prehľad ošetrení',16,1,'0.06 0.1 0.14',4);
  const per=R.dA||R.dB?(R.dA&&R.dB?`${skD(R.dA)} – ${skD(R.dB)}`:R.dA?`od ${skD(R.dA)}`:`do ${skD(R.dB)}`):`bez obmedzenia${dates.length?` (záznamy z obdobia ${skD(dates[0])} – ${skD(dates[dates.length-1])})`:''}`;
@@ -1250,21 +1353,22 @@ function exPdf(){const {L,F,R}=exFilter();if(!L.length)return {n:0};const ok=(k,
  const kl=new Set(L.map(d=>d.c.id)).size,w=(n,a,b,c)=>n===1?a:n>=2&&n<=4?b:c;
  line('Počet',`${L.length} ${w(L.length,'ošetrenie','ošetrenia','ošetrení')} u ${kl} ${w(kl,'klienta','klientov','klientov')}`);
  D.y+=8;D.para('Prehľad použitých prípravkov',12,1,'0.06 0.1 0.14',3);
- const S=[{c:['Prípravok','Spolu'],hd:1,fill:'0.9 0.92 0.95'}],sec=t=>S.push({c:[t,''],b:1,fill:'0.96 0.97 0.98'});
+ const S=[{c:['Prípravok','Spolu','Cena plán','Dal'],hd:1,fill:'0.9 0.92 0.95'}],sec=t=>S.push({c:[t,'','',''],b:1,fill:'0.96 0.97 0.98'}),pc=k=>{const g=PX.get(k)||{};return [money(g.plan),money(g.dn)]};
  const TL=[...TX].filter(([n,g])=>g.u>0||g.miss>0);
  if(TL.length||man){sec('Toxíny');let tot=0;TL.sort((a,b)=>(a[1].eq!==1)-(b[1].eq!==1));
-  for(const [n,g] of TL){S.push({c:[`${n} spolu${g.miss?` (${g.miss} ${w(g.miss,'vpich','vpichy','vpichov')} bez riedenia nezapočítané)`:''}`,`${f1(g.u)} j.`]});tot+=g.u/g.eq;
-   if(g.eq!==1)S.push({c:[`${n} – prepočet na Botox (${fmt(g.eq)} : 1)`,`${f1(g.u/g.eq)} j.`]})}
-  if(man)S.push({c:['Iné, ručne zapísané jednotky (bez určenia prípravku, nezapočítané do súčtu)',`${fmt(man)} j.`]});
-  if(TL.length)S.push({c:['Spolu v Botox jednotkách',`${f1(tot)} j.`],b:1,line:1})}
- const FL=[...FX].filter(([n,v])=>v>0);if(FL.length){sec('Výplne');FL.forEach(([n,v])=>S.push({c:[n,`${fmt(v)} ml`]}))}
- const SL=[...SX].filter(([n,v])=>v>0);if(SL.length){sec('Stimulátory (počet ampúl)');SL.forEach(([n,v])=>S.push({c:[n,nAmp(v)]}))}
- if(S.length===1)S.push({c:['Vo vybraných ošetreniach nie sú zapísané žiadne množstvá.','']});
- D.table([{w:D.CW-130},{w:130,a:'r'}],S,{sz:10});
+  for(const [n,g] of TL){S.push({c:[`${n} spolu${g.miss?` (${g.miss} ${w(g.miss,'vpich','vpichy','vpichov')} bez riedenia nezapočítané)`:''}`,`${f1(g.u)} j.`,...pc('tox:'+n)]});tot+=g.u/g.eq;
+   if(g.eq!==1)S.push({c:[`${n} – prepočet na Botox (${fmt(g.eq)} : 1)`,`${f1(g.u/g.eq)} j.`,'','']})}
+  if(man)S.push({c:['Iné, ručne zapísané jednotky (bez určenia prípravku, nezapočítané do súčtu)',`${fmt(man)} j.`,...pc('tox:'+MAN)]});
+  if(TL.length)S.push({c:['Spolu v Botox jednotkách',`${f1(tot)} j.`,'',''],b:1,line:1})}
+ const FL=[...FX].filter(([n,v])=>v>0);if(FL.length){sec('Výplne');FL.forEach(([n,v])=>S.push({c:[n,`${fmt(v)} ml`,...pc('fil:'+n)]}))}
+ const SL=[...SX].filter(([n,v])=>v>0);if(SL.length){sec('Stimulátory (počet ampúl)');SL.forEach(([n,v])=>S.push({c:[n,nAmp(v),...pc('stim:'+n)]}))}
+ if(S.length===1)S.push({c:['Vo vybraných ošetreniach nie sú zapísané žiadne množstvá.','','','']});
+ {const G=[...PX.values()],sp=G.filter(g=>g.plan!=null),sd=G.filter(g=>g.dn!=null);if(sp.length||sd.length)S.push({c:['Spolu cena (všetky prípravky)','',sp.length?money(sp.reduce((a,g)=>a+g.plan,0)):'',sd.length?money(sd.reduce((a,g)=>a+g.dn,0)):''],b:1,line:1,fill:'0.96 0.97 0.98'})}
+ D.table([{w:D.CW-250},{w:110,a:'r'},{w:70,a:'r'},{w:70,a:'r'}],S,{sz:10});
  D.y+=16;D.para('Výpis ošetrení (jeden riadok = jedno ošetrenie)',12,1,'0.06 0.1 0.14',3);
  const multiP=new Set(L.map(d=>d.f.p_prac||'')).size>1,cw=[{w:58,k:'d',h:'Dátum'},{w:wN?92:44,k:'k',h:wN?'Klient (ID, priezvisko)':'ID klienta'},...(multiP?[{w:96,k:'p',h:'Pracovisko'}]:[])];
- const rest=D.CW-cw.reduce((a,c)=>a+c.w,0);cw.push({w:rest*.42,k:'t',h:'Toxín'},{w:rest*.26,k:'f',h:'Výplň'},{w:rest*.32,k:'s',h:'Stimulátor'});
- D.table(cw,[{c:cw.map(c=>c.h),hd:1,fill:'0.9 0.92 0.95'},...rows.map(r=>({c:cw.map(c=>r[c.k]||'')}))],{sz:8.5});
+ const rest=D.CW-cw.reduce((a,c)=>a+c.w,0);const rp=rest-88;cw.push({w:rp*.42,k:'t',h:'Toxín'},{w:rp*.26,k:'f',h:'Výplň'},{w:rp*.32,k:'s',h:'Stimulátor'},{w:46,k:'pl',h:'Cena plán',a:'r'},{w:42,k:'dl',h:'Dal',a:'r'});
+ D.table(cw,[{c:cw.map(c=>c.h),hd:1,fill:'0.9 0.92 0.95'},...rows.flatMap(r=>[{c:cw.map(c=>r[c.k]||'')},...(r.note?[{c:['Poznámka: '+r.note],span:1,sz:8,col:'0.25 0.25 0.25'}]:[])])],{sz:8.5});
  const pad=n=>String(n).padStart(2,'0');
  return {pdf:D.out(`FaceChart · vytvorené ${now.getDate()}. ${now.getMonth()+1}. ${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())} · súbor nie je šifrovaný`),n:L.length}}
 
@@ -1282,6 +1386,7 @@ $('bkmgo').onclick=async()=>{const f=$('bkmfile').files[0],sec=$('bkmsec').value
   let next=Math.max(db.maxId||0,...db.clients.map(c=>+c.id||0)),first=0;const N={cl:0,clUpd:0,rec:0,upd:0,same:0,keep:0};const map={};
   const np=async id=>{if(!id)return id;if(map[id]!==undefined)return map[id];const bl=await B.photo(id);map[id]=bl?await FCV.putPhoto(bl):'';return map[id]};
   const fix=async F=>{if(!F)return;const p=F.photos;if(p)for(const k of ['pred','po'])for(const x of (p[k]||[]))if(x&&x.pid)x.pid=await np(x.pid);const pr=F.prods||{};for(const k in pr)for(const n in pr[k])for(const b of (pr[k][n]||[]))if(b&&b.img){const v=await np(b.img);if(v)b.img=v;else delete b.img}};
+  const fixR=async r=>{if(!r)return;await fix(r.f);for(const x of (r.sm||[]))if(x&&x.img){const v=await np(x.img);if(v)x.img=v;else delete x.img}};
   const taken=new Set();
   const findClient=c=>{let t=c.u&&db.clients.find(x=>x.u===c.u&&!taken.has(x));if(t)return t;
    const sigs=new Set((c.recs||[]).map(recSig)),k=nameKey(c);if(!norm(c.priez)||!sigs.size)return null;
@@ -1290,7 +1395,7 @@ $('bkmgo').onclick=async()=>{const f=$('bkmfile').files[0],sec=$('bkmsec').value
   for(const c of bc){i++;msg.textContent=`Spracúvam klientov… ${i} z ${bc.length}`;
    const t=findClient(c);
    if(!t){const nc=JSON.parse(JSON.stringify(c));nc.id=String(++next);if(!first)first=next;if(!nc.u)nc.u=uid();
-    for(const r of nc.recs||[]){if(!r.u)r.u=uid();await fix(r.f)}if(nc.draft)await fix(nc.draft.f);
+    for(const r of nc.recs||[]){if(!r.u)r.u=uid();await fixR(r)}if(nc.draft)await fixR(nc.draft);
     db.clients.push(nc);taken.add(nc);N.cl++;N.rec+=(nc.recs||[]).length;continue}
    taken.add(t);if(c.u)t.u=c.u;let ch=0;
    for(const k of ['priez','rok','mob','mail'])if(!(t[k]||'').trim()&&(c[k]||'').trim()){t[k]=c[k];ch=1}
@@ -1298,10 +1403,10 @@ $('bkmgo').onclick=async()=>{const f=$('bkmfile').files[0],sec=$('bkmsec').value
    for(const r of (c.recs||[])){const s=recSig(r);
     let tr=r.u&&t.recs.find(x=>x.u===r.u&&!used.has(x));
     if(tr){used.add(tr);if(recSig(tr)===s){N.same++;continue}
-     if((r.changed||[]).length>(tr.changed||[]).length){const nr=JSON.parse(JSON.stringify(r));nr.n=tr.n;await fix(nr.f);t.recs[t.recs.indexOf(tr)]=nr;N.upd++;ch=1}else N.keep++;continue}
+     if((r.changed||[]).length>(tr.changed||[]).length){const nr=JSON.parse(JSON.stringify(r));nr.n=tr.n;await fixR(nr);t.recs[t.recs.indexOf(tr)]=nr;N.upd++;ch=1}else N.keep++;continue}
     tr=t.recs.find(x=>!used.has(x)&&recSig(x)===s);
     if(tr){used.add(tr);if(r.u)tr.u=r.u;N.same++;continue}
-    const nr=JSON.parse(JSON.stringify(r));nr.n=Math.max(0,...t.recs.map(x=>x.n))+1;if(!nr.u)nr.u=uid();await fix(nr.f);t.recs.push(nr);used.add(nr);N.rec++;ch=1}
+    const nr=JSON.parse(JSON.stringify(r));nr.n=Math.max(0,...t.recs.map(x=>x.n))+1;if(!nr.u)nr.u=uid();await fixR(nr);t.recs.push(nr);used.add(nr);N.rec++;ch=1}
    if(ch)N.clUpd++}
   db.maxId=next;
   /* workplaces: with the form settings from a full backup the whole list, otherwise only those its records use */
@@ -1449,7 +1554,8 @@ async function ocrRead(file,avoid){try{const bmp=await createImageBitmap(file);c
 async function scanFile(f){let r=await scanCode(f);if(r&&r.o)return r;
  toast(ocrP?'Kód som nenašiel, čítam text etikety…':'Kód som nenašiel, čítam text etikety… (prvýkrát sa sťahuje asi 7 MB)');
  const t=await ocrRead(f,r&&r.raw);return t?{o:null,ocr:t,raw:r&&r.raw}:r}
-function camBatch(){if(!camT)return null;const P=PB()[camT.k];return P&&P[camT.n]&&P[camT.n][camT.i]||null}
+const rerB=()=>{renderProds();renderStim();applyLock()};
+function camBatch(){if(!camT)return null;if(camT.k==='stim')return SM()[camT.i]||null;const P=PB()[camT.k];return P&&P[camT.n]&&P[camT.n][camT.i]||null}
 /* after every label scan: show LOT + expiry for a quick check. Until confirmed the batch is marked incomplete (pend) and keeps a
    readable photo (1600 px); on confirm the photo is dropped or shrunk further to a small proof (900 px). */
 async function applyScan(r,file){const b=camBatch();if(!b)return;let how;
@@ -1458,11 +1564,11 @@ async function applyScan(r,file){const b=camBatch();if(!b)return;let how;
  else how=r?'nodata':'none';
  if(file){try{b.img=await FCV.putPhoto(await shrink(file))}catch(e){toast('Fotku etikety sa nepodarilo uložiť.')}}
  if(!file&&how!=='code')return;
- b.pend=1;save();renderProds();lblOpen(how)}
+ b.pend=1;save();rerB();lblOpen(how)}
 const LBLSUB={code:'Načítané z 2D kódu. Skontrolujte a potvrďte.',ocr:'Prečítané z textu etikety, čítanie sa môže pomýliť. Porovnajte s fotkou a opravte.',nodata:'Kód neobsahuje šaržu ani expiráciu. Dopíšte ich podľa fotky.',none:'Údaje sa nepodarilo prečítať. Dopíšte ich podľa fotky.',check:'Skontrolujte šaržu a expiráciu podľa fotky, doplňte chýbajúce a potvrďte.'};
 let lblB=null;
 async function lblOpen(how){const b=camBatch();if(!b)return;lblB=b;
- $('lblt').textContent='Kontrola etikety: '+pname(camT.n);$('lblsub').textContent=LBLSUB[how]||LBLSUB.check;$('lblmsg').textContent='';
+ $('lblt').textContent='Kontrola etikety: '+(camT.k==='stim'?smName(b):pname(camT.n));$('lblsub').textContent=LBLSUB[how]||LBLSUB.check;$('lblmsg').textContent='';
  $('lbllot').value=b.lot||'';$('lblexp').value=b.exp||'';
  const w=$('lblimg'),im=w.querySelector('img');w.classList.remove('big');w.hidden=!b.img;$('lbldropw').hidden=!b.img;$('lbldrop').checked=!!(db.set.lbl||{}).drop;
  im.removeAttribute('src');if(b.img){const u=await FCV.photoUrl(b.img);if(u)im.src=u;else{w.hidden=true;$('lbldropw').hidden=true}}
@@ -1472,7 +1578,7 @@ const expNorm=v=>{v=String(v||'').trim();let m=v.match(/^(\d{1,2})\s*[\/.\-]\s*(
 function lblClose(){$('lbl').hidden=true;lblB=null}
 $('lblimg').addEventListener('click',()=>$('lblimg').classList.toggle('big'));
 $('lblno').onclick=()=>{const b=lblB;lblClose();if(!b)return;
- const lot=$('lbllot').value.trim(),exp=expNorm($('lblexp').value);if(lot!==(b.lot||'')||exp!==(b.exp||'')){b.lot=lot;b.exp=exp;save()}renderProds();
+ const lot=$('lbllot').value.trim(),exp=expNorm($('lblexp').value);if(lot!==(b.lot||'')||exp!==(b.exp||'')){b.lot=lot;b.exp=exp;save()}rerB();
  toast(b.img?'Šarža ostáva označená ako neúplná. Fotka etikety je uložená zmenšená, skontrolovať ju môžete neskôr.':'Šarža ostáva označená ako neúplná, skontrolovať ju môžete neskôr.')};
 $('lblok').onclick=async()=>{const b=lblB;if(!b)return;const lot=$('lbllot').value.trim(),exp=expNorm($('lblexp').value);$('lblexp').value=exp;
  const miss=[!lot&&'šarža',!exp&&'expirácia'].filter(Boolean);
@@ -1483,7 +1589,7 @@ $('lblok').onclick=async()=>{const b=lblB;if(!b)return;const lot=$('lbllot').val
  $('lblok').disabled=true;
  try{b.lot=lot;b.exp=exp;delete b.pend;
   if(b.img){if(drop)delete b.img;else{try{const u=await FCV.photoUrl(b.img);const bl=await (await fetch(u)).blob();b.img=await FCV.putPhoto(await shrink(bl,900,.6))}catch(e){}}}
-  save();lblClose();renderProds();toast(`Potvrdené: šarža ${lot}, expirácia ${exp}.${drop?' Fotka etikety je zahodená.':''}`)}
+  save();lblClose();rerB();toast(`Potvrdené: šarža ${lot}, expirácia ${exp}.${drop?' Fotka etikety je zahodená.':''}`)}
  finally{$('lblok').disabled=false}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lbl').hidden)$('lblno').click()});
 $('camin').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!camT)return;
@@ -1536,20 +1642,31 @@ function printSheet(){const ps=$('printsheet'),m0=mode,a0=addMode,txt=id=>{const
   return `<b style="color:${colOf(k,n)}">${esc(nm)}</b> `+P[n].map(b=>[b.lot?'šarža '+esc(b.lot):'šarža ?',b.exp?'exp. '+esc(b.exp):'',b.ried&&b.ried!=='neriedené'?esc(b.ried):''].filter(Boolean).join(', ')).join('; ')}).join(' &nbsp;|&nbsp; ')};
  const pt=pl('tox'),pf=pl('fil');
  const col=(k,l,rows)=>`<div class="pscol ${k}"><h3>${l}</h3>${mapOf(k)}${tab(k,rows)}</div>`;
- let body=$('rsum').hidden?'':`<div class="pssumm">${$('rsum').innerHTML}</div>`;
+ const rr=recRows(st),nt=txt('pozn');let body=rr.length||nt?`<div class="pssumm">${rsumHtml(rr,nt,false)}</div>`:'';
  if(pt||pf)body+=`<div class="psprod">${pt?`<p><span>Toxíny:</span> ${pt}</p>`:''}${pf?`<p><span>Výplne:</span> ${pf}</p>`:''}</div>`;
  const cols=[hasT&&col('tox','Botulotoxín',tr),hasF&&col('fil','Výplne',fr)].filter(Boolean);
  body+=`<div class="psgrid${cols.length===1?' one':''}">${cols.join('')}</div>`;
  const SR=SM();if(SR.length){const g=gRow(),gm=g&&(g.ar||[]).length?`<div class="psg">${gsvg.outerHTML.replace('id="gmap"','')}</div>`:'';
-  body+=`<div class="psstim"><div><h3>Stimulátory</h3>${SR.map(r=>{const o=smMap(r)?'na tvári'+((r.ar||[]).length?' ('+nArr(r.ar.length)+')':''):(r.o||'');return `<p><b style="color:${colOf('stim',r.p)}">${esc(smName(r))}</b>: ${esc([r.t,r.h,r.a?r.a+' amp.':'',r.v?r.v+' ml':'',o].filter(Boolean).join(', '))}${r.n?' · '+esc(r.n):''}</p>`}).join('')}</div>${gm}</div>`}
- const poz=txt('pozn');if(poz)body+=`<div class="psnote"><h3>Poznámky</h3><p>${esc(poz)}</p></div>`;
+  body+=`<div class="psstim"><div><h3>Stimulátory</h3>${SR.map(r=>{const o=smMap(r)?'na tvári'+((r.ar||[]).length?' ('+nArr(r.ar.length)+')':''):(r.o||'');return `<p><b style="color:${colOf('stim',r.p)}">${esc(smName(r))}</b>: ${esc([r.t,r.h,r.a?r.a+' amp.':'',r.v?r.v+' ml':'',o].filter(Boolean).join(', '))}${r.n?' · '+esc(r.n):''}${r.lot||r.exp?' · '+esc([r.lot?'šarža '+r.lot:'',r.exp?'exp. '+r.exp:''].filter(Boolean).join(', ')):''}</p>`}).join('')}</div>${gm}</div>`}
  const ph=(st.f.photos)||{},pics=[...(ph.pred||[]).map(x=>['Pred',x]),...(ph.po||[]).map(x=>['Po',x])];
- const lab=[];for(const k of ['tox','fil']){const P=(st.f.prods||{})[k]||{};for(const n in P)(P[n]||[]).forEach(b=>{if(b&&b.img)lab.push(['Etiketa '+(n===INE?(st.f[k+'_inename']||'Iný'):n),{pid:b.img}])})}
+ const lab=[];for(const k of ['tox','fil']){const P=(st.f.prods||{})[k]||{};for(const n in P)(P[n]||[]).forEach(b=>{if(b&&b.img)lab.push(['Etiketa '+(n===INE?(st.f[k+'_inename']||'Iný'):n),{pid:b.img}])})}for(const r of SM())if(r.img)lab.push(['Etiketa '+smName(r),{pid:r.img}]);
  const all=[...pics,...lab];
  if(all.length)body+=`<div class="psph"><h3>Fotodokumentácia</h3><div>${all.map(([l,x])=>`<figure><img ${x.src?`src="${esc(x.src)}"`:''} data-pid="${esc(x.pid||'')}" alt=""><figcaption>${esc(l)}${x.d?': '+esc(x.d):''}</figcaption></figure>`).join('')}</div></div>`;
  ps.innerHTML=body;mode=m0;addMode=a0;draw();return FCV.hydrate(ps)}
-$('printrec').onclick=async()=>{const c=C(),o=db.set.show||{};
-$('prhead').innerHTML=`<img src="icons/logo.svg" alt="" width="26" height="26"><b>FaceChart</b><span><b>${esc(c.priez||'bez priezviska')}</b>${c.rok?', nar. '+esc(c.rok):''} · ID ${esc(String(c.id).padStart(4,'0'))} · záznam č. ${c.cur} · ${esc(skd(st.f.p_datum))}${st.f.p_prac?' · '+esc(st.f.p_prac):''}${o.mob&&$('c_mob').value?' · '+esc($('c_mob').value):''}${o.mail&&$('c_mail').value?' · '+esc($('c_mail').value):''}${recOf(c.cur)?'':' · NEULOŽENÝ'}</span>`;const t=document.title;document.title=`FaceChart ${c.priez||c.id} zaznam ${c.cur}`;await printSheet();if(window.self!==window.top){toast('V náhľade v Claude je tlač zablokovaná. Tlač do PDF bude fungovať v nainštalovanej aplikácii.');}else window.print();setTimeout(()=>document.title=t,1000)};
+const headHtml=()=>{const c=C(),o=db.set.show||{};return `<img src="icons/logo.svg" alt="" width="26" height="26"><b>FaceChart</b><span><b>${esc(c.priez||'bez priezviska')}</b>${c.rok?', nar. '+esc(c.rok):''} · ID ${esc(String(c.id).padStart(4,'0'))} · záznam č. ${c.cur} · ${esc(skd(st.f.p_datum))}${st.f.p_prac?' · '+esc(st.f.p_prac):''}${o.mob&&$('c_mob').value?' · '+esc($('c_mob').value):''}${o.mail&&$('c_mail').value?' · '+esc($('c_mail').value):''}${recOf(c.cur)?'':' · NEULOŽENÝ'}</span>`};
+$('printrec').onclick=async()=>{const c=C();$('prhead').innerHTML=headHtml();const t=document.title;document.title=`FaceChart ${c.priez||c.id} zaznam ${c.cur}`;await printSheet();if(window.self!==window.top){toast('V náhľade v Claude je tlač zablokovaná. Tlač do PDF bude fungovať v nainštalovanej aplikácii.');}else window.print();setTimeout(()=>document.title=t,1000)};
+/* saved record that is not being edited: show it as a preview of its PDF (same content as Tlačiť / PDF) instead of the form */
+let pvN=0;
+async function pv(){const c=C(),on=!!(c&&recOf(c.cur))&&!editing&&!dirty;$('pview').hidden=!on;$('zaznam').hidden=on;$('newcopy').hidden=!on;if(!on)return;
+ const my=++pvN;$('pvsel').innerHTML=$('recsel').innerHTML;$('pvsel').value=String(c.cur);
+ await printSheet();if(my!==pvN)return;$('paper').innerHTML=`<div class="prhead">${headHtml()}</div>`+$('printsheet').innerHTML;FCV.hydrate($('paper'))}
+$('pvsel').addEventListener('change',e=>{const r=$('recsel');r.value=e.target.value;r.dispatchEvent(new Event('change'))});
+/* + Nová kópia: the whole saved record (header, notes, products, batches, doses, stimulators) under the next free number with today's date.
+   Not copied: photos before/after, Dal and the stored prices (the copy uses the current prices). */
+$('newcopy').onclick=()=>{if(!guard())return;const c=C(),src=recOf(c.cur);if(!src)return;
+ const n=Math.max(0,...c.recs.map(r=>r.n))+1,r=clone(src);delete r.u;delete r.changed;r.n=n;r.f.p_datum=today();delete r.f.dal;delete r.f.cena;delete r.f.photos;
+ c.cur=n;st=r;editing=true;mode=Object.keys(r.pt||{}).length?'tox':Object.keys(r.rg||{}).length?'fil':(r.sm||[]).length?'stim':'tox';addMode=false;save();fill();
+ window.scrollTo({top:0,behavior:'smooth'});toast(`Kópia záznamu č. ${src.n} je otvorená ako záznam č. ${n} s dnešným dátumom${src.f.p_prac?' ('+src.f.p_prac+')':''}. Skontrolujte ju a uložte.`)};
 const TH={auto:'automatický (podľa telefónu)',light:'svetlý',dark:'tmavý'};
 const thNow=()=>{try{return localStorage.getItem('fc-theme')||'auto'}catch(e){return 'auto'}};
 const thLabel=()=>{$('m_theme').textContent='Motív: '+TH[thNow()].replace(' (podľa telefónu)','')};thLabel();
@@ -1607,7 +1724,7 @@ $('delrec').onclick=async()=>{
  persist();fill();toast(`Záznam č. ${r.n} je vymazaný.`+(last?` Otvorený záznam č. ${last.n}.`:' Klient nemá žiadny záznam, otvorený je nový.'));
 };
 $('editrec').onclick=async()=>{
- if(!editing){editing=true;applyLock();toast(`Záznam č. ${C().cur} môžete upraviť. Zmenu potvrďte tlačidlom Uložiť záznam.`);return}
+ if(!editing){editing=true;applyLock();pv();toast(`Záznam č. ${C().cur} môžete upraviť. Zmenu potvrďte tlačidlom Uložiť záznam.`);return}
  if(dirty&&!await ask('Prajete si zahodiť neuložené zmeny a vrátiť uložený záznam?','Zahodiť zmeny'))return;
  st=clone(recOf(C().cur));dirty=false;editing=false;delete C().draft;persist();fill();toast('Zmeny sú zahodené.');
 };
@@ -1629,7 +1746,7 @@ $('sethome').onclick=()=>showView('home');
 const KN={tox:'Toxíny',fil:'Výplne',stim:'Stimulátory'};
 function renderSet(){
  const prac=`<div class="sec" id="s-prac"><div class="sh"><h3>Pracoviská</h3></div><div class="slist">${db.prac.map((p,i)=>`<div class="srow"><input type="text" value="${esc(p)}" data-act="pracname" data-i="${i}" aria-label="Názov pracoviska"><span class="sbtns"><button type="button" class="ib" data-act="pracup" data-i="${i}" aria-label="Posunúť vyššie"${i===0?' disabled':''}>↑</button><button type="button" class="ib" data-act="pracdn" data-i="${i}" aria-label="Posunúť nižšie"${i===db.prac.length-1?' disabled':''}>↓</button><button type="button" class="ib x" data-act="pracdel" data-i="${i}" aria-label="Odstrániť">×</button></span></div>`).join('')}</div><div class="addrow"><input type="text" class="pracnew" placeholder="Nové pracovisko" aria-label="Nové pracovisko"><button type="button" class="btn" data-act="pracadd">+ Pridať pracovisko</button></div><p class="note">Premenovanie alebo odstránenie pracoviska nemení staršie záznamy, v nich zostane pôvodný názov.</p></div>`;
- const prods=k=>`<div class="sec" id="s-${k}"><div class="sh"><h3>${KN[k]}</h3></div>${db.set[k].map((s,i)=>`<div class="pcard" style="--pcol:${esc(s.c)}"><div class="srow"><input type="color" value="${esc(s.c)}" data-act="pcol" data-k="${k}" data-i="${i}" aria-label="Farba"><input type="text" value="${esc(s.n)}" data-act="pname" data-k="${k}" data-i="${i}" aria-label="Názov prípravku"><span class="sbtns"><button type="button" class="ib" data-act="pup" data-k="${k}" data-i="${i}" aria-label="Posunúť vyššie"${i===0?' disabled':''}>↑</button><button type="button" class="ib" data-act="pdn" data-k="${k}" data-i="${i}" aria-label="Posunúť nižšie"${i===db.set[k].length-1?' disabled':''}>↓</button><button type="button" class="ib x" data-act="pdel" data-k="${k}" data-i="${i}" aria-label="Odstrániť">×</button></span></div>${k==='tox'?`<label class="eqw">Prepočet na Botox: 1 j. Botoxu = <input type="text" inputmode="decimal" value="${esc(String(s.eq||(/dysport|azzalure/i.test(s.n)?3:1)).replace('.',','))}" data-act="peq" data-k="tox" data-i="${i}" aria-label="Pomer k Botoxu"> j. ${esc(s.n)}</label>`:''}${k==='stim'?`<label class="chk"><input type="checkbox" data-act="pmap" data-k="stim" data-i="${i}"${s.m?' checked':''}> Oblasť kresliť šípkami na tvári</label>`:''}<div class="rlist"><span class="rl0">${k==='stim'?'Oblasti':'Riedenia'}</span>${s.r.map((r,j)=>`<span class="rchip${j===0&&k!=='stim'?' def':''}">${esc(r)}${k==='tox'&&riedU(r)?` <small>1 d = ${fmt(Math.round(riedU(r)/DPM*1000)/1000)} j.</small>`:''}${k==='stim'?'':j===0?' <small>predvolené</small>':`<button type="button" data-act="rdef" data-k="${k}" data-i="${i}" data-j="${j}" title="Nastaviť ako predvolené">☆</button>`}<button type="button" data-act="rdel" data-k="${k}" data-i="${i}" data-j="${j}" aria-label="Odstrániť riedenie">×</button></span>`).join('')}<span class="radd"><input type="text" class="rnew" data-k="${k}" data-i="${i}" placeholder="${k==='tox'?'napr. 2,5 ml / 100 j.':k==='stim'?'napr. krk':'napr. neriedené'}" aria-label="${k==='stim'?'Nová oblasť':'Nové riedenie'}"><button type="button" class="ib" data-act="radd" data-k="${k}" data-i="${i}" aria-label="Pridať riedenie">+</button></span></div></div>`).join('')}<div class="addrow"><input type="text" class="pnew" data-k="${k}" placeholder="${k==='tox'?'Nový toxín':k==='stim'?'Nový stimulátor':'Nová výplň'}" aria-label="Nový prípravok"><button type="button" class="btn" data-act="padd" data-k="${k}">+ Pridať</button></div>${k==='tox'?'<p class="note">Riedenie píšte v tvare 1,8 ml / 100 j. Z neho sa dieliky prepočítajú na jednotky (striekačka 0,5 ml = 50 dielikov, 1 dielik = 0,01 ml). Pri prípravku s pomerom iným ako 1 sa zobrazujú jednotky prepočítané na Botox.</p>':k==='stim'?'<p class="note">Oblasti sa ponúkajú v rozbaľovacom menu v tabuľke, vždy aj s možnosťou iné. Pri prípravku so šípkami sa pod tabuľkou zobrazí tvár na kreslenie.</p>':''}</div>`;
+ const prods=k=>`<div class="sec" id="s-${k}"><div class="sh"><h3>${KN[k]}</h3></div>${db.set[k].map((s,i)=>`<div class="pcard" style="--pcol:${esc(s.c)}"><div class="srow"><input type="color" value="${esc(s.c)}" data-act="pcol" data-k="${k}" data-i="${i}" aria-label="Farba"><input type="text" value="${esc(s.n)}" data-act="pname" data-k="${k}" data-i="${i}" aria-label="Názov prípravku"><span class="sbtns"><button type="button" class="ib" data-act="pup" data-k="${k}" data-i="${i}" aria-label="Posunúť vyššie"${i===0?' disabled':''}>↑</button><button type="button" class="ib" data-act="pdn" data-k="${k}" data-i="${i}" aria-label="Posunúť nižšie"${i===db.set[k].length-1?' disabled':''}>↓</button><button type="button" class="ib x" data-act="pdel" data-k="${k}" data-i="${i}" aria-label="Odstrániť">×</button></span></div>${k==='tox'?`<label class="eqw">Prepočet na Botox: 1 j. Botoxu = <input type="text" inputmode="decimal" value="${esc(String(s.eq||(/dysport|azzalure/i.test(s.n)?3:1)).replace('.',','))}" data-act="peq" data-k="tox" data-i="${i}" aria-label="Pomer k Botoxu"> j. ${esc(s.n)}</label>`:''}${(p=>`<label class="eqw">Cena: <input type="text" class="prin" value="${esc(s.pr||'')}" data-act="ppr" data-k="${k}" data-i="${i}" placeholder="${{tox:'1 j. / 10',fil:'1 ml / 20',stim:'1 amp / 100'}[k]}" aria-label="Cena ${esc(s.n)}"> <small>${p!=null?`= ${money(p)} za 1 ${{tox:'j. Botox',fil:'ml',stim:'ampulu'}[k]}`:k==='tox'?'za 1 j. Botox (pri inom toxíne sa počíta z prepočtu na Botox)':k==='fil'?'napr. 1 ml / 20 alebo 2,5 ml / 50':'napr. 1 amp / 100'}</small></label>`)(prParse(s.pr))}${k==='stim'?`<label class="chk"><input type="checkbox" data-act="pmap" data-k="stim" data-i="${i}"${s.m?' checked':''}> Oblasť kresliť šípkami na tvári</label>`:''}<div class="rlist"><span class="rl0">${k==='stim'?'Oblasti':'Riedenia'}</span>${s.r.map((r,j)=>`<span class="rchip${j===0&&k!=='stim'?' def':''}">${esc(r)}${k==='tox'&&riedU(r)?` <small>1 d = ${fmt(Math.round(riedU(r)/DPM*1000)/1000)} j.</small>`:''}${k==='stim'?'':j===0?' <small>predvolené</small>':`<button type="button" data-act="rdef" data-k="${k}" data-i="${i}" data-j="${j}" title="Nastaviť ako predvolené">☆</button>`}<button type="button" data-act="rdel" data-k="${k}" data-i="${i}" data-j="${j}" aria-label="Odstrániť riedenie">×</button></span>`).join('')}<span class="radd"><input type="text" class="rnew" data-k="${k}" data-i="${i}" placeholder="${k==='tox'?'napr. 2,5 ml / 100 j.':k==='stim'?'napr. krk':'napr. neriedené'}" aria-label="${k==='stim'?'Nová oblasť':'Nové riedenie'}"><button type="button" class="ib" data-act="radd" data-k="${k}" data-i="${i}" aria-label="Pridať riedenie">+</button></span></div></div>`).join('')}<div class="addrow"><input type="text" class="pnew" data-k="${k}" placeholder="${k==='tox'?'Nový toxín':k==='stim'?'Nový stimulátor':'Nová výplň'}" aria-label="Nový prípravok"><button type="button" class="btn" data-act="padd" data-k="${k}">+ Pridať</button></div>${k==='tox'?'<p class="note">Riedenie píšte v tvare 1,8 ml / 100 j. Z neho sa dieliky prepočítajú na jednotky (striekačka 0,5 ml = 50 dielikov, 1 dielik = 0,01 ml). Pri prípravku s pomerom iným ako 1 sa zobrazujú jednotky prepočítané na Botox.</p>':k==='stim'?'<p class="note">Oblasti sa ponúkajú v rozbaľovacom menu v tabuľke, vždy aj s možnosťou iné. Pri prípravku so šípkami sa pod tabuľkou zobrazí tvár na kreslenie.</p>':''}</div>`;
  const vol=`<div class="sec" id="s-vol"><div class="sh"><h3>Predvolené objemy v okne vpichu</h3></div>${['tox','fil'].map(k=>`<div class="vrow"><b>${k==='tox'?'Toxíny (dieliky)':KN[k]}</b><div class="rlist">${db.set.vol[k].map((v,j)=>`<span class="rchip">${k==='tox'?fmt(dk(v))+' d':fmt(v)+' ml'}<button type="button" data-act="vdel" data-k="${k}" data-j="${j}" aria-label="Odstrániť objem">×</button></span>`).join('')}<span class="radd"><input type="text" class="vnew" data-k="${k}" inputmode="decimal" placeholder="${k==='tox'?'d':'ml'}" aria-label="Nový objem"><button type="button" class="ib" data-act="vadd" data-k="${k}" aria-label="Pridať objem">+</button></span></div></div>`).join('')}</div>`;
  const o=db.set.show||{};
  const pol=`<div class="sec" id="s-pol"><div class="sh"><h3>Polia klienta</h3></div><label class="chk"><input type="checkbox" data-act="show" data-k="mob"${o.mob?' checked':''}> Zobraziť pole Mobil</label><label class="chk"><input type="checkbox" data-act="show" data-k="mail"${o.mail?' checked':''}> Zobraziť pole E-mail</label><p class="note">Polia sa ukážu na pracovnej stránke pod Pracoviskom a patria klientovi, nie záznamu. Pri vypnutí sa vyplnené údaje nevymažú, len sa skryjú.</p></div>`;
@@ -1653,11 +1770,12 @@ setv.addEventListener('change',e=>{const t=e.target,a=t.dataset.act,i=+t.dataset
  else if(a==='pracname'){const v=t.value.trim();if(!v){t.value=db.prac[i];return}db.prac[i]=v}
  else if(a==='pcol'){db.set[k][i].c=t.value}
  else if(a==='pmap'){db.set.stim[i].m=t.checked?1:0}
+ else if(a==='ppr'){const v=t.value.trim();if(v&&prParse(v)==null){t.value=db.set[k][i].pr||'';return toast('Napíšte napr. 1 ml / 20, alebo len cenu za 1 jednotku.')}if(v)db.set[k][i].pr=v;else delete db.set[k][i].pr}
  else if(a==='peq'){const v=num(t.value);if(!(v>0)){t.value=db.set.tox[i].eq||1;return toast('Napíšte číslo, napr. 3.')}db.set.tox[i].eq=v}
  else if(a==='pname'){const v=t.value.trim(),o=db.set[k][i].n;if(!v||db.set[k].some((x,j)=>j!==i&&x.n===v)){t.value=o;toast('Názov je prázdny alebo už existuje.');return}db.set[k][i].n=v;renameProd(k,o,v);if(st.f.prods&&st.f.prods[k]&&st.f.prods[k][o]){st.f.prods[k][v]=st.f.prods[k][o];delete st.f.prods[k][o]}if(k==='stim'){for(const x of SM())if(x.p===o)x.p=v}else{const S=k==='tox'?st.pt:st.rg;for(const id in S)if(S[id].p===o)S[id].p=v}}
  else if(a==='zname'||a==='zlat'){const z=TOX.find(x=>x.n===+t.dataset.n);if(!t.value.trim()){t.value=a==='zname'?z.z:z.m;return}z[a==='zname'?'z':'m']=t.value.trim();renderTtab()}
  else return;
- persist();toast('Uložené.');if(a==='pcol'||a==='peq')renderSet();
+ persist();toast('Uložené.');if(a==='pcol'||a==='peq'||a==='ppr')renderSet();
 });
 $('zsel').addEventListener('change',e=>{zsel=+e.target.value;renderZones()});
 setv.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');
