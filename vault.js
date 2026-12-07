@@ -40,8 +40,8 @@ async function putPhoto(blob){const id='p'+Date.now().toString(36)+b64(rnd(6)).r
 const urls={};
 async function photoUrl(id){if(urls[id])return urls[id];const o=await get('photos',id);if(!o)return '';urls[id]=URL.createObjectURL(new Blob([await dec(o)],{type:o.type||'image/jpeg'}));return urls[id]}
 function hydrate(root){return Promise.all([...root.querySelectorAll('img[data-pid]')].map(async im=>{if(!im.dataset.pid)return;if(urls[im.dataset.pid]){if(im.src!==urls[im.dataset.pid])im.src=urls[im.dataset.pid];im.dataset.ok=1}else{const u=await photoUrl(im.dataset.pid);if(u){im.src=u;im.dataset.ok=1}}if(im.src&&im.decode)try{await im.decode()}catch(e){}}))}
-function usedPhotos(db){const used=new Set();const walk=f=>{if(!f)return;const p=f.photos;if(p)for(const k of ['pred','po'])(p[k]||[]).forEach(x=>x.pid&&used.add(x.pid));const pr=f.prods||{};for(const k in pr)for(const n in pr[k])(pr[k][n]||[]).forEach(b=>b&&b.img&&used.add(b.img))};
- (db.clients||[]).forEach(c=>{(c.recs||[]).forEach(r=>walk(r.f));if(c.draft)walk(c.draft.f)});return used}
+function usedPhotos(db){const used=new Set();const walk=(f,sm)=>{(sm||[]).forEach(x=>x&&x.img&&used.add(x.img));if(!f)return;const p=f.photos;if(p)for(const k of ['pred','po'])(p[k]||[]).forEach(x=>x.pid&&used.add(x.pid));const pr=f.prods||{};for(const k in pr)for(const n in pr[k])(pr[k][n]||[]).forEach(b=>b&&b.img&&used.add(b.img))};
+ (db.clients||[]).forEach(c=>{(c.recs||[]).forEach(r=>walk(r.f,r.sm));if(c.draft)walk(c.draft.f,c.draft.sm)});return used}
 async function gcPhotos(db){const used=usedPhotos(db);
  for(const k of await keys('photos'))if(!used.has(k))await del('photos',k)}
 function flush(){return chain}
