@@ -343,6 +343,11 @@ table.stm th{background:var(--stim)}
 table.stm td{vertical-align:top}
 table.stm select{min-height:40px;font-size:15px;padding:4px 6px;width:100%;min-width:6.5em}
 table.stm select[data-sf=h],table.stm select[data-sf=o]{min-width:9.5em}
+.cmb{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}table.stm .cmb input[type=text]{border:0;margin:0;min-width:3.5em;flex:1;padding:4px 6px}table.stm .cmb.wide input[type=text]{min-width:8em}
+.cmbb{flex:none;width:36px;border:0;border-left:1.5px solid var(--line);background:var(--soft);color:var(--ink);font-size:15px;cursor:pointer}
+.cmbpop{position:absolute;z-index:300;display:grid;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:4px;max-height:50vh;overflow:auto}.cmbpop[hidden]{display:none}
+.cmbpop button{text-align:left;border:0;background:none;color:var(--ink);font:15px Inter,system-ui,sans-serif;padding:10px 12px;border-radius:8px;min-height:44px;cursor:pointer}.cmbpop button:hover,.cmbpop button[aria-selected=true]{background:var(--soft)}.cmbpop .cmbw{color:var(--mut);font-style:italic}
+#zaznam.locked .cmbb{opacity:.35}
 table.stm input[type=text]{min-height:40px;font-size:15px;margin-top:4px;width:100%;min-width:6em}
 table.stm td.pn{white-space:nowrap;font-weight:600}table.stm td.pn i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--pcol);margin-right:6px}
 table.stm td.pn input{min-width:9em}
@@ -1118,8 +1123,22 @@ async function stimClick(e){const b=e.target.closest('[data-stim]');if(!b)return
  else{const r={p:n,t:'ihla',h:'',a:'1',v:'',o:'',n:''};if(stS(n)&&stS(n).m)r.ar=[];R.push(r)}
  save();renderStimIcons();renderStim();tables();applyLock()}
 const opt=(v,l,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(l)}</option>`;
-function combo(i,f,opts,val,unit,cl,lab){const c=stCust.has(i+':'+f)||(val!==''&&val!=null&&!opts.includes(val));
- return `<select data-si="${i}" data-sf="${f}" aria-label="${esc(lab)}">${val===''&&!c?opt('','vyberte',1):''}${opts.map(o=>opt(o,o+unit,!c&&o===val)).join('')}${opt('__c',cl,c)}</select>${c?`<input type="text" data-si="${i}" data-sf="${f}" value="${esc(val||'')}" placeholder="dopíšte" aria-label="${esc(lab)}, vlastné"${f==='a'||f==='v'?' inputmode="decimal"':''}>`:''}`}
+/* stimulator field you can type into directly; the arrow opens the preset list (no extra row, no "vlastná" option) */
+function combo(i,f,opts,val,unit,cl,lab){return `<span class="cmb${f==='h'||f==='o'?' wide':''}"><input type="text" data-si="${i}" data-sf="${f}" value="${esc(val||'')}" placeholder="${f==='h'||f==='o'?'vyberte alebo píšte':'píšte'}" aria-label="${esc(lab)}"${f==='a'||f==='v'?' inputmode="decimal"':''} autocomplete="off"><button type="button" class="cmbb" data-cmb="${i}:${f}" aria-label="Vybrať zo zoznamu: ${esc(lab)}" aria-haspopup="listbox">▾</button></span>`}
+const cmbOpts=(r,f)=>f==='h'?DEP:f==='a'?AMP:f==='v'?VOLS:f==='o'?((stS(r.p)||{r:[]}).r||[]):[];
+let cmbT=null;
+function cmbClose(){const p=$('cmbpop');if(p)p.hidden=true;cmbT=null}
+function cmbOpen(btn){const [i,f]=btn.dataset.cmb.split(':'),r=SM()[+i];if(!r)return;const L=cmbOpts(r,f),u=f==='v'?' ml':f==='a'?' amp.':'';
+ let p=$('cmbpop');if(!p){p=document.createElement('div');p.id='cmbpop';p.className='cmbpop';p.setAttribute('role','listbox');document.body.appendChild(p);
+  p.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||!cmbT)return;const R=SM()[cmbT.i];if(!R)return cmbClose();
+   const w=b.classList.contains('cmbw');R[cmbT.f]=w?'':b.dataset.v;const k=cmbT;cmbClose();save();renderStim();tables();applyLock();if(w){const inp=$('stab').querySelector(`input[data-si="${k.i}"][data-sf="${k.f}"]`);if(inp)inp.focus()}})}
+ if(cmbT&&cmbT.i===+i&&cmbT.f===f&&!p.hidden)return cmbClose();
+ cmbT={i:+i,f};p.innerHTML=L.map(o=>`<button type="button" role="option" data-v="${esc(o)}" aria-selected="${o===(r[f]||'')}">${esc(o+u)}</button>`).join('')+`<button type="button" role="option" data-v="" class="cmbw">napísať vlastné…</button>`;
+ const b=btn.closest('.cmb').getBoundingClientRect();p.hidden=false;p.style.minWidth=b.width+'px';p.style.left=Math.max(4,Math.min(b.left,innerWidth-p.offsetWidth-4))+'px';p.style.top=(b.bottom+4+(window.scrollY||0))+'px'}
+$('stimsec').addEventListener('click',e=>{const b=e.target.closest('[data-cmb]');if(b){e.stopPropagation();cmbOpen(b)}});
+document.addEventListener('click',e=>{if(cmbT&&!e.target.closest('#cmbpop,[data-cmb]'))cmbClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cmbT)cmbClose()});
+
 const nArr=n=>n+' '+(n===1?'šípka':n>=2&&n<=4?'šípky':'šípok');
 function stArea(r,i){if(smMap(r)){const n=(r.ar||[]).length;return `<span class="garea">na tvári<small>${n?nArr(n):'šípky nakreslite nižšie'}</small></span>`}
  if(r.p===INE)return `<input type="text" data-si="${i}" data-sf="o" value="${esc(r.o||'')}" placeholder="oblasť" aria-label="Oblasť">`;
